@@ -1,2 +1,5 @@
-# inazumismo-batuki-league
-Inazumismo · Batuki League — juego de manager de fútbol para Android. Descargas en Releases.
+# Inazumismo · Batuki League
+
+Juego de manager de fútbol para Android.
+
+Las descargas están disponibles en Releases.

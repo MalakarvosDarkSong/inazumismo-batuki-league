@@ -1,1 +1,8 @@
-{"novedades":"Foto y nombre coherentes al sustituir staff, retirados a staff, presidente sustituido y aviso de actualización.","url":"https://github.com/MalakarvosDarkSong/inazumismo-batuki-league/releases/download/v0.3.3/Inazumismo.Batuki.League.0.3.3.apk","version":"0.3.3","versionCode":28}
+{
+  "version": "0.3.4",
+  "versionCode": 29,
+  "notasEs": "El aviso de actualización ya funciona de verdad: al entrar, el juego comprueba si hay versión nueva y te avisa con las novedades y el botón de descarga. Sin red no molesta.",
+  "notasEn": "The update notice now really works: when you open the game it checks for a new version and tells you with the news and a download button. With no network it does not bother you.",
+  "novedades": "El aviso de actualización ya funciona de verdad: al entrar, el juego comprueba si hay versión nueva y te avisa con las novedades y el botón de descarga. Sin red no molesta.",
+  "url": "https://github.com/MalakarvosDarkSong/inazumismo-batuki-league/releases/download/v0.3.4/Inazumismo.Batuki.League.0.3.4.apk"
+}

@@ -1,8 +1,8 @@
 {
-  "version": "0.3.6",
-  "versionCode": 33,
-  "notasEs": "Ley Bosman vinculante: firmado el precontrato, se hace y su club ya no puede renovarle para anularlo. Y El Oculto: si un club se queda con menos de 2 porteros reales entra un portero NPC de media 75 con cara de ?, uno por club, sin límite.",
-  "notasEn": "Binding Bosman ruling: once the pre-contract is signed it stands and his club can no longer renew him to cancel it. And El Oculto: if a club drops below 2 real goalkeepers, an NPC goalkeeper rated 75 with a ? face comes in, one per club, with no limit.",
-  "novedades": "Ley Bosman vinculante: firmado el precontrato, se hace y su club ya no puede renovarle para anularlo. Y El Oculto: si un club se queda con menos de 2 porteros reales entra un portero NPC de media 75 con cara de ?, uno por club, sin límite.",
-  "url": "https://github.com/MalakarvosDarkSong/inazumismo-batuki-league/releases/download/v0.3.6/Inazumismo.Batuki.League.0.3.6.apk"
+  "version": "0.3.7",
+  "versionCode": 34,
+  "notasEs": "La Supercopa se juega de verdad, también con doblete: si un club gana Liga y Copa, subcampeón de Liga contra subcampeón de Copa en semifinal y el ganador, final contra el doble campeón; si el subcampeón es el mismo en las dos, final directa. Y el XI anual ya sale en los premios individuales de la ficha de cada jugador.",
+  "notasEn": "The Super Cup is really played now, doubles included: if one club wins both League and Cup, league runners-up against cup runners-up in a semi-final and the winner meets the double champions in the final; if the runners-up are the same in both, a direct final. And the Team of the Season now shows among the individual awards on every player card.",
+  "url": "https://github.com/MalakarvosDarkSong/inazumismo-batuki-league/releases/download/v0.3.7/Inazumismo.Batuki.League.0.3.7.apk",
+  "novedades": "La Supercopa se juega de verdad, también con doblete: si un club gana Liga y Copa, subcampeón de Liga contra subcampeón de Copa en semifinal y el ganador, final contra el doble campeón; si el subcampeón es el mismo en las dos, final directa. Y el XI anual ya sale en los premios individuales de la ficha de cada jugador."
 }

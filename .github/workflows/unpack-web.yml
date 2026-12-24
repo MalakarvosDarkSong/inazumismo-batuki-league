@@ -1,0 +1,32 @@
+name: unpack-web
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | .assets[] | select(.name=="web-batuki.zip")][0].id')
+          test -n "$id" && test "$id" != "null"
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/web.zip
+          rm -rf /tmp/unpacked docs
+          mkdir -p /tmp/unpacked docs
+          unzip -q /tmp/web.zip -d /tmp/unpacked
+          rm -rf /tmp/unpacked/__MACOSX
+          shopt -s dotglob nullglob
+          entries=(/tmp/unpacked/*)
+          if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then src="${entries[0]}"; else src=/tmp/unpacked; fi
+          cp -a "$src"/. docs/
+          rm -f .github/workflows/unpack-web.yml
+          echo "files: $(find docs -type f | wc -l)"
+          ls -la docs | head -50
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs .github/workflows/unpack-web.yml
+          git commit -m "Anadir web a docs/"
+          git push

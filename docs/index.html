@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inazumismo, Batuki League</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0d10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Batuki League"><link rel="apple-touch-icon" href="logo-btk.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0d0d10;--panel:#191920;--panel2:#22222c;--gold:#d8b45a;--gold2:#f3d98b;--txt:#f2ead8;--mut:#a99f8a;--red:#e05252;--grn:#57c785;--blu:#5aa7e8}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior-y:none}
+body{padding-bottom:74px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#17130a,#0d0d10);border-bottom:1px solid #3a2f14;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header .ttl{font-weight:900;letter-spacing:.5px;font-size:17px;color:var(--gold2)}
+header .sub{font-size:12px;color:var(--mut)}
+main{padding:12px;max-width:760px;margin:0 auto}
+h2{color:var(--gold2);margin:14px 2px 8px;font-size:19px}
+h3{color:var(--gold);margin:12px 2px 6px;font-size:15px}
+.card{background:var(--panel);border:1px solid #2e2a1c;border-radius:14px;padding:12px;margin:8px 0}
+.btn{display:block;width:100%;padding:13px;margin:7px 0;border:1px solid #55451c;border-radius:12px;background:linear-gradient(180deg,#2a2210,#1d1809);color:var(--gold2);font-size:16px;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{transform:scale(.99)}
+.btn.sec{background:var(--panel2);color:var(--txt);border-color:#3a3a46;font-weight:600}
+.btn.small{padding:8px;font-size:14px;width:auto;display:inline-block;margin:3px}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid #26262f;text-align:left}
+th{color:var(--mut);font-size:12px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut);font-size:13px}.gold{color:var(--gold2);font-weight:800}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:#2a2210;border:1px solid #55451c;color:var(--gold2);font-size:12px;font-weight:700;margin:2px}
+.pill.red{background:#331414;border-color:#6b2222;color:#ff9a9a}.pill.grn{background:#12301e;border-color:#1f5c38;color:#9fe8bb}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#121218;border-top:1px solid #3a2f14;display:flex}
+nav button{flex:1;background:none;border:none;color:var(--mut);padding:9px 2px 12px;font-size:11px;font-weight:700;cursor:pointer}
+nav button.on{color:var(--gold2)}
+nav button span{display:block;font-size:19px;line-height:1.1}
+.ficha{position:relative;border-radius:13px;overflow:hidden;background:linear-gradient(160deg,#26262f,#141419);border:2px solid #444;cursor:pointer}
+.ficha img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center;display:block;background:#222;flex:0 0 auto}
+.ficha.staff img{aspect-ratio:312/242}
+.ficha .inf{padding:5px 7px}
+.ficha .nom{font-weight:900;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.ficha .det{font-size:11px;color:var(--mut)}
+.ficha .cap{position:absolute;top:5px;right:5px;background:var(--gold);color:#111;font-weight:900;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ficha.bronce{border-color:#a06a35}.ficha.plata{border-color:#c9ced6}.ficha.oro{border-color:var(--gold)}
+.ficha.brillante{border-color:var(--gold2);box-shadow:0 0 14px rgba(243,217,139,.55)}
+.ficha.especial{background:linear-gradient(160deg,#241c08,#0a0a0a);border-color:var(--gold)}
+.ficha .tag{color:var(--gold2);font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.campo{background:linear-gradient(180deg,#14532d,#166534 55%,#14532d);border-radius:14px;padding:10px 6px;border:2px solid #1f7a44}
+.campo .linea{display:flex;justify-content:center;gap:6px;margin:7px 0}
+.campo .ficha{width:23%;max-width:118px}
+.totw{background:radial-gradient(circle at 50% 30%,#3a2f14,#0a0a0a 75%);border:1px solid var(--gold);border-radius:16px;padding:12px 6px}
+.totw .linea{display:flex;justify-content:center;gap:6px;margin:7px 0}
+.totw .ficha{width:30%;max-width:140px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:var(--panel);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;border-top:2px solid var(--gold)}
+.cronica{font-size:15px;line-height:1.45}
+.cronica div{padding:6px 8px;border-bottom:1px solid #23232c}
+.cronica .gol{background:#2a2210;color:var(--gold2);font-weight:800;border-radius:8px}
+.cronica .tecnica{background:linear-gradient(135deg,#2a2210,#17130a);border-left:3px solid var(--gold);border-radius:8px;color:var(--gold2)}
+.cronica .tec-line{border-bottom:none;padding:2px 4px;opacity:0;transform:translateY(3px);transition:opacity .35s,transform .35s}
+.cronica .tec-line.on{opacity:1;transform:none}
+.ficha .tec{font-size:10px;font-weight:800;color:#2c2413;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ficha.especial .tec{color:var(--gold2)}
+.marcador{font-size:34px;font-weight:900;text-align:center;color:#fff}
+.minuto{text-align:center;color:var(--gold2);font-weight:800;font-size:18px}
+select,input[type=number],input[type=text]{width:100%;padding:11px;border-radius:10px;background:var(--panel2);color:var(--txt);border:1px solid #3a3a46;font-size:15px}
+.barra{height:9px;background:#2a2a33;border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;background:var(--gold)}
+.hero{text-align:center;padding:26px 10px 8px}
+.hero .logo{font-size:52px}
+.hero .logo-img{width:min(220px,62vw);aspect-ratio:1;border-radius:50%;box-shadow:0 6px 28px rgba(0,0,0,.6)}
+.hero h1{margin:4px 0;color:var(--gold2);font-size:30px;letter-spacing:.5px}
+.aviso{background:#2a2210;border:1px solid var(--gold);border-radius:12px;padding:11px;margin:8px 0}
+.err{color:#ff9a9a}.ok{color:#9fe8bb}
+.lista-fila{display:flex;align-items:center;gap:9px;padding:7px 4px;border-bottom:1px solid #26262f;cursor:pointer}
+.hist{overflow-x:hidden}
+.hist table{font-size:10.5px;table-layout:fixed;width:100%}
+.hist td,.hist th{padding:5px 2px;overflow-wrap:break-word}
+.hist td:first-child{width:23%}
+.hist td:nth-child(2){width:17%}
+.lista-fila img{width:42px;height:42px;border-radius:9px;object-fit:cover;object-position:top}
+
+/* rareza a lo grande */
+.ficha{border-width:3px}
+.ficha .inf{position:relative}
+.ficha.bronce{border-color:#b07a3f;box-shadow:inset 0 0 0 2px #6e4a22}
+.ficha.plata{border-color:#d7dce4;box-shadow:inset 0 0 0 2px #8b93a1}
+.ficha.oro{border-color:#e8c15a;box-shadow:inset 0 0 0 2px #9a7a24,0 0 10px rgba(232,193,90,.45)}
+.ficha.brillante{border-color:#ffe9a3;box-shadow:inset 0 0 0 2px #d8b45a,0 0 18px rgba(255,233,163,.8)}
+.ficha .inf.rar-bronce{background:linear-gradient(135deg,#7a4f24,#b07a3f 45%,#8a5c2c)}
+.ficha .inf.rar-plata{background:linear-gradient(135deg,#7e8794,#d7dce4 45%,#9aa3af)}
+.ficha .inf.rar-oro{background:linear-gradient(135deg,#9a7a24,#e8c15a 45%,#b8912f)}
+.ficha .inf.rar-brillante{background:linear-gradient(135deg,#b8912f,#ffe9a3 45%,#e8c15a)}
+.ficha .inf .nom{color:#1a1408}
+.ficha .inf .det{color:#2c2413;font-weight:600}
+.ficha .inf .det .gold{color:#1a1408}
+.ficha.especial .inf .nom{color:var(--gold2)}
+.ficha.especial .inf .det{color:var(--mut)}
+.ficha .rar-line{margin:1px 0 3px;line-height:1}
+.ficha .rar-tag{display:inline-block;white-space:nowrap;font-size:8.5px;font-weight:900;letter-spacing:.8px;padding:2px 7px;border-radius:99px;background:#14100a;color:#f3d98b;border:1px solid #d8b45a}
+.ficha .est{color:#1a1408;font-size:11px;letter-spacing:1px}
+/* sin huecos: la franja inferior rellena hasta el borde en todas las vistas */
+.ficha{display:flex;flex-direction:column;height:100%}
+.ficha img{flex:0 0 auto}
+.ficha .inf{flex:1 1 auto;display:flex;flex-direction:column}
+.grid,.grid2{align-items:stretch}
+.campo .linea,.totw .linea{align-items:stretch}
+.ficha.brillante::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);animation:brillo 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes brillo{0%{transform:translateX(-120%)}55%{transform:translateX(120%)}100%{transform:translateX(120%)}}
+.modal .box.rar-bronce{border-top:4px solid #b07a3f;background:linear-gradient(180deg,#2e2114,var(--panel) 190px)}
+.modal .box.rar-plata{border-top:4px solid #d7dce4;background:linear-gradient(180deg,#262a31,var(--panel) 190px)}
+.modal .box.rar-oro{border-top:4px solid #e8c15a;background:linear-gradient(180deg,#33270d,var(--panel) 190px);box-shadow:0 -4px 26px rgba(232,193,90,.35)}
+.modal .box.rar-brillante{border-top:4px solid #ffe9a3;background:linear-gradient(180deg,#40320f,var(--panel) 210px);box-shadow:0 -4px 34px rgba(255,233,163,.55)}
+.club-link{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.dorsales{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-height:46vh;overflow:auto;padding:4px}
+.dorsales button{padding:9px 2px;border-radius:10px;border:1px solid #55451c;background:#2a2210;color:var(--gold2);font-weight:900;font-size:15px;cursor:pointer}
+.dorsales button.ocupado{background:#331414;border-color:#6b2222;color:#ff9a9a;opacity:.75;cursor:not-allowed;font-size:11px}
+.dorsales button.sugerido{outline:2px solid var(--gold2)}
+#carga{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 32%,#2a2210,#0a0a0c 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
+#carga img{width:min(300px,74vw);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 44px rgba(216,180,90,.45);border:3px solid #d8b45a}
+#carga h1{color:var(--gold2);margin:16px 0 2px;font-size:30px;letter-spacing:1px}
+#carga .liga{color:var(--gold);letter-spacing:4px;font-weight:900}
+#carga .consejo{max-width:420px;min-height:66px;margin:20px 0 6px;color:var(--txt);font-size:15px;line-height:1.45}
+#carga .idiomas{display:flex;gap:10px;margin-top:10px}#carga .idioma-btn{background:#22222c;color:#f2ead8;border:2px solid #55451c;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer}#carga .idioma-btn.on{background:linear-gradient(180deg,#2a2210,#1d1809);color:#f3d98b;border-color:#d8b45a}
+#carga .toca{margin-top:14px;font-weight:900;color:var(--gold2);font-size:18px;animation:parpadeo 1.6s ease-in-out infinite}
+@keyframes parpadeo{0%,100%{opacity:.45}50%{opacity:1}}
+.ayuda-tema{width:100%;text-align:left}
+.panteon-card{cursor:pointer}
+.panteon-arbol{margin-left:14px;border-left:2px solid #3a3320;padding-left:10px}
+.nodo-panteon{padding:6px 0;border-bottom:1px solid #26262f}
+.nodo-panteon .fila{display:flex;gap:10px;align-items:center}
+/* fantasma 0.5.3: gris solo en la fila del difunto, nunca en su descendencia anidada */
+.nodo-panteon.difunto>.fila{opacity:.62}
+.nodo-panteon.difunto>.fila img{filter:grayscale(1)}
+.nodo-panteon.vivo>.fila{opacity:1}
+.nodo-panteon.vivo>.fila img{filter:none}
+.nodo-nombre{cursor:pointer;font-weight:800}
+.subrama{color:var(--gold2);font-weight:800;font-size:13px;margin:2px 0 4px}
+
+.cara-detalle{position:absolute;top:3px;left:4px;font-size:15px;text-shadow:0 1px 3px #000;z-index:2}
+.ficha.leyenda{background:linear-gradient(160deg,#4a3608,#171006);border-color:var(--gold2);box-shadow:0 0 14px rgba(243,217,139,.45)}
+.campo .linea{display:flex;gap:6px;justify-content:center;margin:7px 0;min-height:44px;border-radius:10px}
+.carta-campo{position:relative;flex:1 1 0;max-width:118px;min-width:0;border-radius:11px;overflow:hidden;background:linear-gradient(160deg,#26262f,#121218);border:2px solid #555;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.carta-campo img{width:100%;aspect-ratio:1/0.92;object-fit:cover;object-position:center top;display:block;background:#222;pointer-events:none}
+.carta-campo .cap{position:absolute;top:3px;right:3px;background:var(--gold);color:#111;font-weight:900;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;z-index:2}
+.cc-inf{padding:3px 4px 4px;background:rgba(10,10,14,.92)}
+.cc-nom{font-weight:900;font-size:11.5px;line-height:1.12;text-transform:uppercase;white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-height:26px}
+.cc-det{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.cc-media{font-size:19px;color:var(--gold2);line-height:1}
+.cc-linea{font-size:11px;font-weight:800;color:var(--txt)}
+.cc-rar{font-size:9px;color:var(--gold)}
+.cc-estado{font-size:11px;font-weight:800;color:#ff9a9a}
+.carta-campo.bronce{border-color:#a06a35}.carta-campo.plata{border-color:#c9ced6}
+.carta-campo.oro{border-color:var(--gold)}.carta-campo.brillante{border-color:var(--gold2);box-shadow:0 0 12px rgba(243,217,139,.6)}
+.carta-campo.seleccionada{outline:3px solid var(--blu);outline-offset:1px}
+.carta-campo.arrastrando{opacity:.35}
+.carta-campo.destino-arrastre,.zona-linea.destino-arrastre,.zona-banquillo.destino-arrastre{outline:3px dashed var(--gold2);outline-offset:2px}
+.ghost-arrastre{position:fixed;z-index:200;pointer-events:none;opacity:.92;transform:scale(1.06) rotate(-2deg);box-shadow:0 14px 34px rgba(0,0,0,.65)}
+body.sin-scroll-arrastre{overflow:hidden;touch-action:none}
+.banquillo{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px;background:var(--panel);border:1px dashed #3a3a46;border-radius:14px;padding:9px}
+.banquillo .carta-campo{max-width:none}
+.totw .carta-campo{max-width:128px}
+@media (max-width:420px){.cc-nom{font-size:10.5px;min-height:24px}.cc-media{font-size:17px}.campo{padding:8px 4px}.campo .linea{gap:4px}}
+
+.campo{height:min(56dvh,540px);min-height:340px;display:flex;flex-direction:column}
+.campo .linea{flex:1 1 0;min-height:0;margin:3px 0;align-items:stretch}
+.campo .carta-campo{display:flex;flex-direction:column;height:100%}
+.campo .carta-campo img{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+.campo .cc-inf{flex:0 0 auto;padding:2px 4px 3px}
+.campo .cc-nom{font-size:10.5px;min-height:23px}
+.campo .cc-media{font-size:16px}
+@media (max-height:700px){.campo{height:min(52dvh,460px);min-height:310px}.campo .cc-nom{font-size:9.5px;min-height:21px}.campo .cc-media{font-size:14px}}
+
+.ficha.platino{border-color:#e8f4ff;box-shadow:0 0 18px rgba(190,225,255,.75)}
+.ficha .inf.rar-platino{background:linear-gradient(135deg,#8fb6c9,#f4fbff 40%,#b9d9ea 60%,#e8f4ff)}
+.ficha .inf.rar-platino .rar-tag{background:#0d2233;color:#e8f4ff;border-color:#b9d9ea}
+.modal .box.rar-platino{border-top:4px solid #e8f4ff;background:linear-gradient(180deg,#1d3448,var(--panel) 220px);box-shadow:0 -4px 38px rgba(190,225,255,.65)}
+.carta-campo.platino{border-color:#e8f4ff;box-shadow:0 0 14px rgba(190,225,255,.8)}
+.carta-campo.platino .cc-inf{background:linear-gradient(135deg,#33566e,#101c28)}
+.carta-campo.platino .cc-media{color:#e8f4ff}
+.carta-campo.platino .cc-rar{color:#b9d9ea}
+
+/* Gala por pasos 0.2.8 */
+.gala-nominados{display:flex;gap:10px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.gala-nom{flex:1 1 30%;max-width:170px;min-width:104px}
+.gala-grande{max-width:250px;margin:8px auto;animation:galaEntra .55s ease both}
+.gala-cifra{text-align:center;color:var(--gold2);font-weight:800;font-size:13px;margin-top:5px}
+.gala-cifra-grande{text-align:center;color:var(--gold2);font-weight:900;font-size:21px;margin:4px 0}
+.gala-ganador-nom{text-align:center;font-weight:900;font-size:23px;margin-top:8px}
+.gala-frase{text-align:center;font-style:italic;color:var(--mut);font-size:15px}
+.gala-equipo{background:linear-gradient(160deg,#241c08,#0a0a0a);border:2px solid var(--gold);border-radius:13px;padding:26px 10px;text-align:center;max-width:340px;margin:10px auto}
+.gala-equipo-nom{font-weight:900;font-size:20px;color:var(--gold2)}
+.gala-revelar{font-size:18px;padding:15px}
+.tabla-ayuda{width:100%;border-collapse:collapse;margin:8px 0}
+.tabla-ayuda td{padding:6px 8px;border-bottom:1px solid #26262f;vertical-align:top}
+.tabla-ayuda td:first-child{width:38%}
+.confeti{position:relative;height:0;overflow:visible;pointer-events:none;z-index:5}
+.confeti span{position:absolute;top:-6px;width:8px;height:13px;border-radius:2px;opacity:0;animation:galaConfeti 2.6s ease-in both}
+@keyframes galaConfeti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(340px) rotate(560deg);opacity:0}}
+@keyframes galaEntra{0%{transform:scale(.82);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+</style></head>
+<body>
+<div id="carga" onclick="cerrarCarga()">
+ <img src="logo-btk.png" alt="Escudo oficial de la liga">
+ <h1>INAZUMISMO</h1><div class="liga">BATUKI LEAGUE</div>
+ <div class="consejo" id="consejoCarga"></div>
+ <div class="idiomas" onclick="event.stopPropagation()">
+  <button class="idioma-btn" data-idioma="es" onclick="cambiarIdioma('es')">🇪🇸 Español</button>
+  <button class="idioma-btn" data-idioma="en" onclick="cambiarIdioma('en')">🇬🇧 English</button>
+ </div>
+ <div class="toca">👆 Toca para empezar</div>
+ <div class="mut ver" style="margin-top:8px">Versión 0.2.7</div>
+</div>
+<header><img src="logo-btk.png" alt="" style="width:40px;height:40px;border-radius:50%;flex:0 0 auto"><div><div class="ttl">INAZUMISMO · BATUKI LEAGUE</div><div class="sub" id="hsub">Versión 0.2.7</div></div></header>
+<main id="app"></main>
+<nav id="nav" style="display:none"></nav>
+<div id="modal"></div>
+<script src="shim.js"></script>
+</body></html>

@@ -24,3 +24,5 @@ jobs:
           git add docs
           git commit -m "Actualizar web a 0.6.0" || echo "sin cambios"
           git push
+
+# code64

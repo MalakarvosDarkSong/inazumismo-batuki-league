@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.6.0 */
 const VERSION='0.6.0';
-const VERSION_CODE=63;
+const VERSION_CODE=64;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -29831,22 +29831,26 @@ function aplicarCodigo(codigo){
  guardar();
  return {ok:true,cantidad:100,presupuesto:e.presupuesto};
 }
-function enviarCodigo(){
- const el=$('codigoInput');const r=aplicarCodigo(el?el.value:'');
- if(r.ok){render();modal((r.cantidad?'<h2>💰 +100 M</h2><p>'+L('Presupuesto: ','Budget: ')+fmtM(r.presupuesto)+' M</p>':'<h2>⏩</h2>')
+function htmlPanelSecreto060(cabecera){
+ return (cabecera||'')
   +'<button class="btn" onclick="ejecutarSimularDiezTemporadas()">⏩ '
   +L('Simular 10 temporadas seguidas','Simulate 10 seasons in a row')+'</button>'
   +'<button class="btn" onclick="aplicarCodigoCanteraUI()">📝 '
-  +L('Precontrato gratis con todos tus canteranos (14-17)','Free pre-contract with all your academy players (14-17)')+'</button>')}
+  +L('Precontrato gratis con todos tus canteranos (14-17)','Free pre-contract with all your academy players (14-17)')+'</button>'
+  +'<div id="panel-dinastia060">'+htmlPanelDinastia060()+'</div>';
+}
+function enviarCodigo(){
+ const el=$('codigoInput');const r=aplicarCodigo(el?el.value:'');
+ if(r.ok){render();modal(htmlPanelSecreto060(r.cantidad
+  ?'<h2>💰 +100 M</h2><p>'+L('Presupuesto: ','Budget: ')+fmtM(r.presupuesto)+' M</p>'
+  :'<h2>👑</h2><p>'+L('Modo observador: sin dinero ni cantera propia, pero puedes simular y crear una dinastía en cualquier club.',
+    'Observer mode: no money or academy of your own, but you can simulate and create a dynasty at any club.')+'</p>'))}
  else aviso(L('Código no válido.','Invalid code.'));
 }
 function aplicarCodigoCanteraUI(){
  const r=aplicarCodigoCantera(G);
  guardar();render();
- modal('<h2>📝</h2><p>'+esc(r.msg)+'</p>'
-  +'<button class="btn" onclick="ejecutarSimularDiezTemporadas()">⏩ '
-  +L('Simular 10 temporadas seguidas','Simulate 10 seasons in a row')+'</button>'
-  +'<div id="panel-dinastia060">'+htmlPanelDinastia060()+'</div>');
+ modal(htmlPanelSecreto060('<h2>📝</h2><p>'+esc(r.msg)+'</p>'));
 }
 function vistaMas(){
  return `<h2>${L('Más','More')}</h2>
@@ -36935,8 +36939,8 @@ function vistaPreviaLinaje060(equipo,camiseta){
  const img=(sexo,g,label)=>'<div style="display:inline-block;text-align:center;margin:2px">'
   +'<img src="'+caraLinaje060(equipo,camiseta,sexo,g)+'" style="width:54px;height:54px;object-fit:cover;border-radius:8px" alt="">'
   +'<div class="mut" style="font-size:11px">'+label+'</div></div>';
- return img('chico',2,'Hijo')+img('chica',2,'Hija')+img('chico',4,'Nieto')
-  +img('chica',4,'Nieta')+img('chico',7,'Gen. lejana')+img('chica',7,'Gen. lejana');
+ return img('chico',2,L('Hijo','Son'))+img('chica',2,L('Hija','Daughter'))+img('chico',4,L('Nieto','Grandson'))
+  +img('chica',4,L('Nieta','Granddaughter'))+img('chico',7,L('Gen. lejana','Far generation'))+img('chica',7,L('Gen. lejana','Far generation'));
 }
 function nuevoBorradorDinastia060(){
  return {nombre:'',apellido:'',club:G.miEquipo>=0?G.miEquipo:12,edad:18,sexo:'chico',
@@ -36977,17 +36981,18 @@ function prestigioCasa060(G,apellido){
  const generaciones=Math.max(1,...miembros.map(p=>p.dinastia||p.generacion||1));
  const puntos=titulos*12+premios*8+capitanias*10+(generaciones-1)*15+miembros.length*2;
  const nivel=puntos>=220?'Casa legendaria':puntos>=130?'Casa grande':puntos>=65?'Casa respetada':puntos>=25?'Casa naciente':'Casa nueva';
+ const nivelEn=puntos>=220?'Legendary house':puntos>=130?'Great house':puntos>=65?'Respected house':puntos>=25?'Rising house':'New house';
  return {apellido:apellido,miembros:miembros.length,titulos:titulos,premios:premios,
-  capitanias:capitanias,generaciones:generaciones,puntos:puntos,nivel:nivel};
+  capitanias:capitanias,generaciones:generaciones,puntos:puntos,nivel:nivel,nivelEn:nivelEn};
 }
 function objetivosDinastia060(G,apellido){
  const pr=prestigioCasa060(G,apellido);
  return [
-  {texto:'Primer título con un miembro de la casa',hecho:pr.titulos>0},
-  {texto:'Un capitán de la casa',hecho:pr.capitanias>0},
-  {texto:'Llegar a la tercera generación',hecho:pr.generaciones>=3},
-  {texto:'Cinco títulos de casa',hecho:pr.titulos>=5},
-  {texto:'Casa legendaria (220 de prestigio)',hecho:pr.puntos>=220}];
+  {texto:'Primer título con un miembro de la casa',textoEn:'First title with a house member',hecho:pr.titulos>0},
+  {texto:'Un capitán de la casa',textoEn:'A house captain',hecho:pr.capitanias>0},
+  {texto:'Llegar a la tercera generación',textoEn:'Reach the third generation',hecho:pr.generaciones>=3},
+  {texto:'Cinco títulos de casa',textoEn:'Five house titles',hecho:pr.titulos>=5},
+  {texto:'Casa legendaria (220 de prestigio)',textoEn:'Legendary house (220 prestige)',hecho:pr.puntos>=220}];
 }
 function aplicarRasgoDinastia060(p,rasgo){
  p.rasgoFamiliar=rasgo;
@@ -37000,7 +37005,7 @@ function crearFundadorDinastia060(G,borrador){
  asegurar060(G);
  const b=Object.assign(nuevoBorradorDinastia060(),borrador||{});
  const nombre=String(b.nombre||'').trim(),apellido=String(b.apellido||'').trim();
- if(!nombre||!apellido)return {ok:false,motivo:'Falta nombre o apellido.'};
+ if(!nombre||!apellido)return {ok:false,motivo:L('Falta nombre o apellido.','First name or surname is missing.')};
  const club=G.equipos[clamp(parseInt(b.club)||0,0,19)];
  const edad=clamp(parseInt(b.edad)||18,14,45);
  const media=clamp(parseInt(b.media)||86,70,99);
@@ -37098,10 +37103,10 @@ function anadirHijoDinastia060(G,apellido,padrePid){
  const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido);
  const padre=padrePid!=null?jugadorPorId(G,padrePid)
   :reg?jugadorPorId(G,reg.fundadorPid):null;
- if(!padre)return {ok:false,motivo:'Sin padre válido.'};
+ if(!padre)return {ok:false,motivo:L('Sin padre válido.','No valid father.')};
  const club=G.equipos[padre.equipo!=null?padre.equipo:(padre.ultimoClub!=null?padre.ultimoClub:(reg?reg.club:0))];
  const hijo=crearRegen(G,padre,club);
- if(!hijo)return {ok:false,motivo:'No se pudo crear.'};
+ if(!hijo)return {ok:false,motivo:L('No se pudo crear.','It could not be created.')};
  if(reg){aplicarRasgoDinastia060(hijo,reg.rasgo);hijo.dinastiaCreada=true}
  evolucionarTecnicaDinastia060(G,hijo);
  guardar();
@@ -37109,7 +37114,7 @@ function anadirHijoDinastia060(G,apellido,padrePid){
 }
 function cambiarCaraFuturaDinastia060(G,apellido,equipo,camiseta){
  const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido);
- if(!reg)return {ok:false,motivo:'Casa no encontrada.'};
+ if(!reg)return {ok:false,motivo:L('Casa no encontrada.','House not found.')};
  reg.caraEquipo=equipo;reg.caraCamiseta=camiseta;
  const fundador=jugadorPorId(G,reg.fundadorPid);
  if(fundador){fundador.fundadorEquipo=equipo;fundador.fundadorCamiseta=camiseta}
@@ -37117,7 +37122,7 @@ function cambiarCaraFuturaDinastia060(G,apellido,equipo,camiseta){
 }
 function moverRamaDinastia060(G,apellido,clubId){
  const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido);
- if(!reg)return {ok:false,motivo:'Casa no encontrada.'};
+ if(!reg)return {ok:false,motivo:L('Casa no encontrada.','House not found.')};
  const destino=G.equipos[clamp(clubId,0,19)];let movidos=0;
  G.equipos.forEach(e=>{
   (e.cantera||[]).slice().forEach(p=>{
@@ -37149,14 +37154,16 @@ function importarDinastia060(G,codigo){
    club:datos.club,edad:18,linea:datos.linea,media:datos.media,personalidad:datos.personalidad,
    caraEquipo:datos.caraEquipo,caraCamiseta:datos.caraCamiseta,rasgo:datos.rasgo,
    tecnicaPrincipal:(datos.tecnicas||[])[0],tecnicas:(datos.tecnicas||[]).slice(1)});
- }catch(e){return {ok:false,motivo:'Código no válido.'}}
+ }catch(e){return {ok:false,motivo:L('Código no válido.','Invalid code.')}}
 }
 function estatuaDinastia060(G,apellido){
  const pr=prestigioCasa060(G,apellido);
  return pr.puntos>=130;
 }
 function htmlPanelDinastia060(){
- if(!dinastiaBorrador)dinastiaBorrador=nuevoBorradorDinastia060();
+ dinastiaBorrador=Object.assign(nuevoBorradorDinastia060(),dinastiaBorrador||{});
+ if(!Array.isArray(dinastiaBorrador.tecnicas))dinastiaBorrador.tecnicas=['','',''];
+ while(dinastiaBorrador.tecnicas.length<3)dinastiaBorrador.tecnicas.push('');
  const b=dinastiaBorrador;
  const linajes=linajesCara060().filter(x=>
   (b.filtroClub===''||x.equipo===parseInt(b.filtroClub))
@@ -37164,54 +37171,77 @@ function htmlPanelDinastia060(){
   &&(!b.filtroTexto||normTxt(x.full).includes(normTxt(b.filtroTexto))));
  const tecnicas=tecnicasCatalogo060(b.linea);
  const casas=(G.dinastiasCreadas||[]);
- return '<div class="card"><h3>👑 Crear dinastía propia</h3>'
-  +'<p class="mut">Fundador en partida empezada, en cualquier club. Su casa tendrá panteón, rasgo, técnica que evoluciona y prestigio.</p>'
-  +'<label>Nombre <input id="din-nombre" value="'+esc(b.nombre)+'" oninput="dinastiaBorrador.nombre=this.value"></label> '
-  +'<label>Apellido <input id="din-apellido" value="'+esc(b.apellido)+'" oninput="dinastiaBorrador.apellido=this.value"></label><br>'
-  +'<label>Club <select onchange="dinastiaBorrador.club=parseInt(this.value)">'
-  +G.equipos.map(e=>'<option value="'+e.id+'"'+(b.club===e.id?' selected':'')+'>'+esc(e.nombre)+'</option>').join('')+'</select></label> '
-  +'<label>Edad <select onchange="dinastiaBorrador.edad=parseInt(this.value);refrescarPanelDinastia060()">'
-  +[14,16,18,19,20,21,22,23,24,25,36].map(ed=>'<option value="'+ed+'"'+(b.edad===ed?' selected':'')+'>'
-   +(ed===36?'Retirado con hijos':ed+' años')+'</option>').join('')+'</select></label> '
-  +'<label>Posición <select onchange="dinastiaBorrador.linea=this.value;refrescarPanelDinastia060()">'
+ const personalidades={lider:L('líder','leader'),ambicioso:L('ambicioso','ambitious'),
+  tranquilo:L('tranquilo','calm'),rebelde:L('rebelde','rebel'),timido:L('tímido','shy'),payaso:L('payaso','joker')};
+ const ayudaEdad=b.edad===14?L('Entra en la cantera de ese club y juega Sub21.','He joins that club academy and plays U21.')
+  :b.edad===16?L('Entra en cantera/Sub21 y ya puede subir al primer equipo.','He joins academy/U21 and can already be promoted to the first team.')
+  :b.edad>=34?L('Ya está retirado. Si pones hijos, nacen en la cantera del club elegido.','He is already retired. If you add children, they enter the chosen club academy.')
+  :L('Entra directo en el primer equipo del club elegido.','He goes straight into the chosen club first team.');
+ return '<div class="card"><h3>👑 '+L('Crear dinastía propia','Create your own dynasty')+'</h3>'
+  +'<p class="mut">'+L('Paso a paso, en llano. Creas un fundador nuevo en esta partida y su apellido se convierte en una casa con hijos, panteón y prestigio.',
+    'Step by step, plainly. You create a new founder in this save and his surname becomes a house with children, a pantheon and prestige.')+'</p>'
+  +'<h4>1. '+L('¿Quién funda la casa?','Who founds the house?')+'</h4>'
+  +'<p class="mut">'+L('El fundador es el primero de la dinastía. Sus hijos llevarán su apellido.',
+    'The founder is the first member of the dynasty. His children will carry his surname.')+'</p>'
+  +'<label>'+L('Nombre','First name')+' <input id="din-nombre" value="'+esc(b.nombre||'')+'" oninput="dinastiaBorrador.nombre=this.value"></label> '
+  +'<label>'+L('Apellido de la casa','House surname')+' <input id="din-apellido" value="'+esc(b.apellido||'')+'" oninput="dinastiaBorrador.apellido=this.value"></label><br>'
+  +'<label>'+L('Posición','Position')+' <select onchange="dinastiaBorrador.linea=this.value;refrescarPanelDinastia060()">'
   +LINEAS.map(l=>'<option value="'+l+'"'+(b.linea===l?' selected':'')+'>'+l+'</option>').join('')+'</select></label> '
-  +'<label>Media <input type="number" min="70" max="99" value="'+b.media+'" style="width:64px" onchange="dinastiaBorrador.media=parseInt(this.value)"></label><br>'
-  +'<label>Personalidad <select onchange="dinastiaBorrador.personalidad=this.value">'
-  +['lider','ambicioso','tranquilo','rebelde','timido','payaso'].map(p=>'<option value="'+p+'"'+(b.personalidad===p?' selected':'')+'>'+p+'</option>').join('')+'</select></label> '
-  +'<label>Agencia <select onchange="dinastiaBorrador.agenciaTipo=this.value">'
-  +Object.keys(AGENCIA_TIPOS).map(t=>'<option value="'+t+'"'+(b.agenciaTipo===t?' selected':'')+'>'+agenciaTipoNom(t)+'</option>').join('')+'</select></label> '
-  +'<label>Rasgo <select onchange="dinastiaBorrador.rasgo=this.value">'
-  +Object.entries(rasgosDinastia060()).map(([k,v])=>'<option value="'+k+'"'+(b.rasgo===k?' selected':'')+'>'+v.es+'</option>').join('')+'</select></label> '
-  +(b.edad>=34?'<label>Hijos al crear <input type="number" min="0" max="4" value="'+b.hijos+'" style="width:56px" onchange="dinastiaBorrador.hijos=parseInt(this.value)"></label>':'')
-  +'<h4>Caras de la casa</h4>'
-  +'<select onchange="dinastiaBorrador.filtroClub=this.value;refrescarPanelDinastia060()"><option value="">Todos los clubes</option>'
-  +G.equipos.map(e=>'<option value="'+e.id+'"'+(String(b.filtroClub)===String(e.id)?' selected':'')+'>'+esc(e.short)+'</option>').join('')+'</select> '
-  +'<select onchange="dinastiaBorrador.filtroLinea=this.value;refrescarPanelDinastia060()"><option value="">Todas las líneas</option>'
+  +'<label>'+L('Media','Overall')+' <input type="number" min="70" max="99" value="'+b.media+'" style="width:64px" onchange="dinastiaBorrador.media=parseInt(this.value)"></label> '
+  +'<label>'+L('Personalidad','Personality')+' <select onchange="dinastiaBorrador.personalidad=this.value">'
+  +Object.keys(personalidades).map(p=>'<option value="'+p+'"'+(b.personalidad===p?' selected':'')+'>'+personalidades[p]+'</option>').join('')+'</select></label> '
+  +'<label>'+L('Agencia','Agency')+' <select onchange="dinastiaBorrador.agenciaTipo=this.value">'
+  +Object.keys(AGENCIA_TIPOS).map(t=>'<option value="'+t+'"'+(b.agenciaTipo===t?' selected':'')+'>'+agenciaTipoNom(t)+'</option>').join('')+'</select></label>'
+  +'<h4>2. '+L('¿Dónde y con qué edad entra?','Where and at what age does he enter?')+'</h4>'
+  +'<label>'+L('Club donde entra','Club he joins')+' <select onchange="dinastiaBorrador.club=parseInt(this.value)">'
+  +G.equipos.map(e=>'<option value="'+e.id+'"'+(b.club===e.id?' selected':'')+'>'+esc(e.name||e.short||('Club '+(e.id+1)))+'</option>').join('')+'</select></label> '
+  +'<label>'+L('Edad de entrada','Entry age')+' <select onchange="dinastiaBorrador.edad=parseInt(this.value);refrescarPanelDinastia060()">'
+  +[14,16,18,19,20,21,22,23,24,25,36].map(ed=>'<option value="'+ed+'"'+(b.edad===ed?' selected':'')+'>'
+   +(ed===36?L('Retirado con hijos','Retired with children'):ed+' '+L('años','years old'))+'</option>').join('')+'</select></label>'
+  +'<p class="mut">'+ayudaEdad+' '+L('Puede ser tu club o cualquier otro.','It can be your club or any other.')+'</p>'
+  +(b.edad>=34?'<label>'+L('Hijos iniciales en cantera','Initial academy children')+' <input type="number" min="0" max="4" value="'+b.hijos+'" style="width:56px" onchange="dinastiaBorrador.hijos=parseInt(this.value)"></label>'
+   +'<p class="mut">'+L('Solo el fundador retirado puede empezar ya con hijos.','Only a retired founder can start with children already.')+'</p>':'')
+  +'<h4>3. '+L('Cara y linaje de la familia','Family face and lineage')+'</h4>'
+  +'<p class="mut">'+L('Elige una cara base. No copias a ese jugador: tomas su línea de caras para que hijos e hijas se parezcan a la familia. Mira la vista previa antes de crear.',
+    'Choose a base face. You are not copying that player: you take his face line so sons and daughters look like family. Check the preview before creating.')+'</p>'
+  +'<select onchange="dinastiaBorrador.filtroClub=this.value;refrescarPanelDinastia060()"><option value="">'+L('Todos los clubes','All clubs')+'</option>'
+  +G.equipos.map(e=>'<option value="'+e.id+'"'+(String(b.filtroClub)===String(e.id)?' selected':'')+'>'+esc(e.name||e.short||('Club '+(e.id+1)))+'</option>').join('')+'</select> '
+  +'<select onchange="dinastiaBorrador.filtroLinea=this.value;refrescarPanelDinastia060()"><option value="">'+L('Todas las líneas','All lines')+'</option>'
   +LINEAS.map(l=>'<option value="'+l+'"'+(b.filtroLinea===l?' selected':'')+'>'+l+'</option>').join('')+'</select> '
-  +'<input placeholder="Buscar linaje" value="'+esc(b.filtroTexto)+'" oninput="dinastiaBorrador.filtroTexto=this.value" onchange="refrescarPanelDinastia060()">'
+  +'<input placeholder="'+L('Buscar linaje','Search lineage')+'" value="'+esc(b.filtroTexto||'')+'" oninput="dinastiaBorrador.filtroTexto=this.value" onchange="refrescarPanelDinastia060()">'
   +'<div style="max-height:220px;overflow:auto;margin:6px 0">'
-  +linajes.slice(0,80).map(x=>'<button class="btn mini" onclick="elegirCaraDinastia060('+x.equipo+',\''+esc(x.camiseta).replace(/'/g,"\\'")+'\')">'
+  +linajes.slice(0,80).map(x=>'<button class="btn mini" onclick="elegirCaraDinastia060('+x.equipo+','+x.camiseta+')">'
    +'<img src="'+caraLinaje060(x.equipo,x.camiseta,'chico',2)+'" style="width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle"> '
-   +esc(x.full)+' · '+x.linea+'</button>').join(' ')
-  +'</div><p><b>Vista previa:</b><br>'+vistaPreviaLinaje060(b.caraEquipo,b.caraCamiseta)+'</p>'
-  +'<h4>Supertécnicas (principal + 3)</h4>'
-  +'<input list="tec-din" placeholder="Principal" value="'+esc(b.tecnicaPrincipal)+'" oninput="dinastiaBorrador.tecnicaPrincipal=this.value"> '
-  +[0,1,2].map(i=>'<input list="tec-din" placeholder="Técnica '+(i+2)+'" value="'+esc(b.tecnicas[i]||'')+'" oninput="dinastiaBorrador.tecnicas['+i+']=this.value">').join(' ')
-  +'<datalist id="tec-din">'+tecnicas.map(t=>'<option value="'+esc(t.nombre)+'">').join('')+'</datalist>'
-  +'<p class="mut">Elige del catálogo o escribe nombre propio: se equilibra por posición y media.</p>'
-  +'<button class="btn" onclick="crearDinastiaUI060()">👑 Crear fundador y casa</button>'
-  +(casas.length?'<h4>Casas creadas</h4>'+casas.map(c=>{
+   +esc(x.full||x.nombre||'')+' · '+x.linea+'</button>').join(' ')
+  +'</div><p><b>'+L('Así se verán hijo, hija, nietos y generaciones lejanas:','This is how son, daughter, grandchildren and far generations will look:')+'</b><br>'
+  +vistaPreviaLinaje060(b.caraEquipo,b.caraCamiseta)+'</p>'
+  +'<h4>4. '+L('Técnicas y rasgo familiar','Techniques and family trait')+'</h4>'
+  +'<p class="mut">'+L('La técnica principal se hereda siempre y puede evolucionar a II/III si un hijo supera al padre. Elige del catálogo o escribe un nombre propio; la potencia se equilibra sola.',
+    'The main technique is always inherited and can evolve to II/III if a son surpasses his father. Pick from the catalogue or write your own name; power is balanced automatically.')+'</p>'
+  +'<input list="tec-din" placeholder="'+L('Técnica principal','Main technique')+'" value="'+esc(b.tecnicaPrincipal||'')+'" oninput="dinastiaBorrador.tecnicaPrincipal=this.value"> '
+  +[0,1,2].map(i=>'<input list="tec-din" placeholder="'+L('Técnica ','Technique ')+(i+2)+'" value="'+esc(b.tecnicas[i]||'')+'" oninput="dinastiaBorrador.tecnicas['+i+']=this.value">').join(' ')
+  +'<datalist id="tec-din">'+tecnicas.map(t=>'<option value="'+esc(t.nombre||'')+'">').join('')+'</datalist><br>'
+  +'<label>'+L('Rasgo de la casa','House trait')+' <select onchange="dinastiaBorrador.rasgo=this.value">'
+  +Object.entries(rasgosDinastia060()).map(([k,v])=>'<option value="'+k+'"'+(b.rasgo===k?' selected':'')+'>'+L(v.es,v.en)+'</option>').join('')+'</select></label>'
+  +'<p class="mut">'+L('El rasgo es el carácter de sangre: orgullo, técnica, capitanes, raíz de cantera o sangre rebelde.',
+    'The trait is the blood character: pride, technique, captains, academy root or rebel blood.')+'</p>'
+  +'<h4>5. '+L('Crear y qué pasa después','Create and what happens next')+'</h4>'
+  +'<p class="mut">'+L('Al crear, el fundador entra en el club y edad elegidos, la casa aparece en su panteón y gana prestigio con títulos, capitanes y generaciones. Si juega toda su vida en un club, será one-club man y sus hijos directos irán a la cantera de ese club; un nieto solo si su padre también es one-club man.',
+    'On creation, the founder enters the chosen club at the chosen age, the house appears in its pantheon and gains prestige through titles, captains and generations. If he plays his whole career at one club, he becomes a one-club man and his direct children go to that club academy; a grandchild only if his father is also a one-club man.')+'</p>'
+  +'<button class="btn" onclick="crearDinastiaUI060()">👑 '+L('Crear fundador y casa','Create founder and house')+'</button>'
+  +(casas.length?'<h4>'+L('Casas creadas','Created houses')+'</h4>'+casas.map(c=>{
      const pr=prestigioCasa060(G,c.apellido);
-     return '<div class="card"><b>Casa '+esc(c.apellido)+'</b> · '+pr.nivel+' · prestigio '+pr.puntos
-      +' · '+pr.miembros+' miembros · '+pr.titulos+' títulos'+(estatuaDinastia060(G,c.apellido)?' · 🗿 Estatua en el museo':'')
-      +'<br><span class="mut">'+objetivosDinastia060(G,c.apellido).map(o=>(o.hecho?'✅ ':'⬜ ')+o.texto).join(' · ')+'</span>'
-      +'<br><button class="btn mini" onclick="anadirHijoDinastiaUI060(\''+esc(c.apellido)+'\')">Añadir hijo</button> '
-      +'<button class="btn mini" onclick="cambiarCaraDinastiaUI060(\''+esc(c.apellido)+'\')">Cara futura = elegida</button> '
-      +'<button class="btn mini" onclick="moverRamaDinastiaUI060(\''+esc(c.apellido)+'\')">Mover rama al club elegido</button> '
-      +'<button class="btn mini" onclick="exportarDinastiaUI060(\''+esc(c.apellido)+'\')">Exportar código</button></div>';
+     return '<div class="card"><b>'+L('Casa ','House ')+esc(c.apellido||'')+'</b> · '+L(pr.nivel,pr.nivelEn)+' · '+L('prestigio','prestige')+' '+pr.puntos
+      +' · '+pr.miembros+' '+L('miembros','members')+' · '+pr.titulos+' '+L('títulos','titles')
+      +(estatuaDinastia060(G,c.apellido)?' · 🗿 '+L('Estatua en el museo','Statue in the museum'):'')
+      +'<br><span class="mut">'+objetivosDinastia060(G,c.apellido).map(o=>(o.hecho?'✅ ':'⬜ ')+L(o.texto,o.textoEn)).join(' · ')+'</span>'
+      +'<br><button class="btn mini" onclick="anadirHijoDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Añadir hijo','Add child')+'</button> '
+      +'<button class="btn mini" onclick="cambiarCaraDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Cara futura = elegida','Future face = selected')+'</button> '
+      +'<button class="btn mini" onclick="moverRamaDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Mover rama al club elegido','Move branch to selected club')+'</button> '
+      +'<button class="btn mini" onclick="exportarDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Exportar código','Export code')+'</button></div>';
     }).join(''):'')
-  +'<p><input id="din-import" placeholder="Pegar código de dinastía" style="width:70%"> '
-  +'<button class="btn mini" onclick="importarDinastiaUI060()">Importar</button></p></div>';
+  +'<p><input id="din-import" placeholder="'+L('Pegar código de dinastía','Paste dynasty code')+'" style="width:70%"> '
+  +'<button class="btn mini" onclick="importarDinastiaUI060()">'+L('Importar','Import')+'</button></p></div>';
 }
 function refrescarPanelDinastia060(){
  const el=document.getElementById('panel-dinastia060');
@@ -37224,32 +37254,32 @@ function elegirCaraDinastia060(equipo,camiseta){
 function crearDinastiaUI060(){
  const r=crearFundadorDinastia060(G,dinastiaBorrador);
  if(!r.ok){aviso(r.motivo);return}
- aviso('Casa '+r.registro.apellido+' creada: '+nombreCompleto(r.fundador)+' en '+G.equipos[r.registro.club].short
-  +(r.hijos.length?'. Hijos en cantera: '+r.hijos.map(nombreCompleto).join(', '):''));
+ aviso(L('Casa ','House ')+r.registro.apellido+L(' creada: ',' created: ')+nombreCompleto(r.fundador)+L(' en ',' at ')+G.equipos[r.registro.club].short
+  +(r.hijos.length?L('. Hijos en cantera: ','. Children in the academy: ')+r.hijos.map(nombreCompleto).join(', '):''));
  refrescarPanelDinastia060();
 }
 function anadirHijoDinastiaUI060(apellido){
  const r=anadirHijoDinastia060(G,apellido);
- aviso(r.ok?'Hijo añadido: '+nombreCompleto(r.hijo):r.motivo);refrescarPanelDinastia060();
+ aviso(r.ok?L('Hijo añadido: ','Child added: ')+nombreCompleto(r.hijo):r.motivo);refrescarPanelDinastia060();
 }
 function cambiarCaraDinastiaUI060(apellido){
  const r=cambiarCaraFuturaDinastia060(G,apellido,dinastiaBorrador.caraEquipo,dinastiaBorrador.caraCamiseta);
- aviso(r.ok?'Cara futura cambiada para la Casa '+apellido+'. Los ya nacidos no cambian.':r.motivo);
+ aviso(r.ok?L('Cara futura cambiada para la Casa ','Future face changed for House ')+apellido+L('. Los ya nacidos no cambian.','. Those already born do not change.'):r.motivo);
  refrescarPanelDinastia060();
 }
 function moverRamaDinastiaUI060(apellido){
  const r=moverRamaDinastia060(G,apellido,dinastiaBorrador.club);
- aviso(r.ok?'Rama movida: '+r.movidos+' menores a '+r.club.short+'.':r.motivo);
+ aviso(r.ok?L('Rama movida: ','Branch moved: ')+r.movidos+L(' menores a ',' minors to ')+r.club.short+'.':r.motivo);
  refrescarPanelDinastia060();
 }
 function exportarDinastiaUI060(apellido){
  const codigo=exportarDinastia060(G,apellido);
- aviso('Código Casa '+apellido+': '+codigo);
+ aviso(L('Código Casa ','House code ')+apellido+': '+codigo);
 }
 function importarDinastiaUI060(){
  const el=document.getElementById('din-import');
  const r=importarDinastia060(G,el?el.value:'');
- aviso(r.ok?'Dinastía importada: Casa '+r.registro.apellido:r.motivo);
+ aviso(r.ok?L('Dinastía importada: Casa ','Dynasty imported: House ')+r.registro.apellido:r.motivo);
  refrescarPanelDinastia060();
 }
 

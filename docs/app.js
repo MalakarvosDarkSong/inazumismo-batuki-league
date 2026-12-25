@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.5.4 */
 const VERSION='0.5.4';
-const VERSION_CODE=59;
+const VERSION_CODE=60;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -22652,7 +22652,7 @@ function fmtSueldo(v){const euros=Math.max(1000,Math.round((v||0)*1000000/1000)*
  return fmtMiles(euros,'.')+'€ a la semana'}
 const RAREZA_NOM={bronce:'BRONCE',plata:'PLATA',oro:'ORO',brillante:'ORO BRILLANTE',platino:'PLATINO'};
 const RAREZA_EST={bronce:'★',plata:'★★',oro:'★★★',brillante:'★★★★',platino:'★★★★★'};
-function finVacias(){return {taquillaCasa:0,taquillaFuera:0,copa:0,premios:0,presidente:0,fichajes:0,ventas:0,cesiones:0,sueldos:0,estadio:0,viajes:0,instalaciones:0,impuestos:0,patrocinador:0,tienda:0,seguro:0,deuda:0,tv:0}}
+function finVacias(){return {taquillaCasa:0,taquillaFuera:0,copa:0,premios:0,presidente:0,fichajes:0,ventas:0,cesiones:0,precontratos:0,sueldos:0,estadio:0,viajes:0,instalaciones:0,impuestos:0,patrocinador:0,tienda:0,seguro:0,deuda:0,tv:0}}
 function ingreso(G,e,concepto,cantidad){
  if(!e.fin)e.fin=finVacias();
  cantidad=Math.round(cantidad*10)/10;
@@ -22683,7 +22683,7 @@ function clausulaDe(p){
  if(p.contratoDetalle&&p.contratoDetalle.clausula)return p.contratoDetalle.clausula;
  return Math.round(valorJugador(p)*2.5);
 }
-function masaSalarial(e){return e.jugadores.reduce((s,p)=>s+salarioJugador(p),0)+e.staff.reduce((s,x)=>s+salarioStaff(x),0)}
+function masaSalarial(e){return e.jugadores.reduce((s,p)=>s+salarioJugador(p),0)+e.staff.reduce((s,x)=>s+salarioStaff(x),0)+(typeof costePrecontratosJornada==='function'?costePrecontratosJornada(e):0)}
 
 /* Marcas parodia: parecidas en espíritu, nunca la marca real ni su logo.
    Cada una con su logo propio dibujado en SVG. */
@@ -22799,6 +22799,12 @@ function gastosJornada(G,partidos){
   // sueldos de cedidos cuyo salario paga este club siendo propietario
   G.equipos.forEach(x=>x.jugadores.forEach(p=>{if(p.cedidoDe===e.id&&p.cesion&&p.cesion.salario==='origen')sueldos+=salarioJugador(p)}));
   sueldos+=e.staff.reduce((s,x)=>s+salarioStaff(x),0);
+  // sueldo juvenil de precontratos desde los 16: se paga con
+  // los sueldos (si no, el redondeo a 0,1 M se lo comería) y
+  // se anota también en su concepto de finanzas
+  const costePre=(typeof costePrecontratosJornada==='function'?costePrecontratosJornada(e):0);
+  if(costePre>0){sueldos+=costePre;if(!e.fin)e.fin=finVacias();
+   e.fin.precontratos=Math.round(((e.fin.precontratos||0)-costePre)*1000)/1000}
   ingreso(G,e,'sueldos',-sueldos);
   const mant=.04*(eco.inst.estadio+eco.inst.cantera+eco.inst.medico);
   ingreso(G,e,'instalaciones',-mant);
@@ -22862,6 +22868,8 @@ function impuestosTemporada(G){
 
 function ventanaMercado(G){return G.temporada+'-'+(G.fase==='pre'||G.jornada<=19?'pre':'invierno')}
 function bloqueoMovimiento(G,p){
+ if(typeof precontratoCanteraActivo==='function'&&precontratoCanteraActivo(p))
+  return L('📝 '+p.n+' tiene precontrato de cantera hasta los 18: no puede ser vendido, cedido ni arrastrado por la salida de su padre antes de cumplirlos.','📝 '+p.n+' has an academy pre-contract until 18: he cannot be sold, loaned or dragged away by his father’s exit before then.');
  if(typeof enCantera==='function'&&enCantera(G,p)&&p.edad<19)
   return L('Intocable: '+p.n+' tiene '+p.edad+' años y está en la cantera Sub21. Nadie puede ficharle hasta los 19.','Untouchable: '+p.n+' is '+p.edad+' and in the U21 academy. Nobody can sign him until he is 19.');
  if(p.esOculto)return L('El Oculto es un NPC temporal de media 75: no se puede fichar, vender ni ceder. Se irá solo cuando el club tenga jugadores reales suficientes en su línea.','The Hidden One is a temporary 75-overall NPC: he cannot be signed, sold or loaned. He will leave on his own once the club has enough real players in his line.');
@@ -23514,13 +23522,14 @@ function asegurarDatos(G){
  migrar054(G); // fantasma 0.5.3: referencias de nombre y caras recortadas bien
  migrar055(G); // 0.5.4: Sub25, nadie retirado joven, cantera 80
  migrar056(G); // fantasma 0.5.4: hijos de cedidos vuelven al club dueño
+ migrar057(G); // fantasma 0.5.4 code60: precontrato de cantera (sin inventar ninguno)
  asegurarSexoCarasRegen(G); // 0.5.2: chico/chica y hermanos sin repetir cara
  asegurarPuestosNuevos(G); // 0.5.2: puestos nuevos si ya hay regens
  asegurarTopeCantera(G); // 0.5.4: cantera máximo 80
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
  enlazarCargos(G);
- G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version=VERSION;
+ G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;G.version=VERSION;
  return G;
 }
 function crearPartida(miEquipo){
@@ -23540,7 +23549,7 @@ function crearPartida(miEquipo){
   asegurarCapitania(G,e,{temporada:1})});
  sincronizarCapitanes(G);
  G.copa=crearCopa(G);
- G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;
+ G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;
  inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);
  return G;
 }
@@ -24640,7 +24649,7 @@ function onceSub21(G,e){
   // rotación suave: quien más ha jugado cede sitio, para que
   // crezca toda la cantera y no solo once
   const deLinea=disp.filter(p=>p.l===l)
-   .sort((a,b)=>(b.media-(b.sub21St?b.sub21St.pj:0)*.01)-(a.media-(a.sub21St?a.sub21St.pj:0)*.01)||b.media-a.media);
+   .sort((a,b)=>((b.media+(precontratoCanteraActivo(b,e.id)&&b.precontratoCantera.plan==='minutos'?2:0))-(b.sub21St?b.sub21St.pj:0)*.01)-((a.media+(precontratoCanteraActivo(a,e.id)&&a.precontratoCantera.plan==='minutos'?2:0))-(a.sub21St?a.sub21St.pj:0)*.01)||b.media-a.media);
   xi.push.apply(xi,deLinea.slice(0,cupo[l]));
   for(let i=deLinea.length;i<cupo[l];i++)
    xi.push({pid:-(e.id*100+xi.length+1),equipo:e.id,n:'El Oculto',full:'El Oculto',
@@ -24773,6 +24782,7 @@ function ficharSub21(G,p,comprador,precio,opts){
   comprador.cantera.push(p);
  }
  p.equipo=comprador.id;p.ultimoClub=comprador.id;p.cedidoDe=null;p.cesion=null;
+ delete p.precontratoCantera;delete p.precontratoRechazo; // con 19+ la venta es normal
  if(!p.eventos)p.eventos=[];
  p.eventos.push({temporada:G.temporada,tipo:'venta',de:origen.id,a:comprador.id,precio:coste});
  p.ultimoMov=ventanaMercado(G);
@@ -25257,6 +25267,7 @@ function asegurarPuestosNuevos(G){
    el mayor. Nunca se pierde un hijo por el tope. */
 const TOPE_CANTERA=80;
 function liberarCanterano(G,e,p,motivo){
+ if(precontratoCanteraActivo(p,e.id))return false; // blindado hasta los 18: ni por tope ni por edad
  e.cantera=(e.cantera||[]).filter(x=>x.pid!==p.pid);
  marcarRetiradoSub21(p);marcarRetiradoSub25(p);
  p.agenteLibre=true;p.temporadasLibre=0;p.ultimoClub=e.id;
@@ -25277,22 +25288,27 @@ function hacerHuecoCantera(G,e,necesarios){
  necesarios=necesarios==null?1:necesarios;
  let guard=0;
  while(e.cantera.length+necesarios>TOPE_CANTERA&&guard++<160){
-  const mayores=e.cantera.filter(p=>p.edad>=19)
+  // 0.5.4 code60: un protegido por precontrato de cantera no
+  // sale por el tope: antes sale otro, sube quien pueda o la
+  // cantera se pasa un poco de plazas antes que perderle.
+  const sinProteger=p=>!precontratoCanteraActivo(p,e.id);
+  const mayores=e.cantera.filter(p=>p.edad>=19&&sinProteger(p))
    .sort((a,b)=>b.edad-a.edad||a.media-b.media);
   if(mayores.length){liberarCanterano(G,e,mayores[0],'cantera llena: máximo '+TOPE_CANTERA);continue}
   const subibles=e.cantera.filter(p=>p.edad>=16)
-   .sort((a,b)=>b.media-a.media);
+   .sort((a,b)=>(precontratoCanteraActivo(b,e.id)?1:0)-(precontratoCanteraActivo(a,e.id)?1:0)||b.media-a.media);
   if(subibles.length&&e.jugadores.filter(x=>!x.esOculto).length<topePlantilla(G)){
    const p=subibles[0];
    e.cantera=e.cantera.filter(x=>x.pid!==p.pid);
-   marcarRetiradoSub21(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);
+   marcarRetiradoSub21(p);marcarRetiradoSub25(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);
    e.jugadores.push(p);asegurarCapitania(G,e,{excluirPid:p.pid});
+   registrarPromocionPrecontrato(G,p,e);
    prensa026(G,'⬆️ '+nombreCompleto(p)+' sube al primer equipo del '+e.short+' para hacer sitio en una cantera llena (máximo '+TOPE_CANTERA+').',
     '⬆️ '+nombreCompleto(p)+' is promoted to the '+e.short+' first team to make room in a full academy (maximum '+TOPE_CANTERA+').');
    continue;
   }
-  const resto=e.cantera.slice().sort((a,b)=>b.edad-a.edad||a.media-b.media);
-  if(!resto.length)break;
+  const resto=e.cantera.filter(sinProteger).sort((a,b)=>b.edad-a.edad||a.media-b.media);
+  if(!resto.length)break; // todos protegidos: mejor pasar el tope que liberar a un blindado
   liberarCanterano(G,e,resto[0],'cantera llena: máximo '+TOPE_CANTERA);
  }
  return e.cantera.length;
@@ -25390,7 +25406,8 @@ function resumenHijosPadre(G,padre,origen){
  const hijos=hijosDePadreObjetos(G,padre);
  const enCanteraOrigen=hijos.filter(h=>origen&&h.equipo===origen.id&&enCantera(G,h));
  return {
-  siguen:enCanteraOrigen.filter(h=>h.edad>=14&&h.edad<=17),
+  siguen:enCanteraOrigen.filter(h=>h.edad>=14&&h.edad<=17&&!precontratoCanteraActivo(h,origen.id)),
+  protegidos:enCanteraOrigen.filter(h=>precontratoCanteraActivo(h,origen.id)),
   quedan18:enCanteraOrigen.filter(h=>h.edad>=18),
   primerEquipo:hijos.filter(h=>origen&&h.equipo===origen.id&&origen.jugadores.some(x=>x.pid===h.pid)),
   canteraDueno:enCanteraOrigen
@@ -25400,11 +25417,15 @@ function listaHijosTxt(hijos){return hijos.map(h=>(h.full||h.n)+' ('+h.edad+')')
 function textoHijosFichajeHTML(G,padre,origen,destino){
  if(!padre||!origen)return '';
  const r=resumenHijosPadre(G,padre,origen);
- if(!r.siguen.length&&!r.quedan18.length&&!r.primerEquipo.length)return '';
+ if(!r.siguen.length&&!(r.protegidos&&r.protegidos.length)&&!r.quedan18.length&&!r.primerEquipo.length)return '';
  const partesEs=[],partesEn=[];
  if(r.siguen.length){
   partesEs.push('le seguirán a la cantera '+(destino?'del '+destino.short:'del club comprador')+': <b>'+esc(listaHijosTxt(r.siguen))+'</b> (14-17 años)');
   partesEn.push('will follow him to '+(destino?'the '+destino.short+' academy':'the buying club academy')+': <b>'+esc(listaHijosTxt(r.siguen))+'</b> (aged 14-17)');
+ }
+ if(r.protegidos&&r.protegidos.length){
+  partesEs.push('📝 se quedan en el '+origen.short+' hasta los 18 por precontrato de cantera, aunque su padre se vaya: <b>'+esc(listaHijosTxt(r.protegidos))+'</b>');
+  partesEn.push('📝 stay at '+origen.short+' until 18 under an academy pre-contract, even if their father leaves: <b>'+esc(listaHijosTxt(r.protegidos))+'</b>');
  }
  if(r.quedan18.length){
   partesEs.push('se quedan en la cantera del '+origen.short+' por tener 18 o más: <b>'+esc(listaHijosTxt(r.quedan18))+'</b>');
@@ -25420,13 +25441,16 @@ function textoHijosCesionHTML(G,padre,dueno){
  if(!padre||!dueno)return '';
  const r=resumenHijosPadre(G,padre,dueno);
  const lista=r.canteraDueno.length?' <b>'+esc(listaHijosTxt(r.canteraDueno))+'</b>':'';
- return '<div class="aviso">👑 '+L('En cesión no se mueve ningún hijo: su cantera se queda en el club dueño, el '+dueno.short+'.'+(lista?' Hijos en esa cantera:'+lista+'.':''),
-  'No son moves on loan: his academy stays at the owner club, '+dueno.short+'.'+(lista?' Sons in that academy:'+lista+'.':''))+'</div>';
+ const protEs=(r.protegidos&&r.protegidos.length)?' 📝 Con precontrato de cantera hasta los 18: <b>'+esc(listaHijosTxt(r.protegidos))+'</b>.':'';
+ const protEn=(r.protegidos&&r.protegidos.length)?' 📝 With an academy pre-contract until 18: <b>'+esc(listaHijosTxt(r.protegidos))+'</b>.':'';
+ return '<div class="aviso">👑 '+L('En cesión no se mueve ningún hijo: su cantera se queda en el club dueño, el '+dueno.short+'.'+(lista?' Hijos en esa cantera:'+lista+'.':'')+protEs,
+  'No son moves on loan: his academy stays at the owner club, '+dueno.short+'.'+(lista?' Sons in that academy:'+lista+'.':'')+protEn)+'</div>';
 }
 function moverHijosCanteraConPadre(G,padre,destino,origen){
  if(!padre||!destino||(origen&&origen.id===destino.id))return [];
  const hijos=hijosDePadreObjetos(G,padre).filter(h=>
-  h.edad>=14&&h.edad<=17&&enCantera(G,h)&&(!origen||h.equipo===origen.id));
+  h.edad>=14&&h.edad<=17&&enCantera(G,h)&&(!origen||h.equipo===origen.id)&&
+  !precontratoCanteraActivo(h,origen?origen.id:h.equipo));
  if(!hijos.length)return [];
  if(!destino.cantera)destino.cantera=[];
  const yaEstan=new Set(destino.cantera.map(h=>h.pid));
@@ -25460,6 +25484,554 @@ function moverHijosPadreStaff(G,padre,destino,nuevo,origen){
  if(!de||de.id===destino.id)return [];
  return moverHijosCanteraConPadre(G,padre,destino,de);
 }
+
+/* ===== Precontrato de cantera (fantasma 0.5.4 code60) =====
+   Solo se firma con 14 o 15 años, en la cantera del propio
+   club, y blinda al chico hasta los 18: no sigue al padre si
+   este es vendido, se va por Bosman, ejecutan su opción, se
+   retira y entra de staff/presidente/médico en otro club o
+   fallece. Sin cláusula de salida del nuevo club. A los 18
+   vuelven las normas normales (con 19 ya puede ser fichado
+   pagando compensación, como cualquier canterano).
+   El padre decide según su vínculo con el club y tres
+   palancas: prima familiar, sueldo juvenil desde los 16 y
+   plan deportivo. Prometer subirlo a los 16 (o minutos) y
+   no cumplirlo permite al padre romper el precontrato. */
+function precontratoCanteraActivo(h,clubId){
+ const pc=h&&h.precontratoCantera;
+ if(!pc||pc.activo===false||h.edad>=18||h.fallecido)return false;
+ if(clubId!=null&&pc.club!==clubId)return false;
+ return true;
+}
+function insigniaPrecontratoHTML(h){
+ if(!precontratoCanteraActivo(h))return '';
+ return ' <span class="pill">📝 '+L('Precontrato hasta los 18','Pre-contract until 18')+'</span>';
+}
+function padreDeCanterano(G,h){
+ if(!G||!h||h.padrePid==null)return null;
+ return jugadorPorId(G,h.padrePid);
+}
+function temporadasEnClubPadre(G,padre,club){
+ const temps=new Set();
+ (padre.hist||[]).forEach(x=>{if(x&&x.equipo===club.id&&x.temporada!=null)temps.add(x.temporada)});
+ const cpt=padre.clubesPorTemporada||{};
+ Object.keys(cpt).forEach(t=>{if(cpt[t]===club.id)temps.add(+t)});
+ (padre.cargos||[]).forEach(c=>{if(c.club===club.id&&c.temporada!=null)temps.add(c.temporada)});
+ if((!padre.retirado&&!padre.agenteLibre&&padre.equipo===club.id)||
+    (estaEnStaffActivo(G,padre.pid)&&estaEnStaffActivo(G,padre.pid).equipo.id===club.id))
+  temps.add(G.temporada);
+ return temps.size;
+}
+function partidosEnClubPadre(G,padre,club){
+ let pj=0;
+ (padre.hist||[]).forEach(x=>{
+  if(!x||x.equipo!==club.id)return;
+  if(x.comp&&x.comp.liga)pj+=x.comp.liga.pj||0;
+  else if(x.pj)pj+=x.pj;
+ });
+ if(!padre.retirado&&!padre.agenteLibre&&padre.equipo===club.id&&padre.st)pj+=padre.st.pj||0;
+ return pj;
+}
+function vinculoPadreClub(G,padre,club,hijo){
+ if(!G||!padre||!club)return {puntos:50,nivel:'neutral',motivosEs:[],motivosEn:[]};
+ let puntos=50;const pos=[],neg=[];
+ const add=(n,es,en)=>{puntos+=n;if(n>0)pos.push([n,es,en]);else if(n<0)neg.push([n,es,en])};
+ const temporadas=temporadasEnClubPadre(G,padre,club);
+ if(temporadas>0)add(Math.min(24,temporadas*3),
+  temporadas+' temporada'+(temporadas===1?'':'s')+' en el '+club.short,
+  temporadas+' season'+(temporadas===1?'':'s')+' at '+club.short);
+ const pj=partidosEnClubPadre(G,padre,club);
+ if(pj>=20)add(Math.min(15,Math.round(pj/12)),
+  pj+' partidos con el '+club.short,pj+' matches for '+club.short);
+ const titulos=(padre.titulos||[]).filter(t=>t.club===club.id).length+
+  (padre.palmares||[]).filter(t=>t.club===club.id&&(t.tipo==='liga'||t.tipo==='copa'||t.tipo==='supercopa')).length;
+ if(titulos>0)add(Math.min(15,titulos*4),
+  titulos+' título'+(titulos===1?'':'s')+' con el club',titulos+' title'+(titulos===1?'':'s')+' with the club');
+ let anosCap=0;
+ (padre.capitanias||[]).forEach(c=>{
+  if(c.club!==club.id)return;
+  const hasta=c.hasta==null?G.temporada:c.hasta;
+  anosCap+=Math.max(1,hasta-(c.desde||hasta)+1)*(c.rol==='capitan'?1:.4);
+ });
+ if(anosCap>0)add(Math.min(10,Math.round(anosCap*2)),
+  'capitán del '+club.short,'captain of '+club.short);
+ if(padre.leyendaClub===club.id)add(18,'leyenda del '+club.short,'a '+club.short+' legend');
+ const cargos=(padre.cargos||[]).filter(c=>c.club===club.id);
+ if(cargos.length)add(Math.min(12,cargos.length*4),
+  'ha ejercido de staff en el club','has served on the club staff');
+ const moral=padre.moral==null?60:padre.moral;
+ if(moral>=72)add(Math.min(12,Math.round((moral-60)/3)),'moral alta en el club','high morale at the club');
+ else if(moral<=42)add(-Math.min(14,Math.round((60-moral)/2)),'moral baja: no está contento','low morale: he is unhappy');
+ const hijos=hijosDePadreObjetos(G,padre);
+ const hijosEnCantera=hijos.filter(h=>h.equipo===club.id&&enCantera(G,h));
+ if(hijosEnCantera.length)add(Math.min(12,hijosEnCantera.length*4),
+  hijosEnCantera.length===1?'su hijo ya está en esta cantera':'sus hijos ya están en esta cantera',
+  enCantera.length===1?'his son is already in this academy':'his sons are already in this academy');
+ const hermanosBlindados=hijos.filter(h=>(!hijo||h.pid!==hijo.pid)&&precontratoCanteraActivo(h,club.id));
+ if(hermanosBlindados.length)add(Math.min(10,hermanosBlindados.length*5),
+  'ya firmó el precontrato de otro hijo aquí','he already signed another son\u2019s pre-contract here');
+ // en contra
+ const eventos=padre.eventos||[];
+ const ventas=eventos.filter(x=>x.tipo==='venta'&&x.de===club.id).length;
+ if(ventas)add(-Math.min(24,ventas*12),'ya salió vendido del '+club.short,'he was already sold by '+club.short);
+ const cesiones=eventos.filter(x=>x.tipo==='cesion'&&x.de===club.id).length;
+ if(cesiones>=2)add(-Math.min(15,cesiones*5),'cesiones repetidas desde el club','repeated loans away from the club');
+ if(eventos.some(x=>x.tipo==='libre'&&x.de===club.id))
+  add(-15,'se fue libre del '+club.short,'he left '+club.short+' for free');
+ if(padre.preacuerdo!=null&&padre.preacuerdo!==club.id)
+  add(-18,'ya firmó su Ley Bosman con otro club','he already signed a Bosman deal elsewhere');
+ else if(!padre.retirado&&!padre.agenteLibre&&padre.equipo===club.id&&padre.contrato<=1)
+  add(-6,'está en su último año de contrato','he is in his final contract year');
+ if(!padre.retirado&&!padre.agenteLibre&&padre.equipo===club.id&&padre.edad<36&&
+    G.jornada>=16&&padre.st&&(padre.st.pj||0)<6&&!(padre.lesion>0))
+  add(-10,'juega poco esta temporada','he is playing very little this season');
+ const hermanoFuera=hijos.some(h=>(!hijo||h.pid!==hijo.pid)&&h.edad>=14&&h.edad<=17&&
+  h.equipo!=null&&h.equipo!==club.id&&enCantera(G,h)&&!precontratoCanteraActivo(h,h.equipo));
+ if(hermanoFuera)add(-8,'otro hijo ya se fue de esta cantera','another son already left this academy');
+ if(padre.personalidad==='rebelde')add(-5,'carácter rebelde','rebellious character');
+ if(padre.personalidad==='tranquilo')add(3,'carácter tranquilo','calm character');
+ if(padre.personalidad==='lider')add(3,'líder nato','born leader');
+ puntos=clamp(Math.round(puntos),0,100);
+ const nivel=puntos>=82?'muyUnido':puntos>=66?'unido':puntos>=48?'neutral':puntos>=32?'distante':'enfadado';
+ const ordena=a=>a.slice().sort((x,y)=>Math.abs(y[0])-Math.abs(x[0])).slice(0,4);
+ return {puntos:puntos,nivel:nivel,temporadas:temporadas,partidos:pj,
+  motivosEs:ordena(pos).map(x=>x[1]).concat(ordena(neg).map(x=>x[1])),
+  motivosEn:ordena(pos).map(x=>x[2]).concat(ordena(neg).map(x=>x[2]))};
+}
+function nivelVinculoTxt(nivel){
+ return {muyUnido:L('Muy unido','Very close'),unido:L('Unido','Close'),
+  neutral:L('Neutral','Neutral'),distante:L('Distante','Distant'),
+  enfadado:L('Enfadado','Angry')}[nivel]||nivel;
+}
+function vinculoPadreHTML(G,padre,club,hijo){
+ if(!padre||!club)return '';
+ const v=vinculoPadreClub(G,padre,club,hijo);
+ const motivos=(IDIOMA==='en'?v.motivosEn:v.motivosEs);
+ return '<div class="mut">🤝 '+L('Vínculo del padre con el ','Father\u2019s bond with ')+esc(club.short)+': <b>'+
+  nivelVinculoTxt(v.nivel)+'</b>'+(motivos.length?' · '+esc(motivos.join(' · ')):'')+'</div>';
+}
+function primaDeseadaPrecontrato(h){
+ // 15 años y 93: varios millones, caro sin ser precio de estrella adulta
+ const base=valorJugador(h)*.06*(h.edad<=14?.8:1);
+ return clamp(Math.round(base*10)/10,.2,9);
+}
+function sueldoDeseadoPrecontrato(h){
+ const simulado=Object.assign({},h,{edad:16,cap:false,vice:false});
+ return clamp(Math.round(sueldoBaseJugador(simulado)*1000)/1000,.008,.05);
+}
+function planPrecontratoTxt(plan){
+ return {sub21:L('Crecer en el Sub21','Grow in the U21s'),
+  minutos:L('Minutos Sub21 garantizados','Guaranteed U21 minutes'),
+  subir16:L('Subir al primer equipo a los 16 si mantiene el nivel','First team at 16 if he keeps his level')}[plan]||plan;
+}
+function evaluarOfertaPrecontrato(G,club,h,oferta){
+ oferta=oferta||{};
+ const padre=padreDeCanterano(G,h);
+ const v=vinculoPadreClub(G,padre,club,h);
+ const primaD=primaDeseadaPrecontrato(h),sueldoD=sueldoDeseadoPrecontrato(h);
+ const prima=oferta.prima!=null?oferta.prima:primaD;
+ const sueldo=oferta.sueldoJuvenil!=null?oferta.sueldoJuvenil:sueldoD;
+ const plan=oferta.plan||'sub21';
+ const rPrima=prima/Math.max(.01,primaD),rSueldo=sueldo/Math.max(.001,sueldoD);
+ let score=v.puntos;
+ score+=(Math.min(rPrima,1.8)-1)*28;
+ score+=(Math.min(rSueldo,1.8)-1)*18;
+ score+=plan==='subir16'?(h.media>=83?16:8):plan==='minutos'?10:4;
+ if(h.media>=90)score-=8;else if(h.media>=87)score-=4;
+ if(h.edad>=15)score-=3;else score+=2;
+ if(h.personalidad==='ambicioso')score+=plan==='subir16'?6:-6;
+ if(h.personalidad==='rebelde')score-=6;
+ if(h.personalidad==='tranquilo')score+=4;
+ if(h.personalidad==='lider'||h.personalidad==='timido')score+=2;
+ // Un padre enfadado no se compra solo con dinero: hace falta
+ // también plan deportivo y sueldo de verdad.
+ if(v.nivel==='enfadado'){
+  const techo=(rPrima>=2.2&&rSueldo>=1.8&&plan==='subir16')?76:68;
+  score=Math.min(score,techo);
+ }else if(v.nivel==='distante')score=Math.min(score,78);
+ score=Math.round(score);
+ const acepta=score>=72;
+ const motivosEs=[],motivosEn=[];
+ if(v.nivel==='enfadado'){motivosEs.push('el padre está enfadado con el club');motivosEn.push('the father is angry with the club')}
+ if(rPrima<.9){motivosEs.push('la prima familiar se queda corta');motivosEn.push('the family bonus falls short')}
+ if(rSueldo<.9){motivosEs.push('el sueldo juvenil desde los 16 se queda corto');motivosEn.push('the youth wage from 16 falls short')}
+ if(plan==='sub21'&&h.media>=87){motivosEs.push('para un crack así quiere un plan deportivo más claro');motivosEn.push('for a talent like this he wants a clearer sporting plan')}
+ if(acepta){motivosEs.push('el vínculo y la oferta le convencen');motivosEn.push('the bond and the offer convince him')}
+ let contra=null;
+ if(!acepta){
+  const falta=Math.max(0,74-score);
+  const multPrima=clamp(rPrima+falta/28,1.15,2.5);
+  contra={prima:Math.round(primaD*multPrima*10)/10,
+   sueldoJuvenil:Math.round(sueldoD*clamp(rSueldo+ (rSueldo<1.25?.35:0),1,1.9)*1000)/1000,
+   plan:(h.media>=85&&plan==='sub21')?'subir16':plan};
+ }
+ return {acepta:acepta,score:score,vinculo:v,primaDeseada:primaD,sueldoDeseado:sueldoD,
+  prima:prima,sueldoJuvenil:sueldo,plan:plan,contra:contra,
+  motivosEs:motivosEs,motivosEn:motivosEn};
+}
+function puedeReintentarPrecontrato(G,club,h){
+ const r=h&&h.precontratoRechazo;
+ if(!r||r.club!==club.id)return {ok:true};
+ if(r.temporada!==G.temporada||r.mercado!==ventanaMercado(G))return {ok:true};
+ const v=vinculoPadreClub(G,padreDeCanterano(G,h),club,h);
+ if(v.puntos>=(r.vinculo||0)+12)return {ok:true,vinculo:v};
+ return {ok:false,vinculo:v,
+  msg:L('El padre ya rechazó en este mercado. No se le puede insistir cada semana: espera al siguiente mercado o a que mejore su vínculo con el club.',
+   'The father already turned it down in this window. You cannot keep insisting every week: wait for the next window or for his bond with the club to improve.')};
+}
+function registrarPromocionPrecontrato(G,h,club){
+ if(!h||!precontratoCanteraActivo(h,club?club.id:null))return;
+ h.precontratoCantera.cumplido=true;
+ h.precontratoCantera.temporadaPromocion=G?G.temporada:null;
+ // el sueldo juvenil pactado se respeta también arriba
+ const sueldo=h.precontratoCantera.sueldoJuvenil||0;
+ if(sueldo>0){
+  if(!h.contratoDetalle)h.contratoDetalle={};
+  if((h.contratoDetalle.sueldo||0)<sueldo){h.contratoDetalle.sueldo=sueldo;h.sueldo=sueldo}
+ }
+}
+function firmarPrecontratoCantera(G,club,h,oferta,opts){
+ opts=opts||{};oferta=oferta||{};
+ if(!G||!club||!h)return {ok:false,msg:L('No se puede.','Not possible.')};
+ if(precontratoCanteraActivo(h,club.id))
+  return {ok:false,msg:L('Ya tiene precontrato de cantera hasta los 18.','He already has an academy pre-contract until 18.')};
+ if(!opts.gratis){
+  if(h.edad!==14&&h.edad!==15)
+   return {ok:false,msg:L('Solo se puede firmar con 14 o 15 años: a los 16 se cierra la ventana.','It can only be signed at 14 or 15: at 16 the window closes.')};
+  if(h.equipo!==club.id||!enCantera(G,h))
+   return {ok:false,msg:L('Solo con chicos de la cantera del propio club.','Only with boys from the club\u2019s own academy.')};
+  const reintento=puedeReintentarPrecontrato(G,club,h);
+  if(!reintento.ok&&!opts.ia&&!opts.forzar)return {ok:false,msg:reintento.msg,vinculo:reintento.vinculo};
+ }
+ const prima=opts.gratis?0:Math.round((oferta.prima!=null?oferta.prima:primaDeseadaPrecontrato(h))*10)/10;
+ const sueldo=opts.gratis?0:(oferta.sueldoJuvenil!=null?oferta.sueldoJuvenil:sueldoDeseadoPrecontrato(h));
+ const plan=opts.gratis?'sub21':(oferta.plan||'sub21');
+ if(!opts.gratis&&club.presupuesto<prima)
+  return {ok:false,sinDinero:true,
+   msg:L('No hay presupuesto para la prima familiar de '+fmtM(prima)+' M (presupuesto: '+fmtM(club.presupuesto)+' M). Sin prima no hay firma.',
+    'There is no budget for the '+fmtM(prima)+' M family bonus (budget: '+fmtM(club.presupuesto)+' M). No bonus, no signature.')};
+ let ev=null;
+ if(!opts.gratis&&!opts.forzar){
+  ev=evaluarOfertaPrecontrato(G,club,h,{prima:prima,sueldoJuvenil:sueldo,plan:plan});
+  if(!ev.acepta){
+   h.precontratoRechazo={club:club.id,temporada:G.temporada,mercado:ventanaMercado(G),
+    vinculo:ev.vinculo.puntos,score:ev.score};
+   return {ok:false,rechazado:true,evaluacion:ev,contra:ev.contra,
+    msg:L('El padre rechaza: '+ev.motivosEs.join('; ')+'. Contraoferta: prima de '+fmtM(ev.contra.prima)+' M, sueldo juvenil de '+fmtSueldo(ev.contra.sueldoJuvenil)+' desde los 16 y plan «'+planPrecontratoTxt(ev.contra.plan)+'». Si no aceptas, habrá que esperar al siguiente mercado.',
+     'The father turns it down: '+ev.motivosEn.join('; ')+'. Counter-offer: '+fmtM(ev.contra.prima)+' M bonus, youth wage of '+fmtSueldo(ev.contra.sueldoJuvenil)+' from 16 and plan \u201c'+planPrecontratoTxt(ev.contra.plan)+'\u201d. If you do not accept, you must wait for the next window.')};
+  }
+ }
+ if(prima>0)ingreso(G,club,'precontratos',-prima);
+ h.precontratoCantera={club:club.id,temporadaFirma:G.temporada,edadFirma:h.edad,
+  prima:prima,sueldoJuvenil:sueldo,plan:plan,hastaEdad:18,activo:true,
+  temporadaPromesa:plan==='subir16'?G.temporada+(16-h.edad):null,cumplido:false};
+ delete h.precontratoRechazo;
+ const padre=padreDeCanterano(G,h);
+ if(padre)padre.moral=clamp((padre.moral==null?60:padre.moral)+3,5,100);
+ h.moral=clamp((h.moral==null?60:h.moral)+4,5,100);
+ if(!h.eventos)h.eventos=[];
+ h.eventos.push({temporada:G.temporada,tipo:'precontratoCantera',de:club.id,a:club.id,precio:prima});
+ if(!opts.gratis)prensa026(G,'📝 El '+club.short+' blinda a '+nombreCompleto(h)+' ('+h.edad+' años, media '+h.media+') con precontrato de cantera hasta los 18: prima familiar de '+fmtM(prima)+' M y plan «'+planPrecontratoTxt(plan)+'». Aunque su padre se vaya, el chico se queda.',
+  '📝 '+club.short+' lock down '+nombreCompleto(h)+' ('+h.edad+', overall '+h.media+') with an academy pre-contract until 18: '+fmtM(prima)+' M family bonus and plan \u201c'+planPrecontratoTxt(plan)+'\u201d. Even if his father leaves, the boy stays.');
+ return {ok:true,evaluacion:ev,prima:prima,sueldoJuvenil:sueldo,plan:plan,
+  msg:L('📝 ¡Precontrato firmado! '+nombreCompleto(h)+' se queda en el '+club.short+' hasta los 18 pase lo que pase con su padre. Prima: '+fmtM(prima)+' M · sueldo juvenil desde los 16: '+fmtSueldo(sueldo)+' · plan: '+planPrecontratoTxt(plan)+'.',
+   '📝 Pre-contract signed! '+nombreCompleto(h)+' stays at '+club.short+' until 18 whatever happens to his father. Bonus: '+fmtM(prima)+' M · youth wage from 16: '+fmtSueldo(sueldo)+' · plan: '+planPrecontratoTxt(plan)+'.')};
+}
+function costePrecontratosJornada(e){
+ if(!e)return 0;
+ let total=0;
+ (e.cantera||[]).forEach(h=>{
+  if(precontratoCanteraActivo(h,e.id)&&h.edad>=16)
+   total+=h.precontratoCantera.sueldoJuvenil||0;
+ });
+ e.jugadores.forEach(h=>{
+  if(precontratoCanteraActivo(h,e.id)&&h.edad>=16&&h.cedidoDe==null){
+   const pactado=h.precontratoCantera.sueldoJuvenil||0;
+   total+=Math.max(0,pactado-salarioJugador(h));
+  }
+ });
+ return total;
+}
+function revisarPlanesPrecontrato(G){
+ // Al cerrar la temporada: promesa de subir a los 16 o de
+ // minutos Sub21 incumplida = el padre puede romper.
+ const rotos=[];
+ G.equipos.forEach(club=>{
+  (club.cantera||[]).slice().forEach(h=>{
+   if(!precontratoCanteraActivo(h,club.id))return;
+   const pc=h.precontratoCantera;
+   let incumple=false;
+   if(pc.plan==='subir16'&&pc.temporadaPromesa!=null&&
+      G.temporada>=pc.temporadaPromesa&&h.edad>=16&&!pc.cumplido)incumple=true;
+   if(pc.plan==='minutos'&&pc.temporadaFirma<G.temporada&&h.edad<=16&&
+      ((h.sub21St&&h.sub21St.pj)||0)<8)incumple=true;
+   if(!incumple)return;
+   delete h.precontratoCantera;
+   h.moral=clamp((h.moral==null?60:h.moral)-8,5,100);
+   const padre=padreDeCanterano(G,h);
+   if(padre)padre.moral=clamp((padre.moral==null?60:padre.moral)-6,5,100);
+   prensa026(G,'📝💔 El padre de '+nombreCompleto(h)+' rompe su precontrato de cantera con el '+club.short+': el plan prometido («'+planPrecontratoTxt(pc.plan)+'») no se cumplió. Vuelven las normas normales de seguir al padre.',
+    '📝💔 '+nombreCompleto(h)+'\u2019s father breaks his academy pre-contract with '+club.short+': the promised plan (\u201c'+planPrecontratoTxt(pc.plan)+'\u201d) was not kept. The normal father-following rules apply again.');
+   if(club.id===G.miEquipo)correoImportante(G,'📝💔 Precontrato roto: '+h.n,
+    'El padre de '+nombreCompleto(h)+' ha roto el precontrato de cantera porque el plan prometido («'+planPrecontratoTxt(pc.plan)+'») no se cumplió esta temporada. Ya no está blindado: si su padre se va y él tiene 16 o 17 años, le seguirá a la cantera del nuevo club.',
+    '📝💔 Pre-contract broken: '+h.n,
+    nombreCompleto(h)+'\u2019s father has broken the academy pre-contract because the promised plan (\u201c'+planPrecontratoTxt(pc.plan)+'\u201d) was not kept this season. He is no longer protected: if his father leaves while he is 16 or 17, he will follow him to the new club academy.');
+   // si el padre ya está en otro club y el chico tiene 16/17,
+   // al romperse se va con él, como manda la norma normal
+   if(padre&&h.edad>=16&&h.edad<=17){
+    const destino=clubDelPadre(G,padre);
+    if(destino&&destino.id!==club.id)moverHijosCanteraConPadre(G,padre,destino,club);
+   }
+   rotos.push(h);
+  });
+ });
+ return rotos;
+}
+function limpiarPrecontratosCaducados(G){
+ let n=0;
+ const limpia=h=>{
+  if(h&&h.precontratoCantera&&(h.edad>=18||h.fallecido||
+     !G.equipos[h.precontratoCantera.club])){delete h.precontratoCantera;n++}
+ };
+ G.equipos.forEach(e=>{e.jugadores.forEach(limpia);(e.cantera||[]).forEach(limpia)});
+ (G.agentesLibres||[]).forEach(limpia);(G.retirados||[]).forEach(limpia);
+ return n;
+}
+function migrar057(G){
+ if(!G||!G.equipos)return G;
+ // Partidas viejas: ningún precontrato inventado. Solo se
+ // sanea lo que ya exista y se deja la bolsa de avisos lista.
+ if(!G.avisosPrecontrato||typeof G.avisosPrecontrato!=='object')G.avisosPrecontrato={};
+ G.equipos.forEach(e=>{
+  if(!e.fin)e.fin=finVacias();
+  if(e.fin.precontratos==null)e.fin.precontratos=0;
+ });
+ limpiarPrecontratosCaducados(G);
+ G.version057=true;
+ return G;
+}
+function riesgoPadrePrecontrato(G,padre,club){
+ const razonesEs=[],razonesEn=[];let riesgo=0;
+ if(!padre)return {riesgo:0,razonesEs:razonesEs,razonesEn:razonesEn};
+ if(padre.preacuerdo!=null&&padre.preacuerdo!==club.id){
+  riesgo+=50;razonesEs.push('su padre ya firmó la Ley Bosman con otro club');
+  razonesEn.push('his father already signed a Bosman deal elsewhere');
+ }else if(!padre.retirado&&!padre.agenteLibre&&padre.equipo===club.id&&padre.contrato<=1){
+  riesgo+=35;razonesEs.push('su padre está en su último año de contrato');
+  razonesEn.push('his father is in his final contract year');
+ }
+ if(!padre.retirado&&padre.edad>=33){
+  riesgo+=30;razonesEs.push('su padre tiene '+padre.edad+' años: puede retirarse y entrar de staff en otro club');
+  razonesEn.push('his father is '+padre.edad+': he may retire and join another club\u2019s staff');
+ }
+ if((G.ofertas||[]).some(o=>o.pid===padre.pid)){
+  riesgo+=35;razonesEs.push('hay una oferta por su padre');
+  razonesEn.push('there is an offer for his father');
+ }
+ const staff=estaEnStaffActivo(G,padre.pid);
+ if(staff&&staff.equipo.id===club.id&&staff.staff.contrato<=1){
+  riesgo+=30;razonesEs.push('su padre ejerce de staff aquí y acaba contrato');
+  razonesEn.push('his father is on the staff here and his contract is ending');
+ }
+ if(padre.agenteLibre){riesgo+=25;razonesEs.push('su padre está sin equipo');
+  razonesEn.push('his father is without a club')}
+ return {riesgo:riesgo,razonesEs:razonesEs,razonesEn:razonesEn};
+}
+function alertasPrecontratoCantera(G){
+ if(!G||G.miEquipo<0||!G.equipos[G.miEquipo])return [];
+ const club=G.equipos[G.miEquipo];
+ return (club.cantera||[])
+  .filter(h=>(h.edad===14||h.edad===15)&&!precontratoCanteraActivo(h,club.id))
+  .map(h=>{
+   const padre=padreDeCanterano(G,h);
+   const r=riesgoPadrePrecontrato(G,padre,club);
+   return {h:h,padre:padre,riesgo:r.riesgo+(h.media>=90?25:h.media>=87?15:h.media>=85?5:0),
+    razonesEs:r.razonesEs,razonesEn:r.razonesEn};
+  })
+  .filter(x=>x.riesgo>=30)
+  .sort((a,b)=>b.riesgo-a.riesgo||b.h.media-a.h.media);
+}
+function revisarAvisosPrecontrato(G){
+ if(!G||G.miEquipo<0)return [];
+ if(!G.avisosPrecontrato)G.avisosPrecontrato={};
+ const enviados=[];
+ alertasPrecontratoCantera(G).forEach(x=>{
+  if(x.h.media<87||x.riesgo<50)return; // correo solo para cracks en riesgo serio
+  const clave=x.h.pid+'-'+G.temporada;
+  if(G.avisosPrecontrato[clave])return;
+  G.avisosPrecontrato[clave]=true;
+  correoImportante(G,'📝 Crack sin blindar: '+x.h.n+' ('+x.h.edad+' años, media '+x.h.media+')',
+   nombreCompleto(x.h)+' tiene '+x.h.edad+' años y media '+x.h.media+' y aún no tiene precontrato de cantera. Riesgo: '+x.razonesEs.join('; ')+'. Si su padre se va antes de que cumpla 16 sin firmar, el chico le seguirá a la cantera del nuevo club. Puedes ofrecerle el precontrato desde su ficha o desde la cantera.',
+   '📝 Unprotected talent: '+x.h.n+' ('+x.h.edad+', overall '+x.h.media+')',
+   nombreCompleto(x.h)+' is '+x.h.edad+' with overall '+x.h.media+' and has no academy pre-contract yet. Risk: '+x.razonesEn.join('; ')+'. If his father leaves before he turns 16 without signing, the boy will follow him to the new club academy. You can offer the pre-contract from his profile or the academy.');
+  enviados.push(x.h);
+ });
+ return enviados;
+}
+function precontratosIA(G){
+ // IA simétrica: cada club blinda a algunos de sus chicos de
+ // 14-15 valiosos o con el padre en riesgo, según presupuesto
+ // y vínculo. No todos, ni siempre.
+ if(!G||!G.equipos)return [];
+ const firmados=[];
+ G.equipos.forEach(club=>{
+  if(club.id===G.miEquipo)return;
+  const candidatos=(club.cantera||[])
+   .filter(h=>(h.edad===14||h.edad===15)&&!precontratoCanteraActivo(h,club.id))
+   .map(h=>{
+    const padre=padreDeCanterano(G,h);
+    const riesgo=riesgoPadrePrecontrato(G,padre,club).riesgo;
+    return {h:h,valor:h.media*2+riesgo};
+   })
+   .filter(x=>x.h.media>=86||(x.h.media>=84&&x.valor-x.h.media*2>=35))
+   .sort((a,b)=>b.valor-a.valor)
+   .slice(0,2);
+  candidatos.forEach(x=>{
+   const h=x.h;
+   if(!puedeReintentarPrecontrato(G,club,h).ok)return;
+   const prima=primaDeseadaPrecontrato(h);
+   if(club.presupuesto<prima*2)return; // no se queda sin caja por blindar
+   const plan=h.media>=88?'subir16':h.media>=86?'minutos':'sub21';
+   const oferta={prima:Math.round(prima*1.15*10)/10,
+    sueldoJuvenil:Math.round(sueldoDeseadoPrecontrato(h)*1.15*1000)/1000,plan:plan};
+   const ev=evaluarOfertaPrecontrato(G,club,h,oferta);
+   if(!ev.acepta){
+    h.precontratoRechazo={club:club.id,temporada:G.temporada,mercado:ventanaMercado(G),
+     vinculo:ev.vinculo.puntos,score:ev.score};
+    return;
+   }
+   const r=firmarPrecontratoCantera(G,club,h,oferta,{ia:true,forzar:true});
+   if(r.ok)firmados.push(h);
+  });
+ });
+ return firmados;
+}
+function promoverPlanesPrecontratoIA(G){
+ // La IA cumple su promesa de subir a los 16 si hay sitio y nivel;
+ // si no, al cerrar esa temporada el padre podrá romper.
+ if(!G||!G.equipos)return [];
+ const subidos=[];
+ G.equipos.forEach(club=>{
+  if(club.id===G.miEquipo)return;
+  (club.cantera||[]).slice().forEach(h=>{
+   if(!precontratoCanteraActivo(h,club.id)||h.precontratoCantera.plan!=='subir16')return;
+   if(h.edad!==16||h.media<80)return;
+   if(club.jugadores.filter(x=>!x.esOculto).length>=topePlantilla(G))return;
+   club.cantera=club.cantera.filter(x=>x.pid!==h.pid);
+   marcarRetiradoSub21(h);marcarRetiradoSub25(h);
+   h.equipo=club.id;h.d=dorsalLibre(club,h.dHab||h.d,h.pid);
+   club.jugadores.push(h);asegurarCapitania(G,club,{excluirPid:h.pid});
+   registrarPromocionPrecontrato(G,h,club);
+   prensa026(G,'⬆️ '+nombreCompleto(h)+' sube al primer equipo del '+club.short+' con 16 años, como prometía su precontrato de cantera.',
+    '⬆️ '+nombreCompleto(h)+' is promoted to the '+club.short+' first team at 16, as his academy pre-contract promised.');
+   subidos.push(h);
+  });
+ });
+ return subidos;
+}
+function aplicarCodigoCantera(G){
+ // Opción del panel secreto: precontrato gratis para todos
+ // los canteranos de 14 a 17 años del club propio.
+ if(!G||G.miEquipo<0||!G.equipos[G.miEquipo])
+  return {ok:false,firmados:0,msg:L('Sin equipo no hay cantera que blindar.','With no team there is no academy to protect.')};
+ const club=G.equipos[G.miEquipo];
+ const elegibles=(club.cantera||[]).filter(h=>h.edad>=14&&h.edad<=17&&
+  !precontratoCanteraActivo(h,club.id));
+ let n=0;
+ elegibles.forEach(h=>{
+  const r=firmarPrecontratoCantera(G,club,h,{},{gratis:true});
+  if(r.ok)n++;
+ });
+ return {ok:true,firmados:n,
+  msg:L('📝 Precontrato gratis firmado con '+n+' canterano'+(n===1?'':'s')+' (14-17 años): blindados hasta los 18 aunque su padre se vaya.',
+   '📝 Free pre-contract signed with '+n+' academy player'+(n===1?'':'s')+' (aged 14-17): protected until 18 even if their father leaves.')};
+}
+/* --- Interfaz del precontrato --- */
+let NEG_PRE=null;
+function abrirPrecontratoCantera(pid){
+ const h=jugadorPorId(G,pid);if(!h)return;
+ const club=G.equipos[G.miEquipo];
+ if(!club||h.equipo!==club.id||!enCantera(G,h)){
+  aviso(L('Solo con chicos de tu cantera.','Only with boys from your academy.'));return}
+ if(precontratoCanteraActivo(h,club.id)){
+  aviso(L('Ya tiene precontrato de cantera hasta los 18.','He already has an academy pre-contract until 18.'));return}
+ if(h.edad!==14&&h.edad!==15){
+  aviso(L('Solo se puede firmar con 14 o 15 años: a los 16 se cierra la ventana.','It can only be signed at 14 or 15: at 16 the window closes.'));return}
+ const reintento=puedeReintentarPrecontrato(G,club,h);
+ if(!reintento.ok){aviso(reintento.msg);return}
+ NEG_PRE={pid:pid,primaMult:1,sueldoMult:1,plan:h.media>=87?'minutos':'sub21',contra:null,msg:null};
+ modalPrecontrato();
+}
+function ofertaPrecontratoActual(){
+ const h=jugadorPorId(G,NEG_PRE.pid);
+ return {prima:Math.round(primaDeseadaPrecontrato(h)*NEG_PRE.primaMult*10)/10,
+  sueldoJuvenil:Math.round(sueldoDeseadoPrecontrato(h)*NEG_PRE.sueldoMult*1000)/1000,
+  plan:NEG_PRE.plan};
+}
+function modalPrecontrato(){
+ if(!NEG_PRE)return;
+ const h=jugadorPorId(G,NEG_PRE.pid);if(!h)return;
+ const club=G.equipos[G.miEquipo];
+ const padre=padreDeCanterano(G,h);
+ const oferta=ofertaPrecontratoActual();
+ const primaD=primaDeseadaPrecontrato(h),sueldoD=sueldoDeseadoPrecontrato(h);
+ const sel=(id,val,opts)=>'<select id="'+id+'" onchange="cambiarPrecontrato(\''+id+'\',this.value)">'+
+  opts.map(o=>'<option value="'+o[0]+'"'+(String(o[0])===String(val)?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
+ let avisoPlan='';
+ if(NEG_PRE.plan==='subir16'){
+  const reales=club.jugadores.filter(x=>!x.esOculto).length;
+  if(reales>=topePlantilla(G)||h.media<82)
+   avisoPlan='<div class="aviso">⚠️ '+L('Ojo: prometer subirlo a los 16 puede ser imposible (plantilla '+reales+'/'+topePlantilla(G)+', media '+h.media+'). Si no cumples en esa temporada, el padre podrá romper el precontrato.',
+    'Careful: promising first team at 16 may be impossible (squad '+reales+'/'+topePlantilla(G)+', overall '+h.media+'). If you do not keep it that season, the father may break the pre-contract.')+'</div>';
+ }
+ modal('<h2>📝 '+L('Precontrato de cantera','Academy pre-contract')+'</h2>'+
+  '<p><b>'+esc(nombreCompleto(h))+'</b> · '+h.edad+' '+L('años','years old')+' · '+L('media','overall')+' '+h.media+
+  (padre?' · '+L('hijo de','son of')+' <b>'+esc(nombreCompleto(padre))+'</b>':'')+'</p>'+
+  '<p class="mut">'+L('Si firma, se queda en el '+club.short+' hasta los 18 aunque su padre sea vendido, se vaya por Bosman, ejecuten su opción, se retire y entre de staff en otro club o fallezca. Solo se puede firmar con 14 o 15 años.',
+   'If he signs, he stays at '+club.short+' until 18 even if his father is sold, leaves on a Bosman, has his option triggered, retires and joins another club\u2019s staff, or dies. It can only be signed at 14 or 15.')+'</p>'+
+  (padre?vinculoPadreHTML(G,padre,club,h):'')+
+  '<p class="mut">'+L('Lo que pide la familia, orientativo: prima de unos '+fmtM(primaD)+' M y sueldo juvenil de '+fmtSueldo(sueldoD)+' desde los 16. Tu presupuesto: '+fmtM(club.presupuesto)+' M.',
+   'What the family asks, roughly: a bonus of about '+fmtM(primaD)+' M and a youth wage of '+fmtSueldo(sueldoD)+' from 16. Your budget: '+fmtM(club.presupuesto)+' M.')+'</p>'+
+  '<label class="mut">'+L('Prima familiar al firmar','Family bonus on signing')+'</label>'+
+  sel('primaMult',NEG_PRE.primaMult,[[.6,fmtM(primaD*.6)+' M'],[.85,fmtM(primaD*.85)+' M'],[1,fmtM(primaD)+' M'],[1.3,fmtM(primaD*1.3)+' M'],[1.7,fmtM(primaD*1.7)+' M'],[2.2,fmtM(primaD*2.2)+' M']])+
+  '<label class="mut">'+L('Sueldo juvenil desde los 16','Youth wage from 16')+'</label>'+
+  sel('sueldoMult',NEG_PRE.sueldoMult,[[.7,fmtSueldo(sueldoD*.7)],[1,fmtSueldo(sueldoD)],[1.3,fmtSueldo(sueldoD*1.3)],[1.7,fmtSueldo(sueldoD*1.7)]])+
+  '<label class="mut">'+L('Plan deportivo','Sporting plan')+'</label>'+
+  sel('plan',NEG_PRE.plan,[['sub21',planPrecontratoTxt('sub21')],['minutos',planPrecontratoTxt('minutos')],['subir16',planPrecontratoTxt('subir16')]])+
+  avisoPlan+
+  (NEG_PRE.msg?'<div class="aviso">'+esc(NEG_PRE.msg)+'</div>':'')+
+  '<button class="btn" onclick="enviarPrecontrato()">📝 '+L('Ofrecer: prima '+fmtM(oferta.prima)+' M','Offer: '+fmtM(oferta.prima)+' M bonus')+'</button>'+
+  (NEG_PRE.contra?'<button class="btn sec" onclick="aceptarContraPrecontrato()">🤝 '+L('Aceptar contraoferta del padre','Accept the father\u2019s counter-offer')+'</button>':'')+
+  '<button class="btn sec" onclick="cerrarModal()">'+L('Ahora no','Not now')+'</button>');
+}
+function cambiarPrecontrato(campo,valor){
+ if(!NEG_PRE)return;
+ if(campo==='plan')NEG_PRE.plan=valor;
+ else NEG_PRE[campo]=parseFloat(valor);
+ NEG_PRE.msg=null;
+ modalPrecontrato();
+}
+function enviarPrecontrato(){
+ if(!NEG_PRE)return;
+ const h=jugadorPorId(G,NEG_PRE.pid);
+ const club=G.equipos[G.miEquipo];
+ const r=firmarPrecontratoCantera(G,club,h,ofertaPrecontratoActual());
+ if(r.ok){NEG_PRE=null;guardar();render();modal('<h2>📝 '+L('Precontrato de cantera','Academy pre-contract')+'</h2><p>'+esc(r.msg)+'</p>');return}
+ NEG_PRE.contra=r.contra||null;
+ NEG_PRE.msg=r.msg;
+ guardar();
+ modalPrecontrato();
+}
+function aceptarContraPrecontrato(){
+ if(!NEG_PRE||!NEG_PRE.contra)return;
+ const h=jugadorPorId(G,NEG_PRE.pid);
+ const club=G.equipos[G.miEquipo];
+ const r=firmarPrecontratoCantera(G,club,h,NEG_PRE.contra,{forzar:true});
+ if(r.ok){NEG_PRE=null;guardar();render();modal('<h2>📝 '+L('Precontrato de cantera','Academy pre-contract')+'</h2><p>'+esc(r.msg)+'</p>');return}
+ NEG_PRE.msg=r.msg;NEG_PRE.contra=null;
+ modalPrecontrato();
+}
+
 function moverJugador(G,p,destino,precio,cesion,opts){
  opts=opts||{};
  const origen=G.equipos[p.equipo];
@@ -25576,6 +26148,7 @@ function abrirMercadoInvierno(G){
  G.prensa.unshift('🪟 ¡Se abre el mercado de invierno! Hasta la jornada 24 puedes fichar.');
  inyeccionPresidente(G,'Buen trabajo hasta aquí.');
  generarOfertasIA(G);fichajesIA(G);
+ precontratosIA(G);revisarAvisosPrecontrato(G);
 }
 function generarOfertasIA(G){
  if(G.miEquipo<0)return;const e=G.equipos[G.miEquipo];
@@ -26325,6 +26898,7 @@ function nuevaTemporada(G,decisiones){
  inyeccionPresidente(G,'Nueva temporada, mismas ambiciones.');
  G.ultimoIngreso=null;
  generarOfertasIA(G);fichajesIA(G);
+ promoverPlanesPrecontratoIA(G);precontratosIA(G);revisarAvisosPrecontrato(G);
 }
 function simularJornadaCompleta(G,partidoUsuario){
  const ronda=G.calendario[G.jornada-1];const partidos=[];
@@ -27204,6 +27778,7 @@ function vistaCentral(){
  <div class="row" style="margin-top:8px"><span>Afición</span><b>${Math.round(e.aficion)}%</b></div>
  <div class="barra"><i style="width:${e.aficion}%;background:var(--blu)"></i></div></div>
  ${decisionesLeyendaHTML()}
+ ${(()=>{const al=alertasPrecontratoCantera(G).slice(0,5);return al.length?'<div class="aviso">📝 <b>'+L('Canteranos sin blindar con el padre en riesgo','Unprotected academy boys whose father may leave')+'</b> '+btnAyuda('precontratoCantera')+'<br>'+al.map(x=>esc(nombreCompleto(x.h))+' ('+x.h.edad+' '+L('años','y.o.')+', '+L('media','overall')+' '+x.h.media+'): '+esc((IDIOMA==='en'?x.razonesEn:x.razonesEs).join('; '))+' <button class="btn small" onclick="abrirPrecontratoCantera('+x.h.pid+')">📝 '+L('Ofrecer precontrato','Offer pre-contract')+'</button>').join('<br>')+'<br><span class="mut">'+L('Solo se puede firmar con 14 o 15 años; si el padre se va sin firmar, el chico le seguirá.','It can only be signed at 14 or 15; if the father leaves unsigned, the boy will follow him.')+'</span></div>':''})()}
  ${(()=>{const ult=e.jugadores.filter(p=>p.contrato<=1&&p.cedidoDe==null);return ult.length?'<div class="aviso">⚠️ Último año de contrato: '+ult.map(p=>esc(p.n)).join(', ')+'. Desde enero pueden irse libres: renueva en su ficha con 🤝 Negociar contrato.</div>':''})()}
  ${G.fase==='pre'?'<div class="aviso">🪟 Pretemporada: mercado abierto. Ficha, vende o cede antes de la jornada 1.</div>':''}
  ${G.mercadoAbierto&&G.fase!=='pre'?'<div class="aviso">🪟 Mercado de invierno abierto hasta la jornada 24.</div>':''}
@@ -28482,7 +29057,8 @@ const AYUDA=[
  <p><b>Su línea</b> se sortea con la tendencia de la familia. Según la línea del padre, las probabilidades (DEL/MED/DEF/POR) son: padre <b>DEL</b> 70/15/10/5; padre <b>MED</b> 15/70/10/5; padre <b>DEF</b> 10/15/70/5; padre <b>POR</b> 5/10/15/70. Y se mezclan <b>50% padre + 50% fundador</b>: una familia de delanteros seguirá sacando delanteros casi siempre, pero de vez en cuando saldrá un medio, un defensa o hasta un portero.</p>
  <p><b>Sus supertécnicas:</b> hereda <b>siempre la técnica principal del fundador</b> de la dinastía, más las <b>dos técnicas más usadas por su padre</b> en los partidos, y estrena <b>una o dos técnicas nuevas propias</b> según su línea. En su ficha verás de dónde viene cada una.</p>
  <p>Media inicial <b>entre 78 los malos y 84 los muy buenos</b>, y el <b>5% de cada camada nace crack sí o sí, entre 87 y 90</b> (si salen 100 regens, 5 cracks), <b>sin techo de potencial</b>: si gana premios, sube de media siempre; solo frena la puerta del platino (<b>98</b> con 3 TOTW estando en 97 y <b>99</b> con 5 TOTW estando en 98). El brillo dorado ✨ marca a quien puede igualar o superar a su padre: un regen de <b>95+</b> puede existir, pero es un salto generacional, no lo normal. Si sostiene una media alta, su base se consolida y sube, dorsal del padre si está libre y personalidad propia. La prensa le compara con su padre; sus estadísticas son separadas.</p>`],
- ['sub21','🌱 Liga Sub21, Sub25 y Golden Boy',`<p>Los 20 equipos tienen su espejo Sub21 —<b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>…— y cada jornada juegan su <b>liga, solo liga</b>: sin copa ni supercopa Sub21. Juegan los canteranos de <b>14 a 21 años</b> que no han subido al primer equipo; si a un Sub21 le falta una línea, la cubre <b>El Oculto de 75</b>, que se va solo cuando hay canteranos suficientes. La cantera tiene <b>máximo 80 canteranos</b>: si se llena, hace sitio el mayor y más flojo de 19 o más, que queda agente libre. Tu <b>entrenador Sub21</b> da un boost a tus canteranos según sus estrellas.</p><p>En <b>Liga → Liga Sub21</b> ves la clasificación, la jornada, los goleadores y los rankings Sub21, y en <b>Rankings e Historial → Estadísticas → 🌱 Sub21 · siempre</b> tienes goles, asistencias, paradas y porterías a cero Sub21 de toda la historia de tu partida, <b>sin contar para el Global histórico</b>: el rey del Sub21 lo sigue siendo por siglos. Quien sale del Sub21 lleva su marca de <b>retirado de Sub21</b>. No se guarda historial de partidos Sub21. El palmarés Sub21 de cada club cuenta <b>solo ligas ganadas</b>.</p><p><b>Media a la mitad:</b> cada jornada hay <b>TOTW Sub21</b> y <b>cada dos TOTW sube 1 de media</b>. El medio punto se ve en su ficha y se guarda entre temporadas. En la gala solo hay <b>cinco premios Sub21</b> —<b>Golden Boy</b> (el mejor Sub21, sin porteros), mejor portero Sub21, mejor goleador, mejor asistidor y mejor defensa Sub21— y dan <b>+1 entero de media</b>. Quien sube a los <b>16</b> al primer equipo sigue ganando <b>premios enteros</b> arriba: justo para los dos caminos.</p><p><b>Fichajes:</b> de <b>14 a 18 años son intocables</b>, nadie puede ficharles. Con <b>19 años en Sub21</b> ya pueden ser fichados por otro club pagando <b>compensación</b> (en Mercado → Sub21 fichables, o desde su ficha). Al cumplir <b>22</b> pasa a la <b>Liga Sub25</b> si no ha subido, y a los <b>26</b> se acaba la cantera: o <b>sube al primer equipo</b> de su club, o lo <b>ficha otro club</b> para su primer equipo, o queda <b>agente libre</b>. En <b>cesión</b> no se mueve ningún hijo: la cantera se queda en el <b>club dueño</b>. En <b>fichaje definitivo</b> solo siguen al padre los hijos de cantera de <b>14, 15, 16 o 17 años</b>; desde los <b>18</b> se quedan, y quien ya está en el primer equipo tampoco se mueve.</p><p><b>🌿 Liga Sub25:</b> al cumplir 22 no se acaba la cantera. Quien no ha subido al primer equipo pasa a la <b>Liga Sub25 (22 a 25 años)</b>, con sus 20 equipos espejo, clasificación, goleadores y rankings en <b>Premios → Liga Sub25</b> y en <b>Rankings → 🌿 Sub25 · siempre</b>, sin contar para el Global histórico. Cada dos <b>TOTW Sub25</b>, +1 de media, y en la gala hay cinco premios como los del Sub21 pero sin Golden Boy: <b>mejor jugador Sub25, mejor portero, goleador, asistidor y defensa Sub25</b>, también +1 entero. El palmarés Sub25 cuenta solo ligas y quien sale lleva su marca de <b>retirado de Sub25</b>. A los 26 sí: primer equipo, fichado por otro club o agente libre. La cantera tiene <b>80 plazas</b> para que convivan Sub21 y Sub25.</p>`],
+ ['sub21','🌱 Liga Sub21, Sub25 y Golden Boy',`<p>Los 20 equipos tienen su espejo Sub21 —<b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>…— y cada jornada juegan su <b>liga, solo liga</b>: sin copa ni supercopa Sub21. Juegan los canteranos de <b>14 a 21 años</b> que no han subido al primer equipo; si a un Sub21 le falta una línea, la cubre <b>El Oculto de 75</b>, que se va solo cuando hay canteranos suficientes. La cantera tiene <b>máximo 80 canteranos</b>: si se llena, hace sitio el mayor y más flojo de 19 o más, que queda agente libre. Tu <b>entrenador Sub21</b> da un boost a tus canteranos según sus estrellas.</p><p>En <b>Liga → Liga Sub21</b> ves la clasificación, la jornada, los goleadores y los rankings Sub21, y en <b>Rankings e Historial → Estadísticas → 🌱 Sub21 · siempre</b> tienes goles, asistencias, paradas y porterías a cero Sub21 de toda la historia de tu partida, <b>sin contar para el Global histórico</b>: el rey del Sub21 lo sigue siendo por siglos. Quien sale del Sub21 lleva su marca de <b>retirado de Sub21</b>. No se guarda historial de partidos Sub21. El palmarés Sub21 de cada club cuenta <b>solo ligas ganadas</b>.</p><p><b>Media a la mitad:</b> cada jornada hay <b>TOTW Sub21</b> y <b>cada dos TOTW sube 1 de media</b>. El medio punto se ve en su ficha y se guarda entre temporadas. En la gala solo hay <b>cinco premios Sub21</b> —<b>Golden Boy</b> (el mejor Sub21, sin porteros), mejor portero Sub21, mejor goleador, mejor asistidor y mejor defensa Sub21— y dan <b>+1 entero de media</b>. Quien sube a los <b>16</b> al primer equipo sigue ganando <b>premios enteros</b> arriba: justo para los dos caminos.</p><p><b>Fichajes:</b> de <b>14 a 18 años son intocables</b>, nadie puede ficharles. Con <b>19 años en Sub21</b> ya pueden ser fichados por otro club pagando <b>compensación</b> (en Mercado → Sub21 fichables, o desde su ficha). Al cumplir <b>22</b> pasa a la <b>Liga Sub25</b> si no ha subido, y a los <b>26</b> se acaba la cantera: o <b>sube al primer equipo</b> de su club, o lo <b>ficha otro club</b> para su primer equipo, o queda <b>agente libre</b>. En <b>cesión</b> no se mueve ningún hijo: la cantera se queda en el <b>club dueño</b>. En <b>fichaje definitivo</b> solo siguen al padre los hijos de cantera de <b>14, 15, 16 o 17 años</b>; desde los <b>18</b> se quedan, y quien ya está en el primer equipo tampoco se mueve. Quien tenga <b>📝 precontrato de cantera</b> se queda hasta los 18 aunque su padre se vaya.</p><p><b>🌿 Liga Sub25:</b> al cumplir 22 no se acaba la cantera. Quien no ha subido al primer equipo pasa a la <b>Liga Sub25 (22 a 25 años)</b>, con sus 20 equipos espejo, clasificación, goleadores y rankings en <b>Premios → Liga Sub25</b> y en <b>Rankings → 🌿 Sub25 · siempre</b>, sin contar para el Global histórico. Cada dos <b>TOTW Sub25</b>, +1 de media, y en la gala hay cinco premios como los del Sub21 pero sin Golden Boy: <b>mejor jugador Sub25, mejor portero, goleador, asistidor y defensa Sub25</b>, también +1 entero. El palmarés Sub25 cuenta solo ligas y quien sale lleva su marca de <b>retirado de Sub25</b>. A los 26 sí: primer equipo, fichado por otro club o agente libre. La cantera tiene <b>80 plazas</b> para que convivan Sub21 y Sub25.</p>`],
+ ['precontratoCantera','📝 Precontrato de cantera',`<p>¿Tienes un juvenil de <b>15 años y 93 de media</b> y su padre se retira y se va de médico a otro club? Sin protección, el chico <b>le seguiría</b> a la cantera del nuevo club. Para eso está el <b>precontrato de cantera</b>: un acuerdo vinculante entre club, chico y padre para que el chico <b>se quede en tu cantera hasta los 18</b> pase lo que pase con su padre.</p><p><b>Solo se firma con 14 o 15 años</b>, en la cantera del propio club, desde su ficha o desde Plantilla → Canteranos. A los <b>16 se cierra la ventana</b>. Si firma, lleva la insignia <b>📝 Precontrato hasta los 18</b> y <b>no sigue al padre</b> aunque este sea vendido, se vaya por Ley Bosman, ejecuten su opción de compra, se retire y entre de staff, presidente o médico en otro club, o fallezca. Sin cláusula de salida para el nuevo club del padre. Tampoco sale por el <b>tope de cantera</b> ni puede ser vendido, cedido o firmar Bosman antes de los 18. Al cumplir <b>18</b> vuelven las normas normales: con 19 ya puede ser fichado pagando compensación, como cualquier canterano. Si ya subió al primer equipo, el precontrato sigue protegiéndole hasta los 18 sin romper su contrato.</p><p><b>El padre decide</b> según su <b>vínculo con el club</b> —<b>Muy unido, Unido, Neutral, Distante o Enfadado</b>, visible con sus motivos en la ficha del chico y del padre—. Suman temporadas y partidos en el club, títulos, capitanía, ser leyenda, haber ejercido de staff, moral alta y tener hijos en esta cantera; restan jugar poco, enfado contractual, haber salido vendido o libre, cesiones repetidas, Bosman ya firmado o que otro hijo ya se fuera. Un padre que ha jugado años en el club es más permisivo; uno enfadado puede rechazar aunque haya mucho dinero.</p><p><b>Negociación con tres palancas:</b> <b>prima familiar</b> al firmar según edad y media (un crack de 15 años cuesta varios millones: caro, pero no precio de estrella adulta), <b>sueldo juvenil desde los 16</b> según su media, que se paga cada jornada con los sueldos y se anota en Finanzas, y <b>plan deportivo</b>: crecer en el Sub21, minutos Sub21 garantizados o subir al primer equipo a los 16 si mantiene el nivel. La familia contraoferta con motivos claros. Si prometes <b>subirlo a los 16</b> y no lo cumples en esa temporada —o prometes minutos y apenas juega—, el padre <b>puede romper el precontrato</b>: el chico deja de estar blindado y, si tiene 16 o 17 años, vuelven las normas normales de seguir al padre. No prometas lo imposible: el juego te avisa si la plantilla está llena o su media aún no da.</p><p>Cada <b>hermano se negocia por separado</b>; firmar a uno mejora el vínculo del padre para el siguiente. Si rechaza, no puedes insistir cada semana: espera al <b>siguiente mercado</b> o a que mejore su vínculo. No hay límite artificial de precontratos: limitan el coste y el consentimiento. La <b>Central</b> te avisa de los chicos de 14-15 sin blindar cuyo padre está en riesgo —último año de contrato, edad de retiro, Bosman, oferta— y los cracks reciben además correo. La <b>IA hace lo mismo</b> con sus canteranos valiosos: si compras a un padre de otro club, su hijo blindado <b>no viene contigo</b>, y al comprar o vender a un padre el aviso distingue quién sigue, quién se queda por precontrato, quién por tener 18 o más y quién ya está en el primer equipo.</p>`],
  ['contratos','🤝 Contratos y negociación',`<p>Todos cobran un <b>sueldo real desde el inicio</b>, también el presidente. En la ficha de cada jugador ves edad, personalidad, agente, años de contrato, sueldo, <b>cláusula</b>, bonus por premio y rol prometido. La <b>masa salarial</b> real se paga cada jornada y se ve en Plantilla y Finanzas.</p>
  <p>Con <b>🤝 Negociar contrato</b> negocias por rondas: años, sueldo, cláusula, prima (se paga ya), bonus por premio y rol prometido (estrella, titular, rotación o promesa). Su <b>agente tiene carácter</b> (duro, codicioso, leal, paciente o mediático): contraoferta, tiene una línea roja y si la negociación se rompe la moral cae. Prometer titularidad y no darle minutos también enfada.</p>
  <p><b>Un jugador cedido no puede renovar con el club donde está cedido.</b> Su contrato es con su <b>club dueño</b>: solo puede renovar con él —aunque esté jugando cedido en otro sitio— o quedarse en el club de la cesión si al acabar se <b>ejecuta la opción de compra</b>. En su ficha el botón de negociar sale bloqueado con la explicación, y la IA cumple la misma regla: si tu cedido entra en último año, la prensa te avisa para que renueves tú como dueño.</p>
@@ -28566,6 +29142,7 @@ const AYUDA_EN={
   dinastias:['👑 Dynasties and regens',`<p>Once the father turns <b>33</b>, his <b>regen son</b> can join each season at <b>14</b> in the academy of his father's <b>owner club</b> at that moment — if he is on loan, the club that loaned him out, not the destination — play the <b>U21 League</b> from 14 to 21 if he is not promoted first, and, once 16, be promoted to the first team — before 16 he does not play for the first team or cover gaps, that is The Hidden One's job — (<b>40%</b> at 34 and <b>65%</b> at 35 for the first): father and son can <b>share the pitch</b> and pull off their <b>family combination move</b> (🤝, done between them before anyone else). Between the father's <b>33 and 45</b> there can be <b>up to 4 sons</b> per character, each next one less likely than the last, <b>even retired or working as staff or president</b> at another club: the son goes to the academy of his father's <b>owner club</b> at that moment — if he is on loan, the club that loaned him out — or of his <b>last club</b> if he has none. Each brother has a <b>different given name</b>, the same family and surname, the <b>face of the generation after</b> his brother's, his line drawn with the family tendency and his inherited techniques just like the first; each card shows his <b>brother</b>, and they can also pull off the family combination move between themselves. If none has been born when the father retires, <b>at least one</b> arrives <b>for certain</b> then, aged 14 in the owner club academy; and if he retires as a <b>free agent</b>, in his <b>last club</b> academy. If one was already born, retirement itself brings no extra son, but he can keep having more until 45. He is no longer a “II”: he is born with a <b>given name + the family surname</b>, for example <b>Mateo Hiroto, son of Kira Hiroto</b>. His shirt carries his given name and the family surname is <b>never lost</b>, generation after generation.</p><p><b>Where does his name come from?</b> From the <b>country of the team his father was at when the son was born</b>, 14 years before he joins the academy at 14: if he joins when his father is 35, subtract 14 and the name comes from the country of the father's club at 21, following the <b>club history by season</b> (with no record from back then, the father's current club). Spain, Germany, France, Italy or England, following the 20 teams. His card shows <b>“Son of:”</b> and, if he has a brother, <b>“Brother of:”</b>, both clickable. The league's real brothers are linked the same way on their cards and in their pantheon: the Trungus, Murdock, Ash, Froste and Baran brothers, Victor and Vladimir Blade, and Arkew and Icer. Each country has a large name list with <b>weighted probability</b>: the most common names in that country come up more often, the rare ones less. A name is never repeated inside the same dynasty — and never within the last 6 generations — so every 6 generations you do not get the same player again and the cycle does not repeat. Shirt names are also kept unique inside the same squad whenever possible.</p><p><b>Dynasty chain:</b> his card shows “son of…”, “grandson of…”, “great-grandson of…”, “great-great-grandson of…” and so on up to the <b>founder</b>. Every name is clickable and opens that player's card or legend. The line is never lost, even if the regen changes club.</p><p><b>Boy or girl:</b> it is decided at birth, and <b>name and face always match</b>: a girl name with a girl face and a boy name with a boy face, each from his country list.</p>
  <p><b>Family face:</b> every lineage has <b>12 faces</b>: 6 boy and 6 girl (longer hair), from generation 2 to 7; after that the cycle is shuffled into a different order so the same sequence does not repeat. <b>Siblings never share a face</b>. No sticker on top: the face is their own.</p><p><b>His line</b> is drawn with the family tendency. By the father's line, the probabilities (DEL/MED/DEF/POR) are: father <b>DEL</b> 70/15/10/5; father <b>MED</b> 15/70/10/5; father <b>DEF</b> 10/15/70/5; father <b>POR</b> 5/10/15/70. They are mixed <b>50% father + 50% founder</b>: a family of forwards will keep producing forwards almost always, but now and then a midfielder, a defender or even a goalkeeper will appear.</p><p><b>His special moves:</b> he always inherits the <b>dynasty founder's main move</b>, plus the <b>two moves his father used most</b> in matches, and he brings <b>one or two brand-new moves of his own</b> for his line. His card shows where each one comes from.</p><p>Starting overall <b>between 78 for the weak ones and 84 for the very good</b>, with <b>no potential ceiling</b>: if he wins awards, his overall always rises; only the platinum gate holds him back (<b>98</b> with 3 TOTW while at 97 and <b>99</b> with 5 TOTW while at 98). The golden spark ✨ marks who may match or surpass his father: a <b>95+</b> regen can exist, but it is a generational leap, not the norm. If he sustains a high overall, his base consolidates and rises, his father's shirt number if free and his own personality. The press compares him to his father; his stats are kept separate.</p>`],
   sub21:['🌱 U21 and U25 Leagues and Golden Boy',`<p>All 20 teams have their mirror U21 side — <b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>… — and every matchday they play their <b>league, league only</b>: no U21 cup or super cup. Academy players aged <b>14 to 21</b> who have not been promoted to the first team play here; if a U21 side is short in a line, <b>The Hidden One (75)</b> covers it and leaves on his own once there are enough academy players. The academy holds a <b>maximum of 80 academy players</b>: if it fills up, the oldest and weakest aged 19 or more makes room and becomes a free agent. Your <b>U21 coach</b> boosts your academy players by his stars.</p><p>In <b>League → U21 League</b> you can see the table, the matchday, the goalscorers and the U21 rankings, and under <b>Rankings and History → Stats → 🌱 U21 · all time</b> you have all-time U21 goals, assists, saves and clean sheets from your whole save, <b>not counting towards the All-time global</b>: the king of the U21s stays king for centuries. Whoever leaves the U21s carries his <b>retired-from-U21</b> mark. No U21 match history is kept. Each club U21 honours count <b>leagues won only</b>.</p><p><b>Overall at half rate:</b> every matchday there is a <b>U21 TOTW</b> and <b>every two TOTW he gains +1 overall</b>. The half point shows on his card and is kept between seasons. The gala has only <b>five U21 awards</b> — <b>Golden Boy</b> (best U21 player, no goalkeepers), best U21 goalkeeper, best goalscorer, best assist provider and best U21 defender — worth a <b>full +1 overall</b>. Whoever is promoted at <b>16</b> to the first team keeps earning <b>full awards</b> up there: fair for both paths.</p><p><b>Signings:</b> aged <b>14 to 18 they are untouchable</b>, nobody can sign them. At <b>19 in the U21s</b> another club can sign them by paying <b>compensation</b> (Market → Signable U21s, or from his card). At <b>22</b> he moves to the <b>U25 League</b> if not promoted, and at <b>26</b> the academy ends: he is <b>promoted to his club first team</b>, <b>signed by another club</b> for their first team, or becomes a <b>free agent</b>. On <b>loan</b> no son moves: the academy stays at the <b>owner club</b>. On a <b>permanent signing</b> only academy sons aged <b>14, 15, 16 or 17</b> follow their father; from <b>18</b> they stay, and anyone already in the first team does not move either.</p><p><b>🌿 U25 League:</b> turning 22 no longer ends the academy. Whoever has not been promoted moves to the <b>U25 League (ages 22 to 25)</b>, with its 20 mirror teams, table, goalscorers and rankings under <b>Awards → U25 League</b> and <b>Rankings → 🌿 U25 · all time</b>, not counting towards the All-time global. Every two <b>U25 TOTW</b>, +1 overall, and the gala has five awards like the U21 ones but with no Golden Boy: <b>best U25 player, goalkeeper, goalscorer, assist provider and defender</b>, also +1 whole point. U25 honours count leagues only and whoever leaves carries his <b>retired-from-U25</b> mark. At 26, yes: first team, signed by another club or free agent. The academy holds <b>80 places</b> so U21 and U25 live side by side.</p>`],
+  precontratoCantera:['📝 Academy pre-contract',`<p>Got a <b>15-year-old with 93 overall</b> whose father retires and joins another club as doctor? Unprotected, the boy would <b>follow him</b> to the new club academy. That is what the <b>academy pre-contract</b> is for: a binding agreement between club, boy and father so the boy <b>stays in your academy until 18</b> whatever happens to his father.</p><p><b>It can only be signed at 14 or 15</b>, in the club’s own academy, from his profile or Squad → Academy. At <b>16 the window closes</b>. Once signed he carries the <b>📝 Pre-contract until 18</b> badge and <b>does not follow his father</b> even if his father is sold, leaves on a Bosman, has his purchase option triggered, retires and joins another club as staff, president or doctor, or dies. There is no exit clause for the father’s new club. He is not released by the <b>academy cap</b> either, and cannot be sold, loaned or sign a Bosman deal before 18. At <b>18</b> the normal rules return: at 19 he can be signed by paying compensation, like any academy player. If he is already in the first team, the pre-contract still protects him until 18 without breaking his contract.</p><p><b>The father decides</b> by his <b>bond with the club</b> — <b>Very close, Close, Neutral, Distant or Angry</b>, shown with its reasons on the boy’s and the father’s profiles. Seasons and matches at the club, titles, captaincy, legend status, staff service, high morale and sons in this academy all count for him; playing little, contract anger, having been sold or left for free, repeated loans, a Bosman already signed or another son already gone count against. A father who played years at the club is more permissive; an angry one may refuse however much money there is.</p><p><b>Negotiation has three levers:</b> a <b>family bonus</b> on signing by age and overall (a 15-year-old star costs several million: expensive, but not an adult star price), a <b>youth wage from 16</b> by overall, paid every matchday with the wages and recorded in Finances, and a <b>sporting plan</b>: grow in the U21s, guaranteed U21 minutes, or first team at 16 if he keeps his level. The family counter-offers with clear reasons. If you promise <b>first team at 16</b> and do not keep it that season — or promise minutes and he barely plays — the father <b>may break the pre-contract</b>: the boy is no longer protected and, at 16 or 17, the normal father-following rules apply again. Do not promise the impossible: the game warns you if the squad is full or his overall is not there yet.</p><p>Each <b>brother is negotiated separately</b>; signing one improves the father’s bond for the next. If he refuses, you cannot insist every week: wait for the <b>next window</b> or for his bond to improve. There is no artificial limit on pre-contracts: cost and consent are the limits. The <b>Home screen</b> warns you about unprotected 14-15 boys whose father is at risk — final contract year, retirement age, Bosman, an offer — and stars also get an email. The <b>AI does the same</b> with its valuable academy boys: if you buy another club’s father, his protected son <b>does not come with you</b>, and when buying or selling a father the warning separates who follows, who stays by pre-contract, who stays for being 18 or over, and who is already in the first team.</p>`],
   contratos:['🤝 Contracts and negotiation',`<p>Everyone earns a <b>real wage from the start</b>, president included. Each player card shows age, personality, agent, contract years, wage, <b>release clause</b>, award bonus and promised role. The real <b>wage bill</b> is paid every matchday and shown in Squad and Finances.</p><p>With <b>🤝 Negotiate contract</b> you bargain in rounds: years, wage, clause, signing bonus (paid now), award bonus and promised role (star, starter, rotation or prospect). His <b>agent has character</b> (tough, greedy, loyal, patient or media-savvy): he counter-offers, has a red line, and if talks break down morale drops. Promising starts and not playing him also angers him.</p><p><b>A loaned player cannot renew with the club where he is on loan.</b> His contract belongs to his <b>owner club</b>: he can only renew with them — even while playing on loan elsewhere — or stay at the loan club if the <b>purchase option is triggered</b> at the end of the loan. On his card the negotiate button is blocked with the explanation, and the AI follows the same rule: if your loaned-out player enters his final year, the press warns you to renew him yourself as owner.</p><p>A <b>free agent</b> who spends <b>4 years without a club</b> retires. In his <b>final year</b>, from January he can sign a pre-contract and leave <b>for free</b> in summer: the Hub warns you. And if someone <b>pays his clause</b>, he does not leave for sure: you get an <b>important mail</b> and can negotiate with him in the Market to keep him (wage, a higher clause and role; he decides by morale, personality, project and money). If he stays, the paid clause is returned. If you trigger a clause yourself, the selling club can do the same and keep him.</p><p><b>Bosman ruling (free pre-contract):</b> from <b>January</b> (matchday 20), the card of a <b>rival player in his final year</b> shows the <b>“🆓 Bosman ruling”</b> button (also in the <b>Market</b>, even when the transfer market is closed). You negotiate with him and his agent just like a contract — years, wage, clause, signing bonus, award bonus and role — <b>without paying his club a fee</b>. If he signs, he keeps playing there until the end of the season and joins your team <b>for free in summer</b> on the agreed contract; the signing bonus is paid when he signs. You get an <b>important mail</b> when he signs and another when he arrives. Mind you: the <b>AI does the same</b> with your final-year players — with an important mail to warn you — A signed pre-contract is <b>binding</b>: his club can <b>no longer renew him</b> to cancel it; once signed, it happens. A loaned player cannot sign a pre-contract: his contract belongs to his owner club.</p><p><b>The Hidden One:</b> if a club is left <b>short of squad or of a line</b> —fewer than 18 real players, fewer than 2 goalkeepers or fewer than 4 defenders, midfielders or forwards— <b>The Hidden One of that position</b> comes in, a <b>75-overall</b> NPC with a “?” face, <b>one for each gap</b>. <b>Every club has its own</b>: there can be many at once, with no limit. He leaves on his own once the club has <b>enough real players</b> again. He cannot be signed, sold, loaned, renewed or made captain, and he wins no awards and never rises in overall.</p><p><b>No invented academy players:</b> the only new youngsters are players' <b>regen sons</b> (the father aged 34-36 rule). If a club is short, The Hidden One covers it, not an academy player with a random name. Filler academy players already in older saves become <b>The Hidden One</b> of their position and leave once there are enough real players. The only academy players are <b>players' sons</b>: academy from <b>14 to 16</b>, and once they turn <b>16</b> they can be promoted to the first team; before that they do not play or cover gaps. On <b>loan</b> no son moves: they stay in the <b>owner club</b> academy, and a son born during the loan joins there too. On a <b>permanent signing</b> only academy sons aged <b>14 to 17</b> at the effective moment follow their father; from <b>18</b> they do not move, and neither does anyone already in the first team. Agreeing an option or a Bosman pre-contract moves nobody until the purchase is triggered or he arrives in summer.</p><p><b>Free agents:</b> anyone whose contract ends with no renewal or pre-contract and no club becomes a <b>free agent</b>. In <b>Market → Free agents</b> you can see them all and <b>sign them for free at any time</b>, market open or closed, by negotiating their contract from their card. The AI signs free agents too. If a free agent retires with no sons, his certain son joins his <b>last club</b> academy.</p><p>Staff negotiate the same way (years, wage, bonuses), have a <b>1-5 star level</b> with real effects and other clubs may tempt them in their final year.</p>`],
   leyendas:['🏛️ Legends and staff',`<p>A player becomes a <b>club legend</b> only with <b>5 trophies with that club</b>, <b>10 years at the club</b> or <b>6 years as captain</b>. Winning a single trophy is not enough. His golden card lives on the club page and the Legends tab of your squad, with his data and a link to his regen son, who continues the dynasty with his own given name and the family surname.</p><p>On retiring, a legend can <b>stay on your staff</b> (assistant, analyst, or goalkeeping coach if he was a keeper), with a level based on his final overall and leadership; otherwise he becomes <b>available to hire</b> in Squad, like free staff.</p><p>Staff have an <b>age</b> (estimated when not canon, marked on the card; nobody starts under 18) and a 1-5 level with real effects: head and assistant coach boost their line, the analyst the weak-line bonus and the goalkeeping coach the saves. A <b>disciple</b> succeeds them on retirement; <b>eternals</b> with impossible ages never age or retire by age. You can tempt another club staff from his card while the market is open. When a staff member retires, his <b>disciple</b> resembles him — he is from his dynasty — but carries <b>his own colour and detail</b>, never the exact photo under another name.</p>`],
   puestos:['🧠 New posts and staff market',`<p>From the <b>first regens</b>, every club gets eight new posts, filled mostly by <b>retired former players</b> (line coaches prefer someone who played in that line):</p>
@@ -28732,7 +29309,7 @@ function vistaClub(){
  html+=`<button class="btn sec" onclick="ir('${clubVolver||'central'}')">← Volver</button>`;
  return html;
 }
-const FIN_NOM={taquillaCasa:'🏠 Taquilla en casa',taquillaFuera:'✈️ Taquilla fuera',copa:'🏆 Copa y Supercopa',premios:'⭐ Premios',presidente:'👔 Presidente',patrocinador:'🤝 Patrocinador',tienda:'🛍 Tienda del club',tv:'📺 Derechos de TV',ventas:'💸 Ventas',fichajes:'✍️ Fichajes',cesiones:'🔁 Cesiones',sueldos:'👟 Sueldos',estadio:'🏟 Gastos de estadio',viajes:'🚌 Viajes',instalaciones:'🏗 Instalaciones',seguro:'🩺 Seguro de lesiones',impuestos:'🧾 Impuestos',deuda:'🏦 Deuda (amortización)'};
+const FIN_NOM={taquillaCasa:'🏠 Taquilla en casa',taquillaFuera:'✈️ Taquilla fuera',copa:'🏆 Copa y Supercopa',premios:'⭐ Premios',presidente:'👔 Presidente',patrocinador:'🤝 Patrocinador',tienda:'🛍 Tienda del club',tv:'📺 Derechos de TV',ventas:'💸 Ventas',fichajes:'✍️ Fichajes',cesiones:'🔁 Cesiones',precontratos:'📝 Precontratos de cantera',sueldos:'👟 Sueldos',estadio:'🏟 Gastos de estadio',viajes:'🚌 Viajes',instalaciones:'🏗 Instalaciones',seguro:'🩺 Seguro de lesiones',impuestos:'🧾 Impuestos',deuda:'🏦 Deuda (amortización)'};
 function elegirPatrocinador(marca,tipo){const e=G.equipos[G.miEquipo];const eco=asegurarEco(e);eco.patrocinador=marca;eco.patroTipo=tipo;guardar();render()}
 function elegirSecundario(id){const e=G.equipos[G.miEquipo];const eco=asegurarEco(e);if(!eco.secundarios.includes(id)&&eco.secundarios.length<2)eco.secundarios.push(id);guardar();render()}
 function elegirPrecio(pr){const e=G.equipos[G.miEquipo];asegurarEco(e).precio=pr;guardar();render()}
@@ -28803,8 +29380,17 @@ function enviarCodigo(){
  const el=$('codigoInput');const r=aplicarCodigo(el?el.value:'');
  if(r.ok){render();modal((r.cantidad?'<h2>💰 +100 M</h2><p>'+L('Presupuesto: ','Budget: ')+fmtM(r.presupuesto)+' M</p>':'<h2>⏩</h2>')
   +'<button class="btn" onclick="ejecutarSimularDiezTemporadas()">⏩ '
-  +L('Simular 10 temporadas seguidas','Simulate 10 seasons in a row')+'</button>')}
+  +L('Simular 10 temporadas seguidas','Simulate 10 seasons in a row')+'</button>'
+  +'<button class="btn" onclick="aplicarCodigoCanteraUI()">📝 '
+  +L('Precontrato gratis con todos tus canteranos (14-17)','Free pre-contract with all your academy players (14-17)')+'</button>')}
  else aviso(L('Código no válido.','Invalid code.'));
+}
+function aplicarCodigoCanteraUI(){
+ const r=aplicarCodigoCantera(G);
+ guardar();render();
+ modal('<h2>📝</h2><p>'+esc(r.msg)+'</p>'
+  +'<button class="btn" onclick="ejecutarSimularDiezTemporadas()">⏩ '
+  +L('Simular 10 temporadas seguidas','Simulate 10 seasons in a row')+'</button>');
 }
 function vistaMas(){
  return `<h2>Más</h2>
@@ -29035,7 +29621,7 @@ function verJugador(pid){
  if(G.miEquipo>=0&&!esMio&&!p.agenteLibre&&!p.retirado&&!p.esOculto&&enCantera(G,p)){
   acciones=p.edad<19
    ?'<h3>🌱 '+L('Cantera Sub21','U21 academy')+' '+btnAyuda('sub21')+'</h3><div class="aviso">🚫 '+
-     L('Intocable: con '+p.edad+' años nadie puede ficharle. Con 19 en Sub21 ya podrá ser fichado pagando compensación.','Untouchable: aged '+p.edad+', nobody can sign him. At 19 in the U21s he can be signed by paying compensation.')+'</div>'
+     L('Intocable: con '+p.edad+' años nadie puede ficharle. Con 19 en Sub21 ya podrá ser fichado pagando compensación.','Untouchable: aged '+p.edad+', nobody can sign him. At 19 in the U21s he can be signed by paying compensation.')+(precontratoCanteraActivo(p)?' 📝 '+L('Tiene precontrato de cantera hasta los 18: no seguirá a su padre si este se va.','He has an academy pre-contract until 18: he will not follow his father if he leaves.'):'')+'</div>'
    :'<h3>🌱 '+L('Fichar Sub21','Sign U21 player')+' '+btnAyuda('sub21')+'</h3>'+
      (G.mercadoAbierto
       ?'<p class="mut">'+L('Compensación: ','Compensation: ')+'<b class="gold">'+compensacionSub21(p)+' M</b> · '+L('Tu presupuesto: ','Your budget: ')+fmtM(G.equipos[G.miEquipo].presupuesto)+' M</p>'+
@@ -29074,9 +29660,15 @@ function verJugador(pid){
     :`<p class="mut">👔 ${L('Podrá ser presidente a partir de los 50 años.','He can become president from age 50.')}</p>`));
  }
  if(esMio&&!p.retirado&&!p.esOculto&&enCantera(G,p)){
+  const padrePre=padreDeCanterano(G,p);
   acciones='<h3>🌱 '+L('Tu cantera Sub21','Your U21 academy')+' '+btnAyuda('sub21')+'</h3><p class="mut">'+
    (p.edad<16?L('Juega la Liga Sub21. Al primer equipo podrá subir con 16 cumplidos, desde Plantilla → Cantera.','He plays the U21 League. He can be promoted to the first team once he turns 16, from Squad → Academy.')
-    :L('Juega la Liga Sub21. Puedes subirle al primer equipo desde Plantilla → Cantera cuando quieras; si llega a los 22 sin subir, o sube, o lo ficha otro club, o queda agente libre.','He plays the U21 League. You can promote him to the first team from Squad → Academy whenever you like; if he reaches 22 without being promoted, he is promoted, signed by another club, or becomes a free agent.'))+'</p>';
+    :L('Juega la Liga Sub21. Puedes subirle al primer equipo desde Plantilla → Cantera cuando quieras; si llega a los 22 sin subir, o sube, o lo ficha otro club, o queda agente libre.','He plays the U21 League. You can promote him to the first team from Squad → Academy whenever you like; if he reaches 22 without being promoted, he is promoted, signed by another club, or becomes a free agent.'))+'</p>'
+   +(precontratoCanteraActivo(p,e.id)
+     ?'<div class="aviso">📝 '+L('Precontrato de cantera hasta los 18: se queda aunque su padre se vaya. Plan: ','Academy pre-contract until 18: he stays even if his father leaves. Plan: ')+esc(planPrecontratoTxt(p.precontratoCantera.plan))+' · '+L('sueldo juvenil desde los 16: ','youth wage from 16: ')+fmtSueldo(p.precontratoCantera.sueldoJuvenil||0)+'.</div>'
+     :(p.edad===14||p.edad===15)
+       ?(padrePre?vinculoPadreHTML(G,padrePre,e,p):'')+'<button class="btn" onclick="abrirPrecontratoCantera('+p.pid+')">📝 '+L('Ofrecer precontrato de cantera (blindarle hasta los 18)','Offer academy pre-contract (lock him down until 18)')+'</button> '+btnAyuda('precontratoCantera')
+       :'<p class="mut">📝 '+L('Sin precontrato de cantera: la ventana de firma era con 14 o 15 años. Si su padre se va y él tiene 16 o 17, le seguirá.','No academy pre-contract: the signing window was at 14 or 15. If his father leaves while he is 16 or 17, he will follow him.')+'</p>');
  }
  if(esMio&&!p.retirado&&!p.esOculto&&!enCantera(G,p)){
   if(G.mercadoAbierto){
@@ -29099,7 +29691,7 @@ function verJugador(pid){
  ${p.fallecido?`<p><span class="pill">🪦 ${L('Falleció a los','Died aged')} ${p.edadFallecimiento} ${L('años','')} · ${anoTemporada(p.temporadaFallecimiento||G.temporada)}</span></p>`:p.retirado?`<p><span class="pill">👋 ${L('Retirado','Retired')} · ${p.edad} ${L('años','years old')}</span></p>`:''}
  ${p.cedidoDe!=null?`<p><span class="pill">🔁 Cedido por el ${esc(G.equipos[p.cedidoDe].short)}</span> <span class="pill">En cesión en el ${esc(e.short)}</span>${p.cesion&&p.cesion.opcion?` <span class="pill grn">Opción de compra: ${p.cesion.opcion} M</span>`:''}</p>`:''}
  <p>Media <b class="gold" style="font-size:22px">${p.media}</b> <span class="mut">(base ${p.base})</span><br>
- <span class="pill">${RAREZA_EST[rar]} ${RAREZA_NOM[rar]}</span></p>
+ <span class="pill">${RAREZA_EST[rar]} ${RAREZA_NOM[rar]}</span>${insigniaPrecontratoHTML(p)}</p>
  <p class="mut">Forma ${p.forma>=0?'+':''}${p.forma.toFixed(1)} · Moral ${Math.round(p.moral)} · Cansancio ${Math.round(p.cansancio)}${p.apodo?' · '+L('Apodo:','Nickname:')+apodoHTML(p).replace(' · ',' '):''}</p>
  ${contratoJugadorHTML(p)}${dinastiaHTML(p)}
  ${p.esOculto?`<div class="aviso">👤 ${L('NPC temporal de media 75 ('+p.l+'). Se irá solo cuando el club tenga jugadores reales suficientes. No se puede fichar, vender, ceder, renovar ni hacer capitán.','Temporary 75-overall NPC ('+p.l+'). He will leave on his own once the club has enough real players. He cannot be signed, sold, loaned, renewed or made captain.')}</div>`:''}
@@ -30719,7 +31311,7 @@ function repararPlantilla(G,e){
   let idx=e.cantera.findIndex(p=>p.l===falta&&p.edad>=16);
   if(idx<0&&e.jugadores.filter(p=>!p.esOculto).length<18)idx=e.cantera.findIndex(p=>p.edad>=16);
   if(idx<0)break; // sin hijo de 16+ esperando: lo cubre El Oculto
-  const p=e.cantera.splice(idx,1)[0];marcarRetiradoSub21(p);marcarRetiradoSub25(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);e.jugadores.push(p);
+  const p=e.cantera.splice(idx,1)[0];marcarRetiradoSub21(p);marcarRetiradoSub25(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);e.jugadores.push(p);registrarPromocionPrecontrato(G,p,e);
  }
  // 0.5.1: la IA ya no sube a todos los de 16+: se quedan en el
  // Sub21 creciendo y suben cuando están listos (media 86+, o
@@ -30728,10 +31320,10 @@ function repararPlantilla(G,e){
  if(e.id!==G.miEquipo){
   let i2;
   while(e.jugadores.filter(p=>!p.esOculto).length<topePlantilla(G)&&
-   (i2=e.cantera.findIndex(p=>p.edad>=16&&(p.media>=86||
+   (i2=e.cantera.findIndex(p=>p.edad>=16&&((precontratoCanteraActivo(p,e.id)&&p.precontratoCantera.plan==='subir16'&&p.edad===16&&p.media>=80)||p.media>=86||
      (p.media>=84&&e.jugadores.filter(x=>!x.esOculto).length<22)||
      (p.edad>=25&&p.media>=82)||(p.edad>=22&&p.media>=84&&e.jugadores.filter(x=>!x.esOculto).length<24))))>=0){
-   const p=e.cantera.splice(i2,1)[0];marcarRetiradoSub21(p);marcarRetiradoSub25(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);e.jugadores.push(p);
+   const p=e.cantera.splice(i2,1)[0];marcarRetiradoSub21(p);marcarRetiradoSub25(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);e.jugadores.push(p);registrarPromocionPrecontrato(G,p,e);
   }
  }
  const vistos=new Set();e.jugadores.forEach(p=>{if(vistos.has(p.d))p.d=dorsalLibre(e,p.dHab,p.pid);vistos.add(p.d)});
@@ -30880,6 +31472,7 @@ function puedePrecontrato(G,p,dest){
  if(p.agenteLibre)return L('Ya es agente libre: fíchale gratis desde su ficha.','He is already a free agent: sign him for free from his card.');
  if(p.equipo===dest.id)return L('Ya es de tu equipo: renueva su contrato.','He is already your player: renew his contract.');
  if(p.esOculto)return L('El Oculto es un NPC temporal de media 75: no firma precontratos.','The Hidden One is a temporary 75-overall NPC: he signs no pre-contracts.');
+ if(precontratoCanteraActivo(p))return L('📝 Tiene precontrato de cantera hasta los 18: no puede firmar Ley Bosman con otro club.','📝 He has an academy pre-contract until 18: he cannot sign a Bosman deal elsewhere.');
  if(p.cedidoDe!=null)return L('Está cedido: su contrato es de su club dueño y no puede firmar precontrato.','He is on loan: his contract belongs to his owner club and he cannot sign a pre-contract.');
  if(enCantera(G,p))return p.edad<19
   ?L('Intocable: con '+p.edad+' años en la cantera Sub21 nadie puede firmarle nada.','Untouchable: aged '+p.edad+' in the U21 academy, nobody can sign him to anything.')
@@ -31034,6 +31627,7 @@ function ultimoClubDe(G,p){
  return null;
 }
 function liberarJugador(G,p){
+ if(precontratoCanteraActivo(p))return p; // blindado hasta los 18: no queda libre antes
  const origen=G.equipos[p.equipo];
  const dueno=p.cedidoDe!=null?G.equipos[p.cedidoDe]:origen;
  if(dueno)p.ultimoClub=dueno.id;
@@ -31171,7 +31765,7 @@ function chequeoContratosJornada(G){
 }
 function salidasLibresYNuevaTemporadaContratos(G){
  G.equipos.forEach(e=>{
-  const salen=e.jugadores.filter(p=>p.cedidoDe==null&&(p.preacuerdo!=null||p.contrato<=1));
+  const salen=e.jugadores.filter(p=>p.cedidoDe==null&&!precontratoCanteraActivo(p,e.id)&&(p.preacuerdo!=null||p.contrato<=1));
   salen.forEach(p=>{
    if(p.preacuerdo!=null){
     const dest=G.equipos[p.preacuerdo];
@@ -31179,7 +31773,7 @@ function salidasLibresYNuevaTemporadaContratos(G){
      // vinculante: llega sí o sí; si el destino se llenó tras firmar,
      // hace sitio liberando a su jugador de campo más flojo (no capitán)
      if(dest.jugadores.filter(x=>!x.esOculto).length>=topePlantilla(G)){
-      const saliente=dest.jugadores.filter(x=>x.l!=='POR'&&!x.esOculto&&x.pid!==dest.capitan)
+      const saliente=dest.jugadores.filter(x=>x.l!=='POR'&&!x.esOculto&&x.pid!==dest.capitan&&!precontratoCanteraActivo(x,dest.id))
        .sort((a,b)=>a.media-b.media)[0];
       if(saliente){liberarJugador(G,saliente);
        prensa026(G,'🆓 '+saliente.n+' queda libre para hacer sitio en el '+dest.short+' a la Ley Bosman ya firmada de '+p.n+'.',
@@ -32977,6 +33571,7 @@ function ofrecerPresidenciaRetirado(pid){
 function transicionTemporada026(G){
  inicializarPartida026(G);
  G.equipos.forEach(e=>e.jugadores.concat(e.cantera||[]).forEach(p=>registrarClubTemporada(G,p)));
+ revisarPlanesPrecontrato(G); // plan incumplido: el padre puede romper antes de las salidas
  salidasLibresYNuevaTemporadaContratos(G);
  // envejecer + declive (antes de herencia de media en nuevaTemporada)
  const retirados=[];
@@ -33000,6 +33595,7 @@ function transicionTemporada026(G){
  envejecerRetirados(G); // 0.3.1: nadie vivo a los 140
  cicloStaffPresidentes(G);
  resolverSub21Mayores(G); // 0.5.1: a los 22, primer equipo, fichado o libre
+ limpiarPrecontratosCaducados(G); // a los 18 vuelven las normas normales
  repararPlantillas(G);
 }
 
@@ -33095,8 +33691,10 @@ function dinastiaHTML(p){
  if(hijosDe(p).length){
   const hijos=hijosDe(p).map(pid=>jugadorPorId(G,pid)).filter(Boolean);
   hijos.forEach(hijo=>{
-   h+='<p>👑 <b>'+L('Padre de:','Father of:')+'</b> <span class="club-link" onclick="verJugador('+hijo.pid+')">'+esc(hijo.full||hijo.n)+'</span> '+L('sigue la dinastía en el','continues the dynasty at')+' '+esc(G.equipos[hijo.equipo].short)+' ('+hijo.edad+' '+L('años','years old')+', '+L('media','overall')+' '+hijo.media+').</p>';
+   h+='<p>👑 <b>'+L('Padre de:','Father of:')+'</b> <span class="club-link" onclick="verJugador('+hijo.pid+')">'+esc(hijo.full||hijo.n)+'</span> '+L('sigue la dinastía en el','continues the dynasty at')+' '+esc(G.equipos[hijo.equipo].short)+' ('+hijo.edad+' '+L('años','years old')+', '+L('media','overall')+' '+hijo.media+')'+(precontratoCanteraActivo(hijo)?' 📝 <b>'+L('blindado por precontrato hasta los 18','protected by pre-contract until 18')+'</b>':'')+'.</p>';
   });
+  const clubHijos=hijos.length&&G.equipos[hijos[0].equipo]?G.equipos[hijos[0].equipo]:null;
+  if(clubHijos&&hijos.some(x=>x.edad>=14&&x.edad<=17))h+=vinculoPadreHTML(G,p,clubHijos,hijos[0]);
  }
  if(p.esLeyenda)h+='<p><span class="pill">🏛️ '+L('Leyenda del','Legend of')+' '+esc(G.equipos[p.leyendaClub].short)+'</span></p>';
  if(p.retirado)h+='<p class="mut">'+L('Retirado en','Retired in')+' '+anoTemporada(p.temporadaRetirada||G.temporada)+' '+L('a los','aged')+' '+p.edad+' '+L('años','years old')+'.</p>';
@@ -33221,12 +33819,19 @@ function canteraHTML(e){
   +'<select id="filtroCanteraEdad" onchange="filtroCanteraEdad=this.value;render()">'+opcionesEdadHTML(lista,filtroCanteraEdad)+'</select></div>'
   +'<p class="mut">'+filtrada.length+' / '+lista.length+' '+L('canteranos con ese filtro (posición, media y edad).','academy players match that filter (position, overall and age).')+'</p>';
  if(!filtrada.length)h+='<div class="card"><p class="mut">'+L('Ningún canterano cumple ese filtro.','No academy player matches that filter.')+'</p></div>';
- h+='<div class="grid">'+filtrada.map(p=>fichaHTML(p,{tag:(p.edad>=22?'Sub25':'Sub21')+' · '+p.edad+' '+L('años','y.o.')+
+ h+='<div class="grid">'+filtrada.map(p=>fichaHTML(p,{tag:(precontratoCanteraActivo(p,e.id)?'📝 ':'')+(p.edad>=22?'Sub25':'Sub21')+' · '+p.edad+' '+L('años','y.o.')+
    ((p.edad>=22?(p.sub25St&&p.sub25St.pj?' · '+p.sub25St.pts+' pts':'')+(p.medioSub25?' · ½':'')
               :(p.sub21St&&p.sub21St.pj?' · '+p.sub21St.pts+' pts':'')+(p.medioSub21?' · ½':'')))})).join('')+'</div>';
- if(e.id===G.miEquipo)h+=filtrada.map(p=>p.edad>=16
-  ?'<button class="btn small" onclick="promoverCanterano('+p.pid+')" '+(e.jugadores.length>=topePlantilla(G)?'disabled':'')+'>⬆️ '+L('Subir a','Promote')+' '+esc(nombreLista(p))+' '+L('al primer equipo','to the first team')+' ('+e.jugadores.length+'/'+topePlantilla(G)+')</button>'
-  :'<button class="btn small" disabled>🌱 '+esc(nombreLista(p))+' · '+p.edad+' '+L('años: al primer equipo con 16 cumplidos, mientras juega el Sub21','years old: first team once he turns 16, meanwhile he plays U21')+'</button>').join(' ');
+ if(e.id===G.miEquipo)h+=filtrada.map(p=>{
+  const pre=precontratoCanteraActivo(p,e.id)
+   ?'<button class="btn small" disabled>📝 '+esc(nombreLista(p))+' · '+L('precontrato hasta los 18','pre-contract until 18')+'</button>'
+   :(p.edad===14||p.edad===15)
+     ?'<button class="btn small" onclick="abrirPrecontratoCantera('+p.pid+')">📝 '+L('Precontrato','Pre-contract')+' '+esc(nombreLista(p))+' ('+p.edad+', '+p.media+')</button>':'';
+  const subir=p.edad>=16
+   ?'<button class="btn small" onclick="promoverCanterano('+p.pid+')" '+(e.jugadores.length>=topePlantilla(G)?'disabled':'')+'>⬆️ '+L('Subir a','Promote')+' '+esc(nombreLista(p))+' '+L('al primer equipo','to the first team')+' ('+e.jugadores.length+'/'+topePlantilla(G)+')</button>'
+   :'<button class="btn small" disabled>🌱 '+esc(nombreLista(p))+' · '+p.edad+' '+L('años: al primer equipo con 16 cumplidos, mientras juega el Sub21','years old: first team once he turns 16, meanwhile he plays U21')+'</button>';
+  return pre+' '+subir;
+ }).join(' ');
  h+='<button class="btn sec" onclick="ir(\'sub21\')">🌱 '+L('Ver la Liga Sub21','See the U21 League')+'</button>'
    +'<button class="btn sec" onclick="ir(\'sub25\')">🌿 '+L('Ver la Liga Sub25','See the U25 League')+'</button>';
  return h;
@@ -33237,7 +33842,7 @@ function promoverCanterano(pid){
  if(e.cantera[idx].edad<16){aviso(L('Aún tiene '+e.cantera[idx].edad+' años: al primer equipo solo con 16 cumplidos.','He is still '+e.cantera[idx].edad+': first team only once he turns 16.'));return}
  if(e.jugadores.length>=topePlantilla(G)){aviso(L('Plantilla llena ('+topePlantilla(G)+'): vende o cede a alguien antes.','Squad full ('+topePlantilla(G)+'): sell or loan someone first.'));return}
  const p=e.cantera.splice(idx,1)[0];marcarRetiradoSub21(p);marcarRetiradoSub25(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);
- e.jugadores.push(p);asegurarCapitania(G,e,{excluirPid:p.pid});autoOnce(G,e);
+ e.jugadores.push(p);asegurarCapitania(G,e,{excluirPid:p.pid});registrarPromocionPrecontrato(G,p,e);autoOnce(G,e);
  guardar();render();
  modal('<h2>🌱 '+L('¡Al primer equipo!','To the first team!')+'</h2><p>'+esc(p.n)+' ('+p.edad+' '+L('años, media','years old, overall')+' '+p.media+') '+L('sube de la cantera con el dorsal','is promoted from the academy with number')+' '+p.d+'.</p>');
 }

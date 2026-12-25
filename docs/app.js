@@ -22519,7 +22519,7 @@ const VERSION_CODE=64;
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
 function idiomaTxt(es,en){return IDIOMA==='en'?en:es} // alias: en tarjeta() el parámetro L es el lado
-function nombreTec(t){return IDIOMA==='en'?(t.nombreEn||t.nombre):(t.nombreEs||t.nombre)}
+function nombreTec(t){const base=IDIOMA==='en'?(t.nombreEn||t.nombre):(t.nombreEs||t.nombre);return t&&t.dinastiaId?base+' '+etiquetaPeldanoDinastia060(t):base}
 const I18N_EN=[["En las tarjetas y las listas sale su <b>nombre y apellido</b> —José Blaze, Ricardo Sharp— para que veas de qué línea viene cada hijo; en el campo sigue el nombre de camiseta.", "Cards and lists show his <b>first name and surname</b> — José Blaze, Ricardo Sharp — so you can see which line every son comes from; on the pitch the shirt name stays."], ["Sistema de capitanes: un solo capitán por club, con vicecapitán. La «C» es del club, no del jugador: si fichas al capitán de otro equipo pierde la «C» al llegar, y si tu capitán se va cedido no es capitán en su nuevo club (manda tu vicecapitán en funciones) y recupera la «C» al volver. Si un club se queda sin capitán elige otro al instante, y tú puedes nombrar capitán y vicecapitán desde tu plantilla en pretemporada y en los mercados. Si el capitán no juega, el brazalete lo lleva el vicecapitán y la crónica lo cuenta. El historial de cada jugador anota sus capitanías por años. Además, la etiqueta de rareza ya no tapa el nombre en las fichas, la tabla de historial se lee entera en el móvil y las tarjetas de la parrilla ya no dejan huecos negros: la franja de rareza rellena hasta el borde.", "Captain system: one captain per club, with a vice-captain. The “C” belongs to the club, not the player: if you sign another team's captain he loses the “C” on arrival, and if your captain goes out on loan he isn't captain at his new club (your acting vice-captain leads) and he gets the “C” back when he returns. If a club is left without a captain it picks another instantly, and you can name your captain and vice-captain from your squad in pre-season and during transfer windows. If the captain doesn't play, the vice-captain wears the armband and the commentary mentions it. Each player's history records his captaincies year by year. Also, the rarity label no longer covers the name on profiles, the history table reads in full on mobile and the grid cards no longer leave black gaps: the rarity strip fills right to the edge."], ["Revisión completa de supertécnicas, equipo a equipo: los 400 jugadores tienen ya su repertorio corregido con sus técnicas de verdad (anime y videojuegos), mínimo cuatro por jugador, con la principal que les corresponde y cada una en su tipo: bloqueo, parada, regate o tiro. Fuera las técnicas de otro que se habían colado y corregidas las identidades: Hunter del Bayern es Hunter O\'Mann y el centrocampista del Milan se llama Alnitak. En la ficha, las combinadas ya no dicen con quién se hacen, solo que son combinadas, para que no haya confusiones. Tu partida se conserva tal cual al actualizar.", "Complete overhaul of special moves, team by team: all 400 players now have their repertoire corrected with their real techniques (anime and video games), at least four per player, with the main one that belongs to them and each in its type: block, save, dribble or shot. Out go other players' techniques that had slipped in, and identities are corrected: Bayern's Hunter is Hunter O'Mann and the Milan midfielder is called Alnitak. On the card, combined moves no longer say who they're done with, only that they're combined, to avoid confusion. Your save is kept exactly as it is when you update."], ["Fotos de las fichas limpias, sin números tapando la cara: la media va en la franja inferior de la tarjeta. Las paradas solo aparecen en la ficha de los porteros, la tabla del historial ya cabe entera en la pantalla y el ranking de siempre se llama ahora Global histórico. Y estrenamos el nuevo escudo oficial BTK como foto de la app y logo del juego.", "Clean card photos, with no numbers covering faces: the overall goes in the card's bottom strip. Saves only appear on goalkeepers' cards, the history table now fits fully on screen and the all-time ranking is now called All-time global. And we unveil the new official BTK crest as the app photo and game logo."], ["Fotos de las fichas recolocadas: la cara se ve completa y centrada, sin insignias tapando. Estadísticas de temporadas anteriores en cada ficha y nueva pantalla de Rankings e Historial: ganadores por competición, premios de cada temporada y rankings de goles, asistencias, paradas y tarjetas de la temporada, por competición y globales de siempre.", "Card photos repositioned: the face is fully visible and centred, with no badges covering it. Previous seasons' stats on every profile and a new Rankings and History screen: winners by competition, awards from every season and rankings for goals, assists, saves and cards for the season, by competition and all-time overall."], [", según su potencia, y los PT se recuperan poco a poco durante el partido. Cada jugador empieza con 100 PT: si gasta mucho al principio, al final puede quedarse sin energía para su mejor técnica. Por eso no siempre usan la misma: con energía de sobra y el partido caliente tienden a la más potente, y justos de PT eligen una más barata.", ", depending on its power, and PT recovers gradually during the match. Each player starts with 100 PT: if he spends a lot early on, he may run out of energy for his best technique by the end. That's why they don't always use the same one: with plenty of energy and the match heating up they tend to go for the most powerful, and when short on PT they choose a cheaper one."], ["(🤝 en la ficha): se hacen entre dos, gastan PT de ambos, son más potentes y más raras, y solo salen si el compañero está en el campo. Si el compañero de canon no está en tu equipo, la hace con otro de su línea o con un centrocampista de alta media. Si acaba en gol, la asistencia cuenta para el compañero.", "(🤝 on the card): they're done between two players, cost PT for both, are more powerful and rarer, and only come out if the partner is on the pitch. If the canon partner isn't in your team, he does it with someone else from his line or a high-overall midfielder. If it ends in a goal, the assist counts for the partner."], ["es eliminatoria a partido único entre los 20 equipos: ronda previa, octavos, cuartos, semifinales y final, repartidas por la temporada. Si hay empate, prórroga. Los puntos de copa valen la mitad para los premios, y cada ronda paga taquilla y premio por pasar.", "is a single-match knockout between the 20 teams: preliminary round, round of 16, quarter-finals, semi-finals and final, spread across the season. If it's a draw, extra time. Cup points are worth half for awards, and each round pays gate receipts and prize money for going through."], ["Cada jornada entran taquilla, patrocinador y tienda, y salen sueldos, estadio o viaje e instalaciones. Al cerrar la temporada se pagan impuestos. Si no llega para los sueldos, el presidente presta con deuda y la plantilla pierde moral.", "Every matchday gate receipts, sponsor and shop money come in, and wages, stadium or travel and facilities go out. Taxes are paid at the end of the season. If wages cannot be covered, the president lends money as debt and the squad loses morale."], ["Los puntos deciden TOTW, TOTM, POYPOTM y los premios de temporada. Gol: DEL +3, MED +4, DEF +5, POR +6. Asistencia: DEL +4, MED +3, DEF +5, POR +6. Portería a cero: POR +6, DEF +5, MED/DEL +3. MVP +6, TOTW +4, ambos +8.", "Points decide TOTW, TOTM, POYPOTM and the season awards. Goal: FWD +3, MID +4, DEF +5, GK +6. Assist: FWD +4, MID +3, DEF +5, GK +6. Clean sheet: GK +6, DEF +5, MID/FWD +3. MVP +6, TOTW +4, both +8."], ["mete dinero si el equipo rinde: prima por ganar el derbi, por rachas de victorias, por estar arriba y una inyección al abrir los mercados si cumples el objetivo. Si la cosa va mal, aprieta… pero no despide.", "puts money in if the team performs: a bonus for winning the derby, for winning streaks, for being near the top and an injection when the transfer windows open if you meet the target. If things go badly, he puts the pressure on… but he doesn't sack you."], ["tienes los ganadores de Liga, Copa y Supercopa temporada a temporada, el palmarés por equipo, los premios de cada año y rankings de goles, asistencias, <b>goles + asistencias</b> (desempate: más goles, más asistencias, puntos y media), paradas, tarjetas, porterías a cero y puntos. Goles + Asistencias está en temporada, siempre por competición y Global histórico, y también en Sub21/Sub25 sin contar para el Global.", "you have the League, Cup and Super Cup winners season by season, honours by team, each year's awards and rankings for goals, assists, saves, cards, clean sheets and points."], ["Los cedidos vuelven a su club (o se quedan si se ejecuta la opción de compra) y el historial de cada jugador guarda su trayectoria por años: 2026/2027, 2027/2028… con cesiones y ventas anotadas.", "Loaned players return to their club (or stay if the purchase option is triggered) and each player's history keeps his career year by year: 2026/2027, 2027/2028… with loans and sales recorded."], ["(o se ejecuta la opción de compra de su cesión), tu club elige un capitán nuevo al instante: ningún club se queda sin capitán, y el club que lo compra no lo hace capitán salvo que lo nombre.", "(or the buy option on his loan is triggered), your club picks a new captain instantly: no club is left without a captain, and the club that buys him doesn't make him captain unless it names him as such."], [": una ocasión clara, un derbi, el final apretado. Ahí el duelo se narra con suspense, técnica contra técnica: el regate contra el bloqueo del defensa, el tiro contra la parada del portero.", ": a clear chance, a derby, a tight finish. That's when the duel is narrated with suspense, technique against technique: the dribble against the defender's block, the shot against the goalkeeper's save."], ["El partido normal sigue existiendo sin supertécnicas: regates, tiros, bloqueos y paradas normales se narran en la crónica. Las supertécnicas son el recurso especial para los", "Normal play still exists without super techniques: normal dribbles, shots, blocks and saves are described in the commentary. Super techniques are the special resource for"], ["tiene prioridad en los momentos grandes. Capitán y vicecapitán se enlazan con la capitanía. La IA también tiene su táctica y el analista te la cuenta antes del partido.", "has priority in the big moments. Captain and vice-captain are linked to the captaincy. The AI also has its tactics and the analyst tells you about them before the match."], [": se usa por defecto cada jornada. Si un titular está lesionado, sancionado o ya no está, entra el mejor sustituto de su línea y la pantalla te avisa con el sugerido.", ": it's used by default every matchday. If a starter is injured, suspended or no longer there, the best replacement from his line comes in and the screen warns you with the suggested player."], [": el club que lo tiene cedido no puede venderlo ni cederlo. Solo el propietario manda, y si hay opción de compra solo se ejecuta esa opción por el importe pactado.", ": the club that has him on loan can't sell him or loan him out. Only the owner calls the shots, and if there's a buy option, only that option can be triggered for the agreed fee."], ["Fichas especiales del álbum más brillantes, apodos ganados en la ficha, clima y árbitro en el informe previo, y ajustes de equilibrio en el mercado de invierno.", "Brighter special album cards, nicknames earned on the profile, weather and referee in the pre-match report, and balance tweaks in the winter transfer window."], ["(más si tu afición está contenta, si es derbi o si viene un rival grande) y una parte menor fuera. La Copa y la Supercopa pagan taquilla y premio por ronda.", "(more if your fans are happy, if it's a derby or if a big opponent is visiting) and a smaller share away from home. The Cup and the Super Cup pay gate receipts and a prize per round."], ["Ejemplo: base 90 y acaba en 98 → empieza en 94. Si acaba en 97 → empieza en 93. Así las estrellas siguen siéndolo, pero cada año hay que volver a ganárselo.", "Example: base 90 and ends on 98 → starts on 94. If he ends on 97 → starts on 93. That way the stars stay stars, but every year they have to earn it again."], ["se usan de verdad si están en el campo: penaltis, faltas, córners y saques de banda largos llevan su nombre y su asistencia si hay gol. El especialista en", "are really used if they're on the pitch: penalties, free kicks, corners and long throw-ins carry their name, and their assist if there's a goal. The specialist in"], ["El entrenador entrena una línea (DEF, MED o DEL) y el segundo entrenador otra distinta. Esas líneas rinden mejor esa semana: un bonus temporal de forma.", "The coach trains one line (DEF, MID or FWD) and the assistant coach another. Those lines perform better that week: a temporary form bonus."], ["eliges formación (4-4-2, 4-3-3, 3-5-2…) y mentalidad: defensiva, equilibrada u ofensiva. La ofensiva crea más ocasiones pero deja más espacios atrás.", "you choose a formation (4-4-2, 4-3-3, 3-5-2…) and mentality: defensive, balanced or attacking. Attacking creates more chances but leaves more space at the back."], ["pagan a los dos clubes: más en derbis y partidos grandes, y según la cadena que lo dé. En la previa y en el partido verás qué cadena lo retransmite.", "pay both clubs: more for derbies and big matches, depending on the channel. The preview and the match screen show which channel has it."], ["Marca quién es titular y quién va al banquillo, línea a línea. Los lesionados y sancionados no pueden jugar. Durante el partido puedes hacer", "Mark who starts and who goes on the bench, line by line. Injured and suspended players can't play. During the match you can make"], ["Nueva temporada: cada jugador conserva la mitad de la media ganada sobre su base, redondeando hacia abajo. Los cedidos vuelven a su equipo.", "New season: each player keeps half of the rating gained above his base, rounded down. Loaned players return to their team."], ["ya se ha movido en este mercado. Un jugador solo puede cambiar de club una vez por ventana: nada de vender y recomprar o ceder en bucle.", "has already moved in this window. A player can only change clubs once per window: no selling and rebuying or loaning in a loop."], ["ves el presupuesto y los ingresos y gastos de la temporada por concepto. Tras cada jornada, la Central te dice cuánto entró y por qué.", "you can see the budget and the season's income and expenses by category. After each matchday, HQ tells you how much came in and why."], ["«Siempre» suma todas las temporadas jugadas en esta partida. El global histórico suma Liga, Copa y Supercopa de todas las temporadas.", "“All-time” adds up every season played in this save. The all-time overall adds up League, Cup and Super Cup from every season."], ["Cada jugador tiene sus supertécnicas en su ficha, separadas por bloqueo, parada, regate y tiro. La de la estrella es su principal.", "Each player has his super techniques on his profile, split into block, save, dribble and shot. The one with the star is his main technique."], [": TOTW, MVP, TOTM, POYPOTM, entrenador de la semana/mes/año, premios de temporada, campeón y premio por tu posición final en liga.", ": TOTW, MVP, TOTM, POYPOTM, coach of the week/month/year, season awards, champion and prize money for your final league position."], ["Sin minutos no hay puntos: un suplente que no sale no cobra la portería a cero. En Copa y Supercopa los puntos valen la mitad.", "No minutes, no points: a substitute who doesn't come on doesn't get the clean sheet. In the Cup and Super Cup, points are worth half."], ["Mejora el estadio para cobrar más taquilla, la cantera para recuperar suplentes y el centro médico para acortar lesiones.", "Upgrade the stadium for bigger gates, the academy to recover substitutes and the medical centre to shorten injuries."], ["(91 o más), con brillo animado. Como la media sube por premios, una ficha puede cambiar de rareza durante la temporada.", "(91 or higher), with an animated shine. Since overall goes up through awards, a card can change rarity during the season."], ["de partida y el juego se guarda solo en tu móvil tras cada jornada, fichaje y cambio. No necesitas cuenta ni internet.", "save slot and the game saves automatically on your phone after every matchday, signing and change. You don't need an account or internet."], [", con al menos 2 porteros y 4 por línea: si estás en 30 no puedes fichar, y si estás en 18 no puedes vender ni ceder.", ", with at least 2 goalkeepers and 4 per line: if you're at 30 you can't sign anyone, and if you're at 18 you can't sell or loan anyone out."], ["Las supertécnicas cuestan PT y se recuperan durante el partido: guardar energía para el final puede decidir un derbi.", "Super techniques cost PT and recover during the match: saving energy for the end can decide a derby."], ["(equipo de la semana): los once mejores de la jornada, 3 delanteros, 3 medios, 4 defensas y 1 portero. Cada uno sube", "(team of the week): the eleven best players of the matchday, 3 forwards, 3 midfielders, 4 defenders and 1 goalkeeper. Each one goes up"], ["Un solo capitán por club, con su vicecapitán.   Un jugador cedido en tu equipo no puede ser capitán ni vicecapitán.", "Only one captain per club, with a vice-captain.   A player on loan at your team cannot be captain or vice-captain."], ["Toca un jugador para cambiarle el dorsal. Si eliges el de un compañero, se los intercambian. Nunca hay duplicados.", "Tap a player to change his shirt number. If you pick a teammate's, they swap. There are never duplicates."], [": tu partido se juega con crónica en directo y cambios, y el resto de la jornada se simula entera con sus puntos.", ": your match is played with live commentary and substitutions, and the rest of the matchday is simulated in full with its points."], ["En la ficha de cada jugador está su historial por años, con el equipo, las cesiones y las ventas con su importe.", "Each player's profile shows their history by year, with their team, loans and sales with their fees."], ["Presión y ritmo altos: más ocasiones, más cansancio y más tarjetas. Bajos: partido cerrado y piernas frescas.", "High pressing and tempo: more chances, more fatigue and more cards. Low: a tight game and fresh legs."], ["Eliminatoria a partido único, con prórroga si hay empate. Los puntos de copa valen la mitad para los premios.", "Single-match knockout tie, with extra time if it's a draw. Cup points are worth half for awards."], ["y acuerdo de quién paga la ficha. Al acabar la temporada, el cedido vuelve a su club o se ejecuta la opción.", "and an agreement on who pays the wages. At the end of the season, the loaned player returns to his club or the option is triggered."], ["Los puntos deciden el TOTW, el TOTM, el POYPOTM y los premios de temporada. Se suman así en cada partido:", "Points decide the TOTW, the TOTM, the POYPOTM and the season awards. They're earned like this in every match:"], ["Un solo capitán por club: si fichas al capitán de otro, pierde la «C» al llegar. El tuyo sigue mandando.", "One captain per club: if you sign another club's captain, he loses the “C” on arrival. Yours keeps leading."], ["Los partidos se retransmiten por televisión: los derbis y los partidos grandes pagan más derechos de TV.", "Matches are broadcast on television: derbies and big matches pay more TV rights."], ["Cada jornada pagas sueldos, estadio o viaje e instalaciones. Mira Finanzas antes de fichar estrellas.", "Every matchday you pay wages, stadium or travel and facilities. Check Finances before signing stars."], ["Copa Batuki con prórroga y penaltis, Supercopa al empezar la temporada y once ideal de la temporada.", "Batuki Cup with extra time and penalties, Super Cup at the start of the season and team of the season."], ["Solo disponibles para fichar o ceder (sin cedidos ni recién movidos, y que quepan en tu presupuesto)", "Only available to sign or loan (no loan players or recently moved players, and within your budget)"], ["Toca una ficha para verla. Para cambiar titulares, elige abajo quién entra por quién (misma línea).", "Tap a card to view it. To change starters, choose below who comes in for whom (same line)."], ["Sin patrocinador: estás perdiendo dinero cada jornada. Elige una marca (contrato de una temporada):", "No sponsor: you are losing money every matchday. Pick a brand (one-season contract):"], ["El patrocinador arriesgado paga mucho cada jornada, pero si no cumples el objetivo te quita dinero.", "The risky sponsor pays a lot every matchday, but miss the target and it takes money back."], ["El especialista de penaltis tira los penaltis si está en el campo. Elige bien a tus especialistas.", "The penalty specialist takes penalties if he's on the pitch. Choose your specialists well."], ["Entradas caras: más taquilla hoy, menos afición mañana. Baratas: estadio lleno y afición contenta.", "Expensive tickets: more gate money today, fewer fans tomorrow. Cheap: full stadium, happy fans."], ["Presión alta y ritmo alto: más ocasiones, más cansancio y más tarjetas. Todo tiene contrapartida.", "High press and high tempo: more chances, more fatigue and more cards. Everything has a trade-off."], ["Guarda tu XI inicial en Tácticas: se usa por defecto cada jornada y te avisa si un titular falta.", "Save your starting XI in Tactics: it's used by default every matchday and warns you if a starter is missing."], ["de una marca de la liga (contrato seguro, por objetivos o arriesgado; una temporada) y hasta dos", "from a league brand (safe, performance or risky deal; one season) and up to two"], [", que sube +1 de media. Un mismo jugador puede llevarse varios premios: si los gana, suyos son.", ", which goes up +1 rating. The same player can win several awards: if he wins them, they're his."], ["Elige destino. La cesión dura una temporada y luego vuelve a tu equipo, salvo opción de compra.", "Choose a destination. The loan lasts one season and then he returns to your team, unless there's a purchase option."], ["Cada jornada suma puntos: goles, asistencias, portería a cero, MVP… Los once mejores forman el", "Each matchday earns points: goals, assists, clean sheet, MVP… The eleven best form the"], ["Cesión por una temporada. Al acabar vuelve a su club, salvo que ejecutes la opción de compra.", "Loan for one season. At the end he returns to his club, unless you trigger the buy option."], ["Sin patrocinador: estás perdiendo dinero cada jornada. Elige uno (contrato de una temporada):", "No sponsor: you are losing money every matchday. Pick one (one-season contract):"], ["entrena una línea y   otra. Bonus temporal: la media no sube por entrenar, solo por premios.", "trains one line and   another. Temporary bonus: rating doesn't go up from training, only from awards."], ["ves tu próximo rival, el informe del analista, tu presupuesto y la confianza del presidente.", "you can see your next opponent, the analyst's report, your budget and the president's confidence."], ["Toca el nombre de un club en la clasificación para ver su plantilla, su staff y su palmarés.", "Tap a club's name in the standings to see their squad, staff and honours."], ["Ofensiva: más ocasiones y más espacios atrás. Defensiva: menos ocasiones propias y rivales.", "Attacking: more chances and more space at the back. Defensive: fewer chances for you and your opponents."], ["La cláusula de rescisión ficha seguro sin negociar, pero cuesta dos veces y media el valor.", "The release clause signs for sure with no negotiation, but costs two and a half times the value."], ["para chutar. La marcada con ⭐ es su técnica principal, la que también se ve en su tarjeta.", "to shoot. The one marked with ⭐ is his main technique, the one also shown on his card."], ["Mercado de fichajes: ventanas, cesiones, ofertas de otros clubes y día límite con rumores.", "Transfer market: windows, loans, offers from other clubs and deadline day with rumours."], ["Nace la liga: 20 equipos, 400 jugadores, TOTW cada jornada y medias que suben por premios.", "The league is born: 20 teams, 400 players, TOTW every matchday and overalls that rise through awards."], ["Un titular de tu XI inicial ya no está en el club: entrará el mejor sustituto de su línea.", "A starter from your starting XI is no longer at the club: the best replacement from his line will come in."], ["Un mes perfecto puede dar +3 de media: TOTW cada semana, TOTM y POYPOTM al cerrar el mes.", "A perfect month can give +3 overall: TOTW every week, TOTM and POYPOTM at the end of the month."], ["La media nunca pasa de 99. Las fichas especiales de estos premios se guardan en tu álbum.", "Overall never goes above 99. The special cards for these awards are stored in your album."], ["Mercado cerrado. Se abre en pretemporada y en invierno (tras la jornada 19, hasta la 24).", "Transfer market closed. It opens in pre-season and in winter (after matchday 19, until matchday 24)."], ["Entrena una línea cada semana y compite por entrenador de la semana, del mes y del año.", "Train one line each week and compete for coach of the week, month and year."], ["Informe del analista con debilidad rival, química de líneas y termómetro de la afición.", "Analyst report with the opponent's weakness, line chemistry and a fan mood meter."], ["Al empezar la temporada siguiente conservas la mitad de la media ganada sobre tu base.", "At the start of the following season, you keep half of the rating gained above your base."], ["La media solo sube ganando premios: TOTW, TOTM y POYPOTM. Entrenar da forma, no media.", "Rating only goes up by winning awards: TOTW, TOTM and POYPOTM. Training builds form, not rating."], ["Ficha en pretemporada y en invierno, gana la Copa Batuki y pelea por el Balón de Oro.", "Sign players in pre-season and in winter, win the Batuki Cup and fight for the Golden Ball."], ["Busca en el mercado por nombre: encuentra a cualquier jugador de la liga al instante.", "Search the market by name: find any player in the league instantly."], ["El analista te dice la línea débil del rival: atácala con tu entrenamiento y tu once.", "The analyst tells you the opponent's weak line: attack it with your training and your starting XI."], ["Entrenador y segundo entrenan dos líneas distintas: bonus temporal, sin subir media.", "Coach and assistant train two different lines: a temporary bonus, without raising overall."], ["Las fichas de oro brillante (91+) brillan de verdad. Se consiguen a base de premios.", "Shiny gold cards (91+) really shine. They're earned through awards."], ["En casa la taquilla paga mucho más que fuera. La afición contenta llena el estadio.", "At home, gate receipts pay much more than away. Happy fans fill the stadium."], ["Las combinadas gastan PT de los dos y solo salen si el compañero está en el campo.", "Combination techniques spend PT from both players and only come off if the teammate is on the pitch."], ["⚠️ El presidente aprieta: la confianza está por los suelos. Hay que reaccionar ya.", "⚠️ The president is piling on the pressure: confidence is at rock bottom. You need to react now."], ["Entrena otra línea, cuida la moral del banquillo y puede hacer los cambios por ti.", "Trains another line, looks after bench morale and can make substitutions for you."], ["Aún vacío. Las fichas especiales de TOTW, TOTM, POYPOTM y premios se guardan aquí.", "Still empty. Special TOTW, TOTM, POYPOTM and award cards are stored here."], ["La portería a cero da +6 al portero y +5 a los defensas. Defender también puntúa.", "A clean sheet gives +6 to the goalkeeper and +5 to the defenders. Defending scores too."], ["Un jugador cedido no puede ser capitán ni vicecapitán del club donde está cedido.", "A loaned player cannot be captain or vice-captain of the club he's loaned to."], ["El presidente mete dinero si cumples: derbis, rachas y estar arriba tienen prima.", "The president puts money in if you deliver: derbies, winning streaks and being near the top come with bonuses."], ["Mucho fijo cada jornada, pero si no cumples el objetivo te quita dinero al final.", "Big fixed money every matchday, but miss the target and it takes money back at the end."], ["Pon tu once y tu formación, y juega el partido con crónica y cambios en directo.", "Pick your XI and your formation, and play the match with live commentary and substitutions."], ["Pedir una cesión cuesta mucho menos que fichar, y puede llevar opción de compra.", "Requesting a loan costs much less than signing, and it can include a buy option."], ["Los 20 equipos de la liga, sus 400 jugadores y una temporada entera por delante.", "The league's 20 teams, their 400 players and a whole season ahead."], ["Menos fijo, pero paga bonus por ganar derbis y por cumplir el objetivo de liga.", "Less fixed money, but bonuses for winning derbies and meeting the league target."], [", por resultados, porterías a cero, derbis, remontadas y jugadores en el TOTW.", ", for results, clean sheets, derbies, comebacks and players in the TOTW."], ["Entrenador de la semana, del mes y del año, con prestigio visible en su ficha.", "Coach of the week, month and year, with prestige visible on his card."], ["Pone el objetivo de la temporada, paga primas por derbi y vigila tu confianza.", "Sets the season target, pays derby bonuses and keeps an eye on his confidence in you."], ["Informe del rival antes de cada partido y ojea fichajes según tu línea débil.", "A report on the rival before every match, and scout signings based on your weak line."], ["Plantilla llena: máximo 30 jugadores. Vende o cede a alguien antes de fichar.", "Squad full: maximum 30 players. Sell or loan someone out before signing."], ["TOTM y POYPOTM con subida de media, gala de premios e historial de campeones.", "TOTM and POYPOTM with overall boosts, an awards gala and a champions history."], ["Quien llega a tu equipo elige dorsal entre los libres. Sin duplicados, nunca.", "Whoever joins your team picks a shirt number from the available ones. No duplicates, ever."], ["Al cambiar de temporada conservas la mitad de la media ganada sobre tu base.", "When the season changes, you keep half of the rating gained above your base."], ["Estos cedidos tienen opción de compra. Si no la ejecutas, vuelven a su club.", "These loan players have a buy option. If you don't trigger it, they return to their club."], ["Instala las actualizaciones encima, sin desinstalar, o perderás tu partida.", "Install updates over the top, without uninstalling, or you'll lose your save."], ["enfrenta al campeón de liga y al de copa al empezar la temporada siguiente.", "pits the league champion against the cup champion at the start of the following season."], ["En Copa los puntos valen la mitad, pero cada ronda paga taquilla y premio.", "In the Cup, points are worth half, but each round pays gate receipts and prize money."], ["0:+6 · 1:+5 · 2:+2 · 3:0 · 4:−1 · 5:−2 · 6:−3 · 7:−4 · 8:−5 · 9 o más:−6", "0:+6 · 1:+5 · 2:+2 · 3:0 · 4:−1 · 5:−2 · 6:−3 · 7:−4 · 8:−5 · 9 or more:−6"], [", que suma Liga, Copa y Supercopa de todas las temporadas de tu partida.", ", which adds up League, Cup and Super Cup from every season of your save."], ["Plantilla mínima de 18 jugadores: no puede salir nadie más hasta fichar.", "Minimum squad of 18 players: nobody else can leave until you sign someone."], ["Todos los premios dan dinero al club. Hasta el MVP de cada partido suma.", "Every award gives the club money. Even each match's MVP adds up."], ["Puedes verlos de esta temporada, de siempre en cada competición o en el", "You can view them for this season, all-time in each competition, or in the"], ["Las fichas especiales de TOTW, TOTM, POYPOTM y premios se guardan en el", "The special TOTW, TOTM, POYPOTM and award cards are stored in the"], ["Sin patrocinador principal: firma uno en Finanzas y cobra cada jornada.", "No main sponsor: sign one in Finances and get paid every matchday."], ["· derechos de TV para los dos clubes, más si es derbi o partido grande.", "· TV rights for both clubs, more for derbies and big matches."], ["de la anterior, sin desinstalar: si desinstalas, la partida se pierde.", "from the previous one, without uninstalling: if you uninstall, your save is lost."], ["otra. Bonus temporal: la media no sube por entrenar, solo por premios.", "the other. Temporary bonus: overall only rises through awards, not training."], ["🪟 ¡Se abre el mercado de invierno! Hasta la jornada 24 puedes fichar.", "🪟 ¡The winter market is open! You can sign players until matchday 24."], ["Liga, Copa y Supercopa sumadas. La media es la de final de temporada.", "League, Cup and Super Cup combined. Overall is as of the end of the season."], ["Crónica jugada a jugada con cambios en directo y velocidad ajustable.", "Play-by-play commentary with live substitutions and adjustable speed."], ["Los premios de cada temporada aparecerán aquí al cerrar la primera.", "Each season's awards will appear here once the first one is wrapped up."], ["Las plantillas van de 18 a 30: con 30 no fichas y con 18 no vendes.", "Squads run from 18 to 30: with 30 you can't sign and with 18 you can't sell."], ["M por semana. Piensa en la masa salarial antes de fichar estrellas.", "M per week. Mind the wage bill before signing stars."], ["En la ficha de un jugador rival tienes dos botones al mismo nivel:", "On a rival player's profile you have two buttons at the same level:"], ["El once no está completo: elige 11 titulares antes de guardarlo.", "The eleven isn't complete: pick 11 starters before saving it."], ["La capitanía se cambia en pretemporada y con el mercado abierto.", "The captaincy can be changed in pre-season and while the market is open."], ["Temporada   · ingresado   M · gastado   M en fichajes y cesiones", "Season   · earned   M · spent   M on signings and loans"], ["Su línea fuerte es   y la débil  :  . Estrella a vigilar:   ( ).", "Their strong line is   and the weak one  :  . Star to watch:   ( )."], ["(equipo del mes): los once mejores del mes sumando puntos. Otro", "(team of the month): the eleven best of the month by points. Another"], ["Cada jugador tiene su ficha con foto, media, línea y dorsal. La", "Each player has his card with photo, overall, line and shirt number. The"], ["El Balón de Oro es sin porteros: ellos tienen el Guante de Oro.", "The Golden Ball excludes goalkeepers: they have the Golden Glove."], ["0,1 M por jornada; cubre la mitad del sueldo de los lesionados", "0.1 M per matchday; covers half the wages of injured players"], ["M. La plantilla lo nota. Vender a alguien puede ser la salida.", "M. The squad feels it. Selling someone may be the way out."], ["Álbum de fichas especiales y fichas para guardar como imagen.", "Album of special cards and cards to save as an image."], ["º en liga ·   pts ·   partidos ·   goles a favor,   en contra", "th in the league ·   pts ·   matches ·   goals for,   against"], ["Elige la oferta. Después elegirás su dorsal antes de cerrar.", "Choose the offer. Then you'll choose his shirt number before closing the deal."], ["que se suma a los demás: un mes perfecto puede dar +3 o más.", "which adds to the rest: a perfect month can give +3 or more."], [": el mejor portero, defensa, medio y delantero del mes. Otro", ": the best goalkeeper, defender, midfielder and forward of the month. Another"], ["Palmarés en esta partida: 🏆 Liga ×  · Copa ×  · Supercopa ×", "Honours in this save: 🏆 League ×  · Cup ×  · Super Cup ×"], ["Valor estimado:   M · Tu presupuesto:   M · Plantilla:  /30", "Estimated value:   M · Your budget:   M · Squad:  /30"], ["Los dorsales en rojo están ocupados y pone quién los lleva.", "Shirt numbers in red are taken and show who wears them."], ["⚠️ El dinero aprieta. Vender a alguien puede ser la salida:", "⚠️ Money is tight. Selling someone may be the way out:"], ["Elige quién sale y quién entra. El partido está en pausa.", "Choose who comes off and who comes on. The match is paused."], ["Todos los premios dan dinero al club. Mira la pantalla de", "All awards give money to the club. Check the screen for"], ["media, forma, cansancio, energía y potencia de la técnica", "rating, form, fatigue, energy and technique power"], ["se ve en la franja metálica, la etiqueta y las estrellas:", "shows in the metallic strip, the label and the stars:"], ["Aún sin ganadores. Se registrarán al cerrar la temporada.", "No winners yet. They'll be recorded at the end of the season."], ["— el capitán no juega y el vicecapitán lleva el brazalete", "— the captain isn't playing and the vice-captain wears the armband"], ["Mejora a tus porteros: más paradas y penaltis detenidos.", "Improves your goalkeepers: more saves and penalties saved."], ["¡EL PORTERO HA MARCADO! Esto va a los libros de la liga.", "THE GOALKEEPER HAS SCORED! This one goes down in league history."], ["(tras la jornada 19, hasta la 24). En el Mercado puedes", "(after matchday 19, until matchday 24). In the Market you can"], ["Mercado cerrado: se abre en pretemporada y en invierno.", "Market closed: it opens in pre-season and in winter."], ["XI inicial guardado: se usará por defecto cada jornada.", "Starting XI saved: it will be used by default every matchday."], ["Nadie cumple esos filtros. Prueba con menos exigencia.", "Nobody matches those filters. Try lowering your demands."], ["Elige los entrenamientos, revisa tu alineación y pulsa", "Choose your training sessions, check your line-up and press"], ["No llegaba para los sueldos: el presidente ha prestado", "Wages could not be covered: the president has lent"], ["Al empezar una temporada nueva, cada jugador conserva", "At the start of a new season, each player keeps"], ["ya es el capitán: no puede ser también vicecapitán.", "is already the captain: he can't also be vice-captain."], ["¡La combinada sale disparada hacia la portería y…!", "¡The combination technique rockets towards goal and…!"], ["º: «El proyecto funciona, hay dinero para crecer».", "th: “The project works, there's money to grow”."], ["dispara cruzado y el balón se va rozando el poste.", "shoots across goal and the ball goes just wide of the post."], ["suben otro +1. La media solo sube ganando premios.", "go up another +1. Overall only goes up by winning awards."], ["sufre atrás: tus delanteros tendrán más ocasiones", "struggles at the back: your forwards will get more chances"], [", mínimo cuatro, separadas por tipo en su ficha:", ", at least four, split by type on his card:"], ["Con opción de compra por   M (cesión más barata)", "With a purchase option for   M (cheaper loan)"], ["manda en el medio y reduce ocasiones rivales, el", "runs the midfield and reduces the opponent's chances, the"], [", con filtros de equipo, línea, media y precio.", ", with filters for team, line, rating and price."], [", o activar los cambios automáticos en Ajustes.", ", or turn on automatic substitutions in Settings."], ["de la jornada. Cuando cierra el mes, también el", "of the matchday. When the month ends, also the"], ["vuelve de su cesión y recupera la capitanía del", "returns from his loan and takes back the captaincy of"], ["No hay presupuesto suficiente: la mejora cuesta", "Not enough budget: the upgrade costs"], ["Las medias solo suben ganando premios. Versión", "Ratings only go up by winning awards. Version"], ["Toca un tema y te lo explicamos claro y corto.", "Tap a topic and we'll explain it clearly and briefly."], ["le roba el balón! Duelo ganado por la defensa.", "wins the ball back! Duel won by the defence."], ["o no tienen sitio en su plantilla (máximo 30).", "or they have no room in their squad (maximum 30)."], ["pierde el centro del campo: tu medio manda hoy", "loses the midfield battle: your midfield runs the show today"], ["recibe de espaldas, se gira y arma la pierna…", "receives with his back to goal, turns and winds up his leg…"], ["Cantidad fija cada jornada, pase lo que pase.", "A fixed amount every matchday, whatever happens."], ["Elige equipo y mira el informe del analista.", "Choose a team and check the analyst's report."], ["Ningún club tiene sitio ahora mismo para él.", "No club has room for him right now."], ["· Plantilla:  /30 · Media:   · Objetivo: top", "· Squad:  /30 · Rating:   · Objective: top"], ["Hacen falta al menos 4 jugadores de la línea", "You need at least 4 players in the"], ["Todo ajuste tiene efecto y contrapartida: la", "Every tweak has an effect and a downside: the"], ["🔎 Buscar jugador para comprar o pedir cedido", "🔎 Search for a player to buy or loan"], [". Toca su ficha en la plantilla para vender.", ". Tap his card in the squad to sell."], ["Esa instalación ya está al máximo (nivel 3).", "That facility is already maxed out (level 3)."], ["Mercado de invierno abierto hasta la jornada", "Winter market open until matchday"], ["Opción de compra para el club que lo recibe", "Purchase option for the receiving club"], ["la mitad de la media que ganó sobre su base", "half of the overall he gained above his base"], ["mete el saque de banda largo hasta el área…", "hurls the long throw-in into the box…"], ["Aún no hay TOTW. Juega la primera jornada.", "No TOTW yet. Play the first matchday."], ["se va cedido al   por   M con el dorsal  .", "goes on loan to   for   M wearing number  ."], ["Los dos golpean a la vez y el balón vuela…", "Both strike it at once and the ball flies…"], ["Cada uno paga un fijo pequeño por jornada.", "Each pays a small fixed amount per matchday."], ["Cada semana es una jornada de liga. En la", "Each week is a league matchday. In the"], [", le hace un recorte y se busca el hueco…", ", cuts back and looks for an opening…"], ["los suplentes recuperan cansancio y moral", "substitutes recover fatigue and morale"], ["Once ideal de la temporada (+1 de media)", "Team of the season (+1 rating)"], [", y cuando vuelva recupera la «C». Si se", ", and when he returns he gets the “C” back. If he"], ["El equipo cumple y hay que reforzarlo».", "The team is delivering and needs strengthening”."], ["O mira la liga vivir sin equipo propio.", "Or watch the league live without a team of your own."], ["Clasificación de puntos (Balón de Oro)", "Points standings (Golden Ball)"], ["Opción de compra al final de la cesión", "Buy option at the end of the loan"], ["📋 Tácticas, XI inicial y especialistas", "📋 Tactics, starting XI and specialists"], ["POYPOTM · mejor de cada línea (+1 más)", "POYPOTM · best in each line (+1 more)"], ["Jornada   · cada uno sube +1 de media", "Matchday   · each one goes up +1 rating"], ["lo intenta desde lejos y se va fuera.", "tries from distance and puts it wide."], ["Nadie ha levantado un trofeo todavía.", "No one has lifted a trophy yet."], ["Todavía no hay datos en este ranking.", "No data in this ranking yet."], ["y al empezar la temporada puede haber", "and at the start of the season there may be"], ["Nadie con ese nombre en la plantilla.", "No one with that name in the squad."], ["No hay presupuesto suficiente: tienes", "Not enough budget: you have"], ["buscar a cualquier jugador por nombre", "search for any player by name"], ["se duele y no puede seguir. Lesión de", "is in pain and can't continue. Out for"], ["le cuesta marcar: tu defensa respira", "is struggling to score: your defence can breathe"], ["🔁 Herencia de media entre temporadas", "🔁 Rating carry-over between seasons"], ["Todos los premios dan dinero al club", "All awards give money to the club"], ["en la frontal y aun así se revuelve…", "on the edge of the box and still wriggles free…"], ["🏆 Premios de temporada y entrenador", "🏆 Season and coach awards"], ["Cada jugador tiene su repertorio de", "Every player has their own repertoire of"], ["Nueva temporada, mismas ambiciones.", "New season, same ambitions."], ["fichas conseguidas en esta partida.", "cards collected in this save."], ["se va al   por   M con el dorsal  .", "moves to   for   M with shirt number  ."], ["📺 El próximo partido lo retransmite", "📺 The next match is broadcast by"], ["Proyectil meteórico de alas gemelas", "Twin-Wing Meteor Bullet"], ["🔎   recomienda (tu línea débil:  )", "🔎   recommends (your weak line:  )"], ["Liderar la liga tras la jornada 10", "Lead the league after matchday 10"], ["Gol de la victoria en el descuento", "Winning goal in stoppage time"], ["se pierde por encima del larguero.", "flies over the bar."], ["Palma cruzada de la luna solitaria", "Lone Moon Cross Palm"], [", revelación, mejor suplente y el", ", breakthrough player, best substitute and the"], ["DEL +4 · MED +3 · DEF +5 · POR +6", "FWD +4 · MID +3 · DEF +5 · GK +6"], ["por velocidad y entra en el área…", "with pace and gets into the box…"], ["Ingresos y gastos de la temporada", "Season income and expenses"], ["📜 Rankings e Historial de siempre", "📜 All-time Rankings and History"], ["DEL +3 · MED +4 · DEF +5 · POR +6", "FWD +3 · MID +4 · DEF +5 · GK +6"], ["Nadie puede pagar ahora mismo por", "Right now, nobody can pay for"], ["Para actualizar la app, instálala", "To update the app, install it"], ["lesiones más cortas en el nivel 3", "shorter injuries at level 3"], ["M por no cumplir el objetivo (top", "M for missing the target (top"], ["Contraataque del halcón peregrino", "Peregrine Falcon Counter"], [") manda en el TOTW de la jornada", ") leads the TOTW for matchday"], ["Hacen falta al menos 2 porteros.", "At least 2 goalkeepers are needed."], ["se estira y desvía el disparo de", "stretches and deflects the shot from"], ["✍️ Fichajes, cesiones y dorsales", "✍️ Signings, loans and shirt numbers"], ["🗞 Diario de actualizaciones (v )", "🗞 Update log (v )"], ["Al cerrar la temporada hay gala:", "At the end of the season there's an awards ceremony:"], ["M/semana · cláusula de rescisión", "M/week · release clause"], ["M (fichaje seguro, sin negociar)", "M (guaranteed signing, no negotiation)"], ["Quién paga la ficha del jugador", "Who pays the player's wages"], ["Temporada   de la Batuki League", "Season   of the Batuki League"], ["de la semana, del mes y del año", "of the week, the month and the year"], ["fija el once que tengas puesto.", "locks in the XI you have set."], ["victorias: «Así sí. A por más».", "wins: “That's more like it. On to more”."], ["crea menos pero más claras y el", "creates fewer but clearer chances and the"], ["Hat-trick (3 goles) / póker (4)", "Hat-trick (3 goals) / four-goal haul (4)"], ["Meses recientes: TOTM y POYPOTM", "Recent months: TOTM and POYPOTM"], ["se lleva las manos a la cabeza.", "holds his head in his hands."], ["y un compañero que deja atrás a", "and a team-mate who leaves behind"], ["Cabalgada de la corriente negra", "Black Current Ride"], ["(cedido: aquí no lleva la «C»)", "(on loan: doesn't wear the “C” here)"], ["El balón sale como un misil y…", "The ball flies like a missile and…"], ["Meter a 3 jugadores en un TOTW", "Get 3 players into a TOTW"], ["⚽ ¡Gol en la prórroga! Pasa el", "⚽ ¡Goal in extra time! Through goes the"], ["! La grada ruge con la parada.", "! The crowd roars at the save."], ["Forma    · Moral   · Cansancio", "Form    · Morale   · Fatigue"], ["No hay presupuesto suficiente.", "Not enough budget."], [", que protege el balón y gira…", ", who shields the ball and turns…"], ["El entrenador también compite:", "The coach competes too:"], ["ejecuta la opción de compra de", "exercises the purchase option on"], ["👀 Simulador libre (sin equipo)", "👀 Free simulator (no team)"], ["M por cumplir el objetivo (top", "M for meeting the target (top"], ["tras la expulsión del capitán", "after the captain's sending-off"], ["En tu plantilla, con el botón", "In your squad, using the"], ["La paga el club que lo recibe", "Paid by the club receiving him"], ["aguanta y le quita el balón a", "holds him off and takes the ball from"], ["será capitán en funciones del", "will be acting captain of"], ["Aún no ha cerrado ningún mes.", "No month has ended yet."], ["El dinero entra cada jornada:", "Money comes in every matchday:"], ["toca y toca hasta encontrar a", "passes and passes until finding"], ["· Plantilla:  /30 (mínimo 18)", "· Squad:  /30 (minimum 18)"], ["Martillo de hierro justiciero", "Hammer of Judgment"], ["Proyectil explosivo en llamas", "Flaming Explosive Bullet"], ["Contraataque de la golondrina", "Swallow Reversal"], ["Técnica de la niebla venenosa", "Poison Mist Technique"], ["Impulso del agujero de viento", "Wind Hole Drive"], ["Estadísticas de la temporada", "Season stats"], ["Penalti provocado / cometido", "Penalty won / conceded"], ["Con opción de compra por   M", "With a buy option for   M"], ["La seguimos pagando nosotros", "We keep paying it"], ["POR +6 · DEF +5 · MED/DEL +3", "GK +6 · DEF +5 · MID/FWD +3"], ["Usar una supertécnica cuesta", "Using a super technique costs"], ["nadie disponible de su línea", "nobody available in his line"], ["no puede desprenderse de él:", "can't let him leave:"], ["🃏 Álbum de fichas especiales", "🃏 Special cards album"], ["🏋 Entrenamiento de la semana", "🏋 Training of the week"], ["Cada jornada tus partidos se", "Every matchday your matches are"], ["Trueno del cielo y la tierra", "Heaven and Earth Thunder"], ["Limonada de fuego ascendente", "Fire Lemonade Rising"], ["Meteoro picante al rojo vivo", "Red Hot Chili Meteor"], ["lidera la Batuki League con", "leads the Batuki League with"], ["📩 Ofertas por tus jugadores", "📩 Offers for your players"], ["🗞 Diario de actualizaciones", "🗞 Update log"], ["(más puntos, sin porteros),", "(most points, no goalkeepers),"], ["Ya has hecho los 5 cambios.", "You've already made all 5 substitutions."], ["conduce y decide jugársela…", "dribbles forward and decides to go for it…"], ["💾 Guardar y salir al inicio", "💾 Save and exit to home"], ["taquilla −20%, afición sube", "gate −20%, fans happier"], ["taquilla +30%, afición baja", "gate +30%, fans unhappier"], ["retransmiten por televisión", "broadcast on television"], ["en cadenas de la liga y los", "on league channels and the"], ["recomienda (tu línea débil:", "recommends (your weak line:"], ["Prioridad en supertécnicas", "Super technique priority"], ["mete 2,5 M por la racha de", "puts in 2.5 M for the run of"], ["🏆 Copa Batuki: campeón, el", "🏆 Batuki Cup: champions, the"], ["📋 Alineación y formaciones", "📋 Line-up and formations"], ["🔢 Dorsales de tu plantilla", "🔢 Your squad's shirt numbers"], ["+6 (con TOTW, +8 en total)", "+6 (with TOTW, +8 in total)"], ["se marcha y se planta ante", "breaks away and finds himself one-on-one with"], ["⚽ ¡Gol en propia puerta de", "⚽ Own goal by"], ["🧭 Tácticas y especialistas", "🧭 Tactics and specialists"], [", redondeando hacia abajo.", ", rounding down."], ["Once ideal de la temporada", "Team of the season"], ["Patrocinador por objetivos", "Performance sponsor"], ["Contrato de una temporada.", "One-season contract."], ["Patrocinadores secundarios", "Secondary sponsors"], ["patrocinadores secundarios", "secondary sponsors"], ["Estrella de energía oscura", "Dark Energy Star"], ["Pingüinos de luz y sombras", "Penguins of Light and Shadow"], ["Tirabuzón de bola de fuego", "Fireball Screw"], ["Carrera de viento violento", "Violent Wind Dash"], ["Golpe de los soles gemelos", "Twin Sun Smash"], ["Tornado de fuego meteórico", "Meteor Fire Tornado"], ["Tormenta de bolas de fuego", "Fireball Storm"], ["Grieta del fénix celestial", "Heavenly Phoenix Earth Fissure"], ["se marcha fuera por poco.", "goes just wide."], ["📅 Cómo se juega la semana", "📅 How the week is played"], ["🔎 Informe de   (analista)", "🔎 Report from   (analyst)"], ["entrenar no sube la media", "training doesn't raise overall"], ["💾 Guardar como XI inicial", "💾 Save as starting XI"], ["🖼 Guardar imagen del TOTW", "🖼 Save TOTW image"], ["/30 jugadores (mínimo 18)", "/30 players (minimum 18)"], ["Aceptar   M con el dorsal", "Accept   M with shirt number"], ["Cada uno sube +1 de media", "Each one gains +1 overall"], ["Goles encajados (portero)", "Goals conceded (goalkeeper)"], ["por ganar el derbi: +3 M.", "for winning the derby: +3 M."], ["tiene la plantilla llena.", "has a full squad."], ["Danza del dios del viento", "Dance of the Wind God"], ["Escudo de máxima potencia", "Full Power Shield"], ["Baile del dios del viento", "Wind God's Dance"], ["Estallido de broca concha", "Shell Drill Burst"], ["Buen trabajo hasta aquí.", "Good work so far."], ["El duelo se resuelve por", "The duel is decided by"], ["El mercado está cerrado.", "The market is closed."], ["ya es el vicecapitán del", "is now vice-captain of"], ["— lleva el brazalete hoy", "— wears the armband today"], ["🃏 Fichas, rareza y álbum", "🃏 Profiles, rarity and album"], ["El clásico de Inglaterra", "England's classic"], ["Goleadores (Bota de Oro)", "Top scorers (Golden Boot)"], ["Historial por temporadas", "History by season"], ["La sigue pagando su club", "His club keeps paying them"], ["Penalti parado / fallado", "Penalty saved / missed"], ["Deuda con el presidente:", "Debt to the president:"], ["🤝 Patrocinador principal", "🤝 Main sponsor"], ["Tu patrocinador te quita", "Your sponsor takes back"], ["Pingüino emperador n.º 1", "Emperor Penguin No. 1"], ["Pingüino emperador n.º 3", "Emperor Penguin No. 3"], ["Pingüino emperador n.º 2", "Emperor Penguin No. 2"], ["Aullido de lobo argénteo", "Silver Wolf Howl"], ["Formación del torbellino", "Whirlwind Formation"], ["Destrucción de la Tierra", "Destruction of the Earth"], ["Danza salvaje sin sombra", "Shadowless Wild Dance"], ["Tiro de las cien ráfagas", "Hundred-Burst Shot"], ["Pingüino emperador n.º 7", "Emperor Penguin No. 7"], ["Corte de guadaña central", "Center Scythe Slice"], ["Aria de la cuerda de sol", "Air on the G String"], ["Patada inclinada de Pisa", "Off-Balance Pisa Kick"], ["Mano celestial del tigre", "Tiger God Hand"], ["Entrenador de la semana", "Coach of the week"], ["M y la operación cuesta", "M and the deal costs"], ["Objetivo del presidente", "President's objective"], ["hasta que vuelva. En el", "until he returns. At"], ["saca el córner cerrado…", "swings in a tight corner…"], ["🏆 ¡Hoy hay Copa Batuki!", "🏆 It's Batuki Cup day!"], ["En tu plantilla, igual:", "Same in your squad:"], ["Guardar como XI inicial", "Save as starting XI"], ["Tarjeta amarilla / roja", "Yellow / red card"], ["es el nuevo capitán del", "is the new captain of"], ["será el vicecapitán del", "will be the vice-captain of"], ["taquilla fuerte en casa", "strong gate receipts at home"], ["· su dorsal de siempre:", "· his usual shirt number:"], ["Patrocinador arriesgado", "Risky sponsor"], ["M al club. Deuda total:", "M to the club. Total debt:"], ["Víbora sombría de Orión", "Shadow Viper of Orion"], ["Leopardo de la ventisca", "Blizzard Leopard"], ["Muralla de la Atlántida", "Wall of Atlantis"], ["Tiro de las 200 grietas", "Two-Hundred Fissure Shot"], ["Aceleración dimensional", "Warp Sprint"], ["Perforación subterránea", "Dig Through"], ["Carrera de tres piernas", "Three-Legged Race"], ["Truco del balón gigante", "Big Ball Trick"], ["Muro del espacio-tiempo", "Space-Time Wall"], ["Mortal lunar aplastante", "Moonsault Stamp"], ["Historial de traspasos", "Transfer history"], ["detiene el penalti con", "saves the penalty with"], ["para superar rivales y", "to beat opponents and"], ["pts desde el banquillo", "pts from the bench"], ["🌙 TOTW, TOTM y POYPOTM", "🌙 TOTW, TOTM and POYPOTM"], ["📜 Rankings e Historial", "📜 Rankings and History"], ["Preparador de porteros", "Goalkeeping coach"], ["Saques de banda largos", "Long throw-ins"], ["pone la falta al área…", "swings the free kick into the box…"], ["— capitán en funciones", "— acting captain"], ["❓ Ayuda: cómo se juega", "❓ Help: how to play"], ["Ganar la Batuki League", "Win the Batuki League"], ["puntos de técnica (PT)", "technique points (PT)"], ["▶ Empezar la temporada", "▶ Start the season"], ["✍️ Mercado de fichajes", "✍️ Transfer market"], ["📜 Rankings e historial", "📜 Rankings and history"], ["🏦 Deuda (amortización)", "🏦 Debt (repayment)"], ["Patrocinador principal", "Main sponsor"], ["Veredicto arrollador 3", "Judge Through 3"], ["Liberación del señuelo", "Decoy Release"], ["Remate de la luz lunar", "Moonlight Shot"], ["Despliegue de señuelos", "Decoy Deploy"], ["Explosión de caparazón", "Shell Burst"], ["Destructor reflectante", "Reflect Buster"], ["Escudo de fuerza total", "Full Force Shield"], ["Técnica ninja del sapo", "Ninja Toad Technique"], ["¡Viva! La Gran Muralla", "Viva! The Great Wall"], ["Resplandor desbordante", "Overglow"], ["Cinturón de asteroides", "Asteroid Belt"], ["Lluvia de la perdición", "Doom Rain"], ["Paso suave de la cabra", "Soft Goat Step"], ["Pájaro veleta de fuego", "Flame Weathervane Bird"], ["Liebres que se separan", "Splitting Hares"], ["Opción de compra:   M", "Purchase option:   M"], ["inyecta 3 M por estar", "injects 3 M for being"], ["¡Dispara con todo y…!", "¡He shoots with everything he's got and…!"], ["· Entrenador del mes:", "· Manager of the Month:"], ["Fichar o pedir cesión", "Sign or request a loan"], ["💰 Economía y finanzas", "💰 Economy and finances"], [")! Se queda con diez.", ")! They're down to ten men."], ["Tu portero en el TOTW", "Your goalkeeper in the TOTW"], ["detiene el disparo de", "keeps out the shot from"], ["rechaza la oferta por", "turns down the offer for"], ["🗑 Borrar esta partida", "🗑 Delete this save"], ["mantenimiento semanal", "weekly upkeep"], ["). El riesgo era ese.", "). That was the risk."], ["Ataque de las sombras", "Shadow Attack"], ["Aullido de licántropo", "Werewolf Howl"], ["Jinete de la tormenta", "Storm Rider"], ["Caída a los infiernos", "Fall into Hell"], ["Cataratas del Niágara", "Niagara Falls"], ["Mano ultradimensional", "Ultradimensional Hand"], ["Arranque del vendaval", "Gale Dash"], ["Aceleración relámpago", "Lightning Accel"], ["Tormenta del desierto", "Desert Storm"], ["Águila de dos cabezas", "Two-Headed Eagle"], ["Infracción ofensiva 3", "Foul Offence 3"], ["Cañonazo de carronada", "Carronade Cannon"], ["Arremetida tormentosa", "Dash Storm"], ["Desequilibrio de Pisa", "Pisa Tilt"], ["Zona mortal de clones", "Clone Death Zone"], ["Colmillo de serpiente", "Serpent Fang"], ["Puñetazo del espíritu", "Spirit Punch"], ["Paso del eco montañés", "Mountain Echo Step"], ["Caminata por el cielo", "Sky Walk"], ["Torbellino huracanado", "Tornado Whirlwind"], ["Arrastre con los pies", "Footwork Draw"], ["Acelerador de carrera", "Dash Accelerator"], ["Cápsula de protección", "Protection Capsule"], ["A medias con su club", "Split with his club"], ["Capitán en funciones", "Acting captain"], ["Ganar la Copa Batuki", "Win the Batuki Cup"], ["Gol en propia puerta", "Own goal"], ["Pedir cesión por   M", "Request loan for   M"], ["y suben +1 de media.", "and they go up +1 rating."], ["Más veces en el TOTW", "Most TOTW appearances"], ["Rankings e Historial", "Rankings and History"], ["busca el hueco, pero", "looks for space, but"], ["filtra el balón para", "threads the ball through to"], ["tras su cesión en el", "after his loan at"], ["ya es el capitán del", "is now captain of"], ["✍️ ¡Fichaje oficial!", "✍️ Official signing!"], ["🔁 Opciones de compra", "🔁 Buy options"], ["(presidente) inyecta", "(president) injects"], ["Sin opción de compra", "No purchase option"], ["gana la Copa Batuki!", "wins the Batuki Cup!"], ["⭐ TOTW de la jornada", "⭐ TOTW for the matchday"], ["🏆 Supercopa: gana el", "🏆 Super Cup: won by"], ["🔁 Pedir la cesión de", "🔁 Ask to loan"], ["🩺 Seguro de lesiones", "🩺 Injury insurance"], ["🎟 Precio de entradas", "🎟 Ticket prices"], ["más taquilla en casa", "bigger home gates"], ["💎 Pagar la cláusula:", "💎 Pay the release clause:"], ["Tu patrocinador paga", "Your sponsor pays"], ["Desfile de pingüinos", "Penguin Parade"], ["Pingüino emperador 7", "Emperor Penguin 7"], ["Salpicadura de rosas", "Rose Splash"], ["Último recurso Sigma", "Last Resort Σ"], ["Señuelos desplegados", "Decoy Deploy"], ["Ilusión centelleante", "Sparkling Illusion"], ["Espada de D'Artagnan", "Sword of d'Artagnan"], ["Torbellino giratorio", "Whirlwind Twister"], ["Tormenta dimensional", "Dimension Storm"], ["Constelación estelar", "Star Constellation"], ["Derrape del desierto", "Desert Drift"], ["Remolino polvoriento", "Dust Devil"], ["Desesperación floral", "Floral Despair"], ["Muro de la Atlántida", "Atlantis Wall"], ["Tentetieso de tierra", "Earth Daruma"], ["Andanada de balistas", "Ballista Barrage"], ["Mano del rey demonio", "Demon King Hand"], ["Superpisotón de sumo", "Super Sumo Stomp"], ["Señor de las bestias", "Beast Lord"], ["Tajo mortal mataosos", "Deadly Bear-Killer Slash"], ["Doble impacto blanco", "White Double Impact"], ["Impulso de curvatura", "Warp Drive"], ["Pingüino emperador X", "Emperor Penguin X"], ["Mordisco chupasangre", "Bloodsucker Bite"], ["Cambios automáticos", "Automatic substitutions"], ["Derbi de Mánchester", "Manchester derby"], ["Paradas del portero", "Goalkeeper saves"], ["Supercopa · siempre", "Super Cup · all-time"], ["corta la jugada con", "cuts out the move with"], ["no está disponible.", "is not available."], ["← Volver a la ayuda", "← Back to help"], ["Palmarés por equipo", "Honours by team"], ["← Volver a la lista", "← Back to the list"], ["🌙 TOTM y POYPOTM de", "🌙 TOTM and POYPOTM for"], ["📰 Prensa de la liga", "📰 League press"], ["Chuta a portería y…", "Shoots at goal and…"], ["La pagamos nosotros", "We pay them"], ["Si tu capitán se va", "If your captain leaves"], ["al salir el capitán", "when the captain comes off"], ["Patrocinador seguro", "Safe sponsor"], ["🏟 Gastos de estadio", "🏟 Stadium costs"], ["(jugadores y staff)", "(players and staff)"], ["temporadas · sueldo", "seasons · wage"], ["entrena una línea y", "trains one line and"], ["Trueno de primavera", "Spring Thunder"], ["Torbellino de fuego", "Fire Whirlwind"], ["Disparo con rebotes", "Bouncing Shot"], ["Rodillazos atómicos", "Atomic Knee Strikes"], ["Subida a los cielos", "Ascent to the Heavens"], ["Lanza de carámbanos", "Icicle Spear"], ["Bienvenido de nuevo", "Welcome Back"], ["Carga con el hombro", "Shoulder Charge"], ["Guardia del Coliseo", "Colosseum Guard"], ["Estampida de búfalo", "Buffalo Stampede"], ["Entrada apisonadora", "Road Roller Tackle"], ["Salto incandescente", "Incandescent Leap"], ["Trampolín relámpago", "Lightning Springboard"], ["¡Cohete al espacio!", "Rocket to Space!"], ["Zona del Pentagrama", "Pentagram Zone"], ["Bloqueo de potencia", "Power Block"], ["Pisa desequilibrada", "Unbalanced Pisa"], ["Cañón de meteoritos", "Meteor Cannon"], ["Atracción magnética", "Magnet Draw"], ["Guadaña mortal baja", "Low Death Scythe"], ["Tornado de espaldas", "Back Tornado"], ["Emboscada defensiva", "Defensive Ambush"], ["Tornado de fuego DD", "Fire Tornado DD"], ["Acero incandescente", "Ignite Steel"], ["Zambullida profunda", "Deep Diver"], ["Presión rastreadora", "Trace Press"], ["Colmillo de pantera", "Panther Fang"], ["Tirabuzón explosivo", "Explosive Screw"], ["Fórmula del florete", "Foil Formula"], ["Amanecer ascendente", "Dawnrise"], ["Desollador de ozono", "Ozone Flayer"], ["Desviadores divinos", "Divine Deflectors"], ["Arrastre en espiral", "Spiral Draw"], ["Orden de portero 16", "Goalkeeper Command 16"], ["Diluvio dimensional", "Dimensional Deluge"], ["Orden de defensa 03", "Defense Command 03"], ["Transdesplazamiento", "Transmove"], ["Flecha de primavera", "Spring Arrow"], ["Pingüino imperial X", "Emperor Penguin X"], ["Tornado de fuego TC", "Fire Tornado TC"], ["Maremoto del Kraken", "Kraken Seaquake"], ["(máximo goleador),", "(top scorer),"], ["Entrenador del mes", "Coach of the month"], ["Presupuesto del  :", "Budget for  :"], ["se queda solo ante", "is left one-on-one with"], ["sigue cedido en el", "remains on loan at"], ["⭐ MVP del partido:", "⭐ Match MVP:"], ["🌍 Global histórico", "🌍 All-time overall"], ["está cedido por el", "is on loan from"], ["no llevará la «C».", "won't wear the “C”."], ["🏆 Copa y Supercopa", "🏆 Cup and Super Cup"], ["🏠 Taquilla en casa", "🏠 Home gate receipts"], ["! La liga tiembla.", "! The league is shaking."], ["Al acabar verás el", "At the end you'll see the"], ["El mercado abre en", "The transfer market opens in"], ["Entrenador del año", "Coach of the year"], ["Explorar por línea", "Browse by line"], ["Jugador revelación", "Breakthrough player"], ["Técnica de la liga", "League technique"], ["para los porteros,", "for goalkeepers,"], ["Últimos resultados", "Latest results"], ["⚽ ¡Rueda el balón!", "⚽ We're under way!"], ["⭐ Premios y puntos", "⭐ Awards and points"], ["🧢 El brazalete del", "🧢 The armband of"], ["🧱 Porterías a cero", "🧱 Clean sheets"], ["temporada · sueldo", "season · wage"], ["Destello de fuerza", "Power Flash"], ["Lluvia de meteoros", "Meteor Shower"], ["Espejismo de balón", "Ball Mirage"], ["Proyectil de ozono", "Ozone Projectile"], ["Zona de contención", "Containment Zone"], ["Colmillo de bestia", "Beast Fang"], ["El ojo del huracán", "Eye of the Hurricane"], ["Regate supersónico", "Supersonic Dribble"], ["Torre inexpugnable", "Impregnable Tower"], ["Caída prehistórica", "Prehistoric Fall"], ["Carga de elefantes", "Elephant Charge"], ["Parada de capoeira", "Capoeira Save"], ["Barrera de cristal", "Crystal Barrier"], ["Ruptura desastrosa", "Disaster Break"], ["Baile del Carnaval", "Carnival Dance"], ["Carruaje desbocado", "Runaway Carriage"], ["Rueda del infierno", "Hell Wheel"], ["Recepción negativa", "Negative Reception"], ["Cornada de bisonte", "Bison Horn Thrust"], ["Guardia acrobática", "Acrobatic Guard"], ["Pared en solitario", "Solo One-Two"], ["Centro de gravedad", "Center of Gravity"], ["Círculo de espadas", "Circle of Swords"], ["Voltereta circense", "Circus Somersault"], ["Entrada abrasadora", "Heat Tackle"], ["Ventisca explosiva", "Explosive Blizzard"], ["Elevación de tacón", "Heel Lift"], ["Defensa propulsada", "Propelled Defense"], ["Baile del destello", "Flash Dance"], ["Ecuación defensiva", "Defensive Equation"], ["Escudo tricerátops", "Triceratops Shield"], ["Cabezazo volcánico", "Volcano Head"], ["Espíritu vengativo", "Vengeful Spirit"], ["Tormenta explosiva", "Explosive Storm"], ["Anillo de Artemisa", "Artemis Ring"], ["Puñetazo explosivo", "Explosive Punch"], ["Lluvia del comodín", "Joker Rains"], ["Ataque de meteoros", "Meteor Attack"], ["Amanecer relámpago", "Lightning Dawn"], ["Prensa de elefante", "Elephant Press"], ["Ofensiva danzarina", "Dancing Offense"], ["Deslizamiento topo", "Mole Shuffle"], ["Devorador de tiros", "Shot Eater"], ["Acelerón relámpago", "Lightning Sprint"], ["Ruptura planetaria", "Planetary Break"], ["Polvo estelar azul", "Blue Stardust"], ["Carrera huracanada", "Gale Dash"], ["Duna gravitacional", "Gravity Dune"], ["Trance de mariposa", "Butterfly Trance"], ["Armonía del Olimpo", "Olympus Harmony"], ["Llamarada infernal", "Infernal Flare"], ["Latido del corazón", "Heart Beat"], ["Ojo de la tormenta", "Eye of the Storm"], ["Orden defensiva 06", "Defense Command 06"], ["Puño bola de fuego", "Fireball Knuckle"], ["Orden defensiva 21", "Defense Command 21"], ["Incursión sigilosa", "Sneaking Raid"], ["Martillo de agujas", "Needle Hammer"], ["( ) · El   ofrece", "( ) · The   offers"], ["Entrar en el TOTW", "Make the TOTW"], ["Todos los equipos", "All teams"], ["✈️ Taquilla fuera", "✈️ Away gate receipts"], ["🧭 Plan de partido", "🧭 Match plan"], [") · En funciones:", ") · Acting:"], ["18 a 30 jugadores", "18 to 30 players"], ["Al cerrar el mes,", "At the end of the month,"], ["· Media   ·   pts", "· Overall   ·   pts"], ["← Todos los temas", "← All topics"], ["le sale al paso a", "steps out to meet"], ["llega más y peor.", "gets into attacking positions more, but less effectively."], ["¡Fichaje cerrado!", "Signing complete!"], ["🔁 Hacer cambios (", "🔁 Make substitutions ("], ["🛍 Tienda del club", "🛍 Club shop"], ["Toca para empezar", "Tap to start"], ["Idioma / Language", "Language / Idioma"], ["Tormenta de fuego", "Firestorm"], ["Barrido defensivo", "Defensive Sweep"], ["Salto dimensional", "Dimensional Leap"], ["Regate disimulado", "Sneaky Dribble"], ["Mano de pingüinos", "Penguin Hand"], ["Dragón ascendente", "Ascending Dragon"], ["Esferas luminosas", "Luminous Spheres"], ["Ataque de corazón", "Heart Attack"], ["Arcoíris luminoso", "Shining Rainbow"], ["Zigzag chispeante", "Sparking Zigzag"], ["Desenfunde rápido", "Quick Draw"], ["Boca de la verdad", "Mouth of Truth"], ["Impulso celestial", "Heaven Drive"], ["Impacto del norte", "Northern Impact"], ["Ventisca de fuego", "Fire Blizzard"], ["Ataque de Paladín", "Paladin Attack"], ["Destello fotónico", "Photon Flash"], ["Tormenta de arena", "Sandstorm"], ["Agujero de gusano", "Wormhole"], ["Circo del bloqueo", "Block Circus"], ["Chut al rojo vivo", "Red-Hot Shot"], ["Pingüino perfecto", "Perfect Penguin"], ["Corte dimensional", "Dimension Cut"], ["Remolino de hojas", "Whirlwind of Leaves"], ["Rematerialización", "Rematerialization"], ["Tormenta de tigre", "Tiger Storm"], ["Remolino acuático", "Water Whirlpool"], ["Sueño de mariposa", "Butterfly Dream"], ["Entrada relámpago", "Lightning Tackle"], ["Defensa de clones", "Clone Defence"], ["Escudo planetario", "Planet Shield"], ["Ruptura relámpago", "Inazuma Break"], ["Rayo de Ganímedes", "Ganymede Ray"], ["Mandíbulas dobles", "Double Jaws"], ["Remolino cortante", "Cutting Whirlpool"], ["Llamarada atómica", "Atomic Flare"], ["Entrada de llamas", "Flaming Tackle"], ["Neotiro galáctico", "Neo Galactic Shot"], ["Jaula de gravedad", "Gravity Cage"], ["Punto de gravedad", "Gravity Point"], ["Tierra del dragón", "Dragon Ground"], ["Prisión de piedra", "Stone Prison"], ["Corte evanescente", "Vanishing Cut"], ["Temblor de tierra", "Ground Quake"], ["Impacto del Norte", "Northern Impact"], ["Torbellino gemelo", "Twin Whirlwind"], ["Limonada de fuego", "Fire Lemonade"], ["Llamarada inversa", "Backdraft"], ["Carrera relámpago", "Lightning Dash"], ["Tijera fulminante", "Fulminating Scissor Kick"], ["Colores voladores", "Flying Colours"], ["Jabalina de polvo", "Dust Javelin"], ["Mirada amenazante", "Threatening Gaze"], ["Taladro demoledor", "Drill Smasher"], ["Cañonazo tramposo", "Cheat Blaster"], ["Explosión cósmica", "Cosmic Explosion"], ["Águila demoledora", "Eagle Buster"], ["Fuerza centrífuga", "Centrifugal Force"], ["Choque de fotones", "Photon Crash"], ["Punta de potencia", "Power Spike"], ["Parada acrobática", "Acrobat Keep"], ["Leopardo ventisca", "Snowstorm Leopard"], ["Impulso volcánico", "Volcano Drive"], ["Barrido dramático", "Dramatic Swipe"], ["Niebla misteriosa", "Mystifying Mist"], ["Parada prodigiosa", "Mighty Save"], ["Ruptura celestial", "God Break"], ["Impulso unicornio", "Unicorn Boost"], ["Pingüino espacial", "Space Penguin"], ["Esprint ciclónico", "Cyclone Sprint"], ["Bestia del trueno", "Thunder Beast"], ["Tiro de seguridad", "Security Shot"], ["Paradón satelital", "Satellite Save"], ["Remate del águila", "Eagle Shot"], ["Choque de Bahamut", "Bahamut Crash"], ["Formateo de disco", "Format Disk"], ["Pantalla acuática", "Water Screen"], ["Parada en plancha", "Diving Save"], ["Orden ofensiva 04", "Offense Command 04"], ["Avance chispeante", "Sparking Advance"], ["Águila implacable", "Sky Falcon Bullet"], ["Orden ofensiva 11", "Offense Command 11"], ["Tortuga giratoria", "Twirling Turtle"], ["(mejor portero),", "(best goalkeeper),"], ["Cuartos de final", "Quarter-finals"], ["El Francotirador", "The Sniper"], ["Máximo asistidor", "Top assist provider"], ["Todas las líneas", "All lines"], ["momentos grandes", "big moments"], ["opción de compra", "purchase option"], ["rozó el gol para", "came close to scoring for"], ["▶ Jugar la ronda", "▶ Play the round"], ["🏋 Entrenamientos", "🏋 Training"], ["Centro al área y", "Cross into the box and"], ["Confirmar cambio", "Confirm change"], ["Global histórico", "All-time global"], ["Octavos de final", "Round of 16"], ["Porterías a cero", "Clean sheets"], ["Veces en el TOTW", "TOTW appearances"], ["llega al remate…", "gets on the end of it…"], ["línea adelantada", "high line"], ["máximo asistidor", "top assist provider"], ["· ya fue capitán", "· former captain"], ["🔁 Cesión cerrada", "🔁 Loan completed"], ["Derbi londinense", "London derby"], ["📺 Derechos de TV", "📺 TV rights"], ["📺 En directo por", "📺 Live on"], ["Descenso estelar", "Stellar Descent"], ["Sabiduría divina", "Divine Wisdom"], ["Tornado de fuego", "Fire Tornado"], ["Remate combinado", "Combination Shot"], ["Entrada tormenta", "Storm Tackle"], ["Luz del mariscal", "Field Marshal's Light"], ["Remate celestial", "Heavenly Shot"], ["Orden de tiro 03", "Shoot Command 03"], ["Orden de tiro 06", "Shoot Command 06"], ["Círculo de hielo", "Ice Circle"], ["Barrena voladora", "Flying Drill"], ["Regate fantasmal", "Phantom Dribble"], ["Puente sin final", "Endless Bridge"], ["Mano celestial V", "God Hand V"], ["Chorro rebotante", "Bouncing Jet"], ["Danza del viento", "Wind Dance"], ["Brisa deslizante", "Sliding Breeze"], ["Lluvia de cintas", "Ribbon Shower"], ["Burbuja pegajosa", "Sticky Bubble"], ["Leyenda del lobo", "Wolf Legend"], ["Cabezazo megatón", "Megaton Head"], ["Sierra celestial", "Celestial Saw"], ["Carámbano helado", "Frosticle"], ["Impulso luminoso", "Shine Drive"], ["Fuerza defensiva", "Defensive Force"], ["Tormenta estelar", "Star Storm"], ["Flash de fotones", "Photon Flash"], ["Disparo valiente", "Brave Shot"], ["Entrada cegadora", "Blinding Tackle"], ["Visto y no visto", "Now You See It, Now You Don't"], ["Tornado venenoso", "Poison Tornado"], ["Mirada espectral", "Ghoulish Glare"], ["Regate espejismo", "Mirage Dribble"], ["Superaceleración", "Super Acceleration"], ["Mano celestial X", "God Hand X"], ["Soy todopoderoso", "I Am Almighty"], ["Zona de tormenta", "Storm Zone"], ["Orden de tiro 08", "Shoot Command 08"], ["Balón de ilusión", "Illusion Ball"], ["Verano abrasador", "Burning Summer"], ["Defensa múltiple", "Multiple Defence"], ["Deriva desértica", "Desert Drift"], ["Destrozataladros", "Drill Smasher"], ["Bimano celestial", "Heavenly Two Hands"], ["Bobina eléctrica", "Electric Coil"], ["Orden de tiro 13", "Shoot Command 13"], ["Tiro de dinamita", "Dynamite Shoot"], ["Destello atómico", "Atomic Flare"], ["Cabezazo kung-fu", "Kung-fu Header"], ["Campo torbellino", "Whirlwind Field"], ["Olor embriagador", "Intoxicating Scent"], ["Filo de diamante", "Diamond Edge"], ["Rayo de diamante", "Diamond Ray"], ["Escudo de fuerza", "Force Shield"], ["Corte torbellino", "Whirlwind Cut"], ["Paso perturbador", "Disturbing Step"], ["Muro dimensional", "Dimensional Wall"], ["Juego de piernas", "Footwork"], ["Último recurso D", "Last Resort D"], ["Lluvia de azufre", "Brimstone Rain"], ["Chispa en zigzag", "Zigzag Spark"], ["Martillo de roca", "Rock Hammer"], ["Arrecife barrera", "Barrier Reef"], ["Malabarista loco", "Mad Juggler"], ["Muralla infinita", "Infinite Wall"], ["Cruz de Britania", "Britannia Cross"], ["Bombardero falso", "Fake Bomber"], ["Pájaro brillante", "Shining Bird"], ["Trueno celestial", "Heavenly Thunder"], ["Sándwich gigante", "Jumbo Sandwich"], ["Barreno de fuego", "Fire Auger"], ["Robo de capoeira", "Capoeira Snatch"], ["Ataque en zigzag", "Zigzag Attack"], ["Orden de tiro 20", "Shoot Command 20"], ["Remate unicornio", "Unicorn Shot"], ["Cañón del dragón", "Dragon Blaster"], ["Escudo protector", "Protective Shield"], ["Paso dimensional", "Warp Step"], ["Vete al infierno", "Go To Hell"], ["Demonio de vacío", "Vacuum Demon"], ["Golpe cataclismo", "Cataclysm Strike"], ["Impulso elástico", "Bungee Thrust"], ["Impulso gemelo F", "Twin Boost F"], ["Nube del destino", "Destiny Cloud"], ["Ventisca pantera", "Panther Blizzard"], ["Circo de bloqueo", "Blocking Circus"], ["Taladro de fuego", "Fire Drill"], ["Colmillo del rey", "King's Fang"], ["Cuchilla asesina", "Killer Blade"], ["Llamas rastreras", "Creeping Flames"], ["Trueno volcánico", "Volcanic Thunder"], ["Danza en el aire", "Dance on Air"], ["Amago de matador", "Matador Feint"], ["Mano celestial W", "God Hand W"], ["Planeta en caída", "Falling Planet"], ["Golpe desastroso", "Disaster Strike"], ["Orden de tiro 07", "Shoot Command 07"], ["Trampa eléctrica", "Electrap"], ["Derbi sevillano", "Seville derby"], ["Fue capitán del", "Was captain of"], ["Línea defensiva", "Defensive line"], ["Portería a cero", "Clean sheet"], ["Simulador libre", "Free simulator"], ["🎯 Especialistas", "🎯 Specialists"], ["🟨 ¡Penalti para", "🟨 ¡Penalty for"], ["🧢 Capitanía del", "🧢 Captaincy of"], ["Campeón de Copa", "Cup champion"], ["Derbi de Madrid", "Madrid derby"], ["Derbi del Turia", "Turia derby"], ["Elige tu equipo", "Choose your team"], ["Gala de premios", "Awards gala"], ["Jornada  :    M", "Matchday  :    M"], ["M con el dorsal", "M with shirt number"], ["Mejor delantero", "Best forward"], ["⚡ Supertécnicas", "⚡ Special moves"], ["🎩 ¡Hat-trick de", "🎩 Hat-trick for"], ["🏆 Clasificación", "🏆 Standings"], ["🔁 Cambios ( /5)", "🔁 Subs ( /5)"], ["🟨 Amarilla para", "🟨 Yellow card for"], ["Cada club tiene", "Each club has"], ["MVP del partido", "Match MVP"], ["Presupuesto del", "Budget of"], ["mejor delantero", "best forward"], ["un solo capitán", "only one captain"], ["❓ Cómo se juega", "❓ How to play"], ["🏆 Copa Batuki ·", "🏆 Batuki Cup ·"], ["💨 El disparo de", "💨 The shot from"], ["🏗 Instalaciones", "🏗 Facilities"], ["🩺 Centro médico", "🩺 Medical centre"], ["años · contrato", "years old · contract"], ["Magna espectral", "Spectral Magna"], ["Corte flamígero", "Flaming Cut"], ["Disparo sagrado", "Sacred Shot"], ["Corte giratorio", "Spinning Cut"], ["Escáner defensa", "Defence Scanner"], ["Disparo cósmico", "Cosmic Shot"], ["Empuje gemelo F", "Twin Push F"], ["Triángulo letal", "Death Zone"], ["Balón angelical", "Angelic Ball"], ["Flecha de hielo", "Ice Arrow"], ["Corte volcánico", "Volcanic Cut"], ["Imagen residual", "Afterimage"], ["Manos liberadas", "Unleashed Hands"], ["Ventisca eterna", "Eternal Blizzard"], ["Salto explosivo", "Explosive Jump"], ["Jungla profunda", "Deep Jungle"], ["Jugada de amago", "Feint Play"], ["Barrido rodante", "Rolling Slide"], ["Ruta de la Seda", "Silk Road"], ["Reflejo estelar", "Star Reflection"], ["Cañón celestial", "Heavenly Cannon"], ["Aullido de lobo", "Wolf Howl"], ["Corte de plasma", "Plasma Cut"], ["Tornado inverso", "Reverse Tornado"], ["Acelerrelámpago", "Lightning Acceleration"], ["Zigzag de fuego", "Fire Zigzag"], ["Jaula de piedra", "Stone Cage"], ["Bloque de hielo", "Ice Block"], ["Cabezazo bazuca", "Head Bazooka"], ["Cabezazo cohete", "Rocket Head"], ["Rayo del juicio", "Judgment Ray"], ["Remate guiverno", "Wyvern Shot"], ["Voltereta lunar", "Moonsault"], ["Disparo rodante", "Rolling Shot"], ["Campo de fuerza", "Force Field"], ["Barrera de Gaia", "Gaia Barrier"], ["Parada ardiente", "Burning Save"], ["Estrella oscura", "Dark Star"], ["Ruta de la seda", "Silk Road"], ["Llama en zigzag", "Zigzag Flame"], ["Tiro con rebote", "Rebound Shot"], ["Rayo fulminante", "Lightning Bolt"], ["Batidora gemela", "Twin Mixer"], ["Espadón escocés", "Claymore"], ["Mecha encendida", "Lit Fuse"], ["Trance melódico", "Melodic Trance"], ["Entrada huracán", "Hurricane Tackle"], ["Pájaro de fuego", "Firebird"], ["Corte diabólico", "Diabolical Cut"], ["Parada de Asura", "Asura Save"], ["Llama vinculada", "Bound Flame"], ["Patada de polvo", "Dust Kick"], ["Pájaro luminoso", "Shining Bird"], ["Sin escapatoria", "No Escape"], ["Ruptura de Gaia", "Gaia Break"], ["Balón diabólico", "Devil Ball"], ["Danza de guerra", "War Dance"], ["Amago de clones", "Clone Feint"], ["Remate de samba", "Strike Samba"], ["Manos infinitas", "Mugen the Hand"], ["Chut congelante", "Freezing Shot"], ["Pájaro ardiente", "Burning Bird"], ["Bomba saltarina", "Bouncing Bomb"], ["Baile de llamas", "Flame Dance"], ["Bomba rebotante", "Bouncing Bomb"], ["Lógica ganadora", "Winning Logic"], ["Amago invisible", "Invisible Feint"], ["Navaja plegable", "Jackknife"], ["Ataque cortante", "Blade Attack"], ["Caída meteórica", "Meteor Drop"], ["Tornado huracán", "Hurricane Tornado"], ["Pisotón de sumo", "Sumo Stomp"], ["Danza de llamas", "Flame Dance"], ["Peces voladores", "Flying Fish"], ["Leyenda suprema", "Prime Legend"], ["Chispa circular", "Round Spark"], ["Tren arrollador", "Dash Train"], ["Trueno vendaval", "Gale Thunder"], ["Tajo ascendente", "Rising Slash"], ["Proyectil letal", "Lethal Projectile"], ["Giro chispeante", "Sparky Spin"], ["Himno de Atenea", "Hymn of Athena"], ["Ataque de vacío", "Vacuum Attack"], ["Entrada rodante", "Rolling Tackle"], ["Carro desbocado", "Runaway Chariot"], ["Barrido asesino", "Killer Slide"], ["Tiro del cometa", "Comet Shot"], ["Flechas huracán", "Hurricane Arrows"], ["Corte demoníaco", "Demon Cut"], ["Despeje de puño", "Punch Clear"], ["Flechas divinas", "Divine Arrows"], ["Regate fantasma", "Phantom Dribble"], ["Trance temporal", "Time Trance"], ["Costura sombría", "Shadow Stitch"], ["Ataque de garza", "Heron Attack"], ["Bala de arcabuz", "Matchlock Bullet"], ["Bloque circense", "Circus Block"], ["Tiro campanario", "Steeple Shot"], ["Sol enloquecido", "Crazy Sunlight"], ["Doble mandíbula", "Double Jaw"], ["Salto margarita", "Hoopsie-Daisy"], ["Golpe de sirena", "Mermaid Smash"], ["Portal espacial", "Spatial Portal"], ["Niebla profunda", "Deep Mist"], ["Maza del juicio", "Judgment Mace"], ["Atadura sombría", "Shadow Bind"], ["Red del cazador", "Hunter's Net"], ["Impulso tsunami", "Tsunami Boost"], ["Escudo de poder", "Power Shield"], ["Gran resplandor", "Grand Glow"], ["Finta de escape", "Slipping Feint"], ["Zona perimetral", "Perimeter Zone"], ["Finta oscilante", "Swaying Feint"], ["Rodillo sagrado", "Holy Roller"], ["Cruce explosivo", "Explosive Crossing"], ["Remate rebotado", "Bouncing Shot"], ["Pecho excelente", "Excellent Breast"], ["Millón de manos", "Million Hands"], ["Caída relámpago", "Lightning Drop"], ["Conejo saltarín", "Bouncer Rabbit"], ["Grumo pegapasta", "Sticky Clump"], ["Liga · siempre", "League · all-time"], ["Mejor suplente", "Best substitute"], ["Resultados ( )", "Results ( )"], ["Táctica rival:", "Rival tactics:"], ["en la frontal…", "on the edge of the box…"], ["no se lo cree.", "can't believe it."], ["(de su equipo)", "(from his team)"], ["Ahora lleva el", "Now wearing number"], ["Capitán Eterno", "Eternal Captain"], ["Copa · siempre", "Cup · always"], ["M. Ya es suyo.", "M. He's theirs now."], ["para defender,", "to defend,"], ["puede con eso!", "can deal with that!"], ["· Vicecapitán:", "· Vice-captain:"], ["💥 ¡Goleada del", "💥 Big win for"], ["Derbi de Milán", "Milan derby"], ["Esta temporada", "This season"], ["Más → Finanzas", "More → Finances"], ["Vender o ceder", "Sell or loan out"], ["📊 Estadísticas", "📊 Stats"], ["🤝 Contraoferta", "🤝 Counter-offer"], ["🤝 Patrocinador", "🤝 Sponsor"], ["Masa salarial:", "Wage bill:"], ["M por jornada.", "M per matchday."], ["Su sueldo será", "His wage will be"], ["derechos de TV", "TV rights"], ["Lanzas gemelas", "Twin Spears"], ["Hora celestial", "Heaven's Time"], ["Remate caótico", "Chaotic Shot"], ["Estrella fugaz", "Shooting Star"], ["Paisaje helado", "Frozen Landscape"], ["Alas de halcón", "Falcon Wings"], ["Ángel de nieve", "Snow Angel"], ["Mano celestial", "God Hand"], ["Remate Bahamut", "Bahamut Shot"], ["Gallo de fuego", "Fire Rooster"], ["Tornado oscuro", "Dark Tornado"], ["Tiro magnético", "Magnetic Shot"], ["Mina terrestre", "Land Mine"], ["Bofetón látigo", "Whip Slap"], ["Vuelo de Ícaro", "Flight of Icarus"], ["Golpe de vacío", "Vacuum Strike"], ["Patada canguro", "Kangaroo Kick"], ["Corte de tirón", "Pulling Cut"], ["Balón ilusorio", "Illusory Ball"], ["Tirón fantasma", "Ghost Pull"], ["Remate tsunami", "Tsunami Shot"], ["Tiro espejismo", "Mirage Shot"], ["Señuelo divino", "Divine Dummy"], ["Sorpresa solar", "Solar Surprise"], ["Hoja meteórica", "Meteor Blade"], ["Superarmadillo", "Super Armadillo"], ["Fiebre del oro", "Gold Rush"], ["Tornado dragón", "Dragon Tornado"], ["Muro de fuerza", "Force Wall"], ["Ataque afilado", "Sharp Attack"], ["Ataque sombrío", "Shadow Attack"], ["Carga negativa", "Negative Charge"], ["Escudo bárbaro", "Barbarian Shield"], ["Defensa triple", "Triple Defense"], ["Muro colectivo", "Collective Wall"], ["Escudo sombrío", "Shadow Shield"], ["Pingüino aéreo", "Aerial Penguin"], ["Tiburón abisal", "Abyssal Shark"], ["Fuego infernal", "Hellfire"], ["Quiebro kabuki", "Kabuki Break"], ["Tiro espectral", "Spectral Shot"], ["Zona extendida", "Extend Zone"], ["Chut ancestral", "Ancestral Shot"], ["Niebla mística", "Mystic Mist"], ["Arranque veloz", "Dash Accel"], ["Selva profunda", "Deep Jungle"], ["Torre perfecta", "Perfect Tower"], ["Mega terremoto", "Mega Earthquake"], ["Espada del rey", "Sword of the King"], ["Choque directo", "Head-on Collision"], ["Víbora lateral", "Sidewinder"], ["Impulso triple", "Triple Boost"], ["Orbe de Perseo", "Orb of Perseus"], ["Rueda infernal", "Infernal Wheel"], ["Marlín volador", "Flying Marlin"], ["Flecha huracán", "Hurricane Arrow"], ["Mirada ladrona", "Thieving Gaze"], ["Hoja del cielo", "Blade of the Sky"], ["Tiro giratorio", "Spinning Shot"], ["Doble fantasma", "Doppelganger"], ["Ruptura divina", "Divine Break"], ["Truco saltarín", "Hopping Trick"], ["Velo de sirena", "Mermaid Veil"], ["Grito del Edén", "Scream of Eden"], ["Remate de Gaia", "Gaia Shot"], ["Lanza de hielo", "Ice Lance"], ["Brazo lanzador", "Casting Arm"], ["Ruptura mortal", "Death Break"], ["Tiro de Pegaso", "Pegasus Shot"], ["Desorientación", "Bewildered"], ["Tijera gigante", "Big Scissors"], ["Gran explosión", "Great Explosion"], ["Golpe de samba", "Samba Hit"], ["Cabezazo feroz", "Fierce Header"], ["Muro de hierro", "Iron Wall"], ["Pared infinita", "Infinite Wall"], ["Remate paladín", "Paladin Shot"], ["Caída de talón", "Heel Drop"], ["Rayo de sombra", "Shadow Ray"], ["Espectro magna", "Magna Specter"], ["Balón engañoso", "Trick Ball"], ["Ojo del futuro", "Future Eye"], ["Toque de tacón", "Heel Flick"], ["Falta ofensiva", "Foul Offence"], ["Despeje cohete", "Rocket Clearance"], ["Ruptura astral", "Astro Break"], ["Bucle arcoíris", "Rainbow Loop"], ["Amago del topo", "Mole Fake"], ["Tiro de la ira", "Wrath Shot"], ["Super elástico", "Super Elastic"], ["Lecho de rosas", "Bed of Roses"], ["Roca asterisco", "Asterisk Rock"], ["Tormenta solar", "Sunshine Storm"], ["Espada de Odín", "Odin's Sword"], ["Muro de piedra", "Stone Wall"], ["Giro de tronco", "Log Roll"], ["Carrera canina", "Dog Run"], ["Red de Proción", "Procyon Net"], ["Corte en dados", "Slice and Dice"], ["Destornillador", "Screwdriver"], ["Ataque parkour", "Parkour Attack"], ["Mirada asesina", "Killer Glare"], ["Velo de llamas", "Flame Veil"], ["Conejo extremo", "Extreme Rabbit"], ["Cuchilla solar", "Sunshine Blade"], ["Cola de dragón", "Dragon's Tail"], ["Flor hechizada", "Magical Flower"], ["Asistencia de", "Assist from"], ["Derbi andaluz", "Andalusian derby"], ["Fijo del TOTW", "TOTW regular"], ["Guante de Oro", "Golden Glove"], ["Jugar jornada", "Play matchday"], ["Mejor defensa", "Best defender"], ["cedido por el", "loaned by"], ["· subcampeón:", "· runner-up:"], ["Presupuesto 💰", "Budget 💰"], ["Total carrera", "Career total"], ["con el dorsal", "with shirt number"], ["mejor defensa", "best defender"], ["oro brillante", "shiny gold"], ["se va cedido:", "goes out on loan:"], ["supertécnicas", "special moves"], ["·   por   M a", "·   for   M to"], ["📅 Jornada   ·", "📅 Matchday   ·"], ["(cedido en el", "(on loan at"], ["+1 por cada 3", "+1 for every 3"], ["2º entrenador", "Assistant coach"], ["ORO BRILLANTE", "SHINY GOLD"], ["🎯 Asistencias", "🎯 Assists"], ["🔢 Dorsal para", "🔢 Shirt number for"], ["🚫 Sin acuerdo", "🚫 No deal"], ["🧤 ¡Paradón de", "🧤 What a save from"], ["Supertécnicas", "Special moves"], ["Puedes firmar", "You can sign"], ["Tiro con bote", "Bounce Shot"], ["Regate divino", "Divine Dribble"], ["Clon engañoso", "Clone Faker"], ["Aguijón letal", "Deadly Sting"], ["Campo sombrío", "Shadow Field"], ["Tiro rotativo", "Rotating Shot"], ["Liebre blanca", "White Hare"], ["Regate aurora", "Aurora Dribble"], ["Fiesta floral", "Floral Fiesta"], ["Gran catarata", "Great Waterfall"], ["Flecha divina", "Divine Arrow"], ["Presa fractal", "Fractal Dam"], ["Hilo de araña", "Spider Thread"], ["Balón iceberg", "Iceberg Ball"], ["Tornado doble", "Double Tornado"], ["Superelástico", "Super Elastic"], ["Garra salvaje", "Wild Claw"], ["Remate Tarzán", "Tarzan Shot"], ["Remate dragón", "Dragon Shot"], ["Tiro capoeira", "Capoeira Shot"], ["Torre de Pisa", "Tower of Pisa"], ["Lanza del rey", "Spear of the King"], ["Ciclón oscuro", "Dark Cyclone"], ["Tiro tramposo", "Tricky Shot"], ["Granada doble", "Double Grenade"], ["Lanza de Odín", "Odin's Spear"], ["Patada katana", "Katana Kick"], ["Bola de hojas", "Leaf Ball"], ["Finta bumerán", "Boomerang Feint"], ["Tiro patriota", "Patriot Shot"], ["Embate dragón", "Dragon Drive"], ["Borrado total", "All Delete"], ["Tiro inocente", "Innocent Shot"], ["Lanzada letal", "Lethal Thrust"], ["Mangual letal", "Lethal Flail"], ["Paso engañoso", "Deceptive Step"], ["Agujero negro", "Black Hole"], ["Tiro fantasma", "Phantom Shot"], ["Lluvia oscura", "Dark Rain"], ["Tiro en bucle", "Loop Shoot"], ["Caída tornado", "Tornado Drop"], ["Copia y corta", "Copy and Slice"], ["Rayo globular", "Ball Lightning"], ["Viento divino", "God Wind"], ["Mano del alma", "Soul Hand"], ["Mano remolino", "Whirlpool Hand"], ["Remate céfiro", "Zephyr Shot"], ["Megaterremoto", "Mega Quake"], ["Lluvia mortal", "Death Rain"], ["Señor vampiro", "Vampire Lord"], ["Pasos de topo", "Mole Shuffle"], ["¡Un ovni ahí!", "Look, a UFO!"], ["Tiro dinamita", "Dynamite Shot"], ["Remate Pegaso", "Pegasus Shot"], ["Robo ardiente", "Ignited Steal"], ["Remate halcón", "Falcon Shot"], ["Espada mortal", "Death Sword"], ["Tiro valiente", "Brave Shot"], ["Paso del juez", "Judge Through"], ["Bala de mecha", "Fuse Bullet"], ["Hoja elegante", "Elegant Blade"], ["Puente mortal", "Kill Bridge"], ["Ciclón blanco", "White Cyclone"], ["Verano eterno", "Endless Summer"], ["Araña gigante", "Giant Spider"], ["Mundo inverso", "Reverse World"], ["Gran pellizco", "Giant Pinch"], ["¡Abracadabra!", "Hey Presto"], ["Tiro psíquico", "Psycho Shot"], ["Corte rodante", "Rolling Cut"], ["Triple Pegaso", "Tri-Pegasus"], ["Los monstruos", "The Monsters"], ["Gracia helada", "Icy Grace"], ["Ataque cóndor", "Condor Attack"], ["Puerta astral", "Astro Gate"], ["Túnel tornado", "Tornado Tunnel"], ["Futuro muerto", "Dead Future"], ["Succión total", "Vac Attack"], ["Muro temporal", "Temporal Wall"], ["Confianza de", "Confidence from"], ["Ronda previa", "Preliminary round"], ["✍️ ¡Cerrado!", "✍️ ¡Done deal!"], ["👔 Presidente", "👔 President"], ["💨 El tiro de", "💨 The shot from"], ["🟥 ¡Roja para", "🟥 ¡Red card for"], ["Abril y mayo", "April and May"], ["Balón de Oro", "Golden Ball"], ["de la ayuda.", "of the help."], ["en funciones", "acting"], ["🧢 Brazalete:", "🧢 Armband:"], ["(desde el  )", "(from  )"], ["Pedir cesión", "Request loan"], ["Presupuesto:", "Budget:"], ["firma por el", "signs for"], ["pregunta por", "asks about"], ["responde con", "replies with"], ["· Dorsal   ·", "· Shirt number   ·"], ["✨ Mejor once", "✨ Best XI"], ["M por semana", "M per week"], ["Contraataque", "Counter-attack"], ["Bomba géiser", "Geyser Bomb"], ["Piroquinesis", "Pyrokinesis"], ["Pasos aéreos", "Aerial Steps"], ["Ataque Omega", "Omega Attack"], ["Tiro balista", "Ballista Shot"], ["Ceniza negra", "Black Ash"], ["Pase cruzado", "Cross Pass"], ["Corte mágico", "Magic Cut"], ["Muro gigante", "Gigant Wall"], ["Suelo helado", "Ice Ground"], ["Velo de agua", "Water Veil"], ["Filo meteoro", "Meteor Blade"], ["Cruz del Sur", "Southern Cross"], ["Ola melódica", "Melody Wave"], ["Psicorremate", "Psychic Shot"], ["Robo planeta", "Planet Steal"], ["Bala de aire", "Air Bullet"], ["Triángulo ZZ", "Triangle ZZ"], ["Revolución V", "Revolution V"], ["Tiro cruzado", "Cross Shot"], ["Equilibrismo", "Balancing Act"], ["Estela ígnea", "Fiery Trail"], ["Campo minado", "Minefield"], ["Doble hélice", "Double Helix"], ["Finta de pie", "Foot Feint"], ["Astrorremate", "Astro Strike"], ["Remate misil", "Missile Shot"], ["Remate tigre", "Tiger Shot"], ["Chut granada", "Grenade Shot"], ["Astro remate", "Star Strike"], ["Hoja asesina", "Killer Blade"], ["Fénix oscuro", "Dark Phoenix"], ["Arrollador 3", "Steamroller 3"], ["Rapto divino", "Divine Rapture"], ["Remate gafas", "Glasses Shot"], ["Disparo dual", "Dual Shot"], ["Recta mortal", "Dead Straight"], ["Giro de mono", "Monkey Spin"], ["Mate furioso", "Wrath Dunk"], ["Dios lo sabe", "God Knows"], ["Filo de ogro", "Ogre Blade"], ["Poder floral", "Flower Power"], ["Arado floral", "Flower Plower"], ["Lanza mortal", "Death Spear"], ["Piroclástico", "Pyroclastic"], ["Superescáner", "Super Scan"], ["Tiro granada", "Grenade Shot"], ["Mate salvaje", "Wild Dunk"], ["Zona sagrada", "Holy Zone"], ["Tiro espiral", "Spiral Shot"], ["Luz cegadora", "Blinding Light"], ["Giro supremo", "Supreme Spin"], ["Cañón dragón", "Dragon Cannon"], ["Orca asesina", "Killer Whale"], ["Tiro potente", "Power Shot"], ["La explosión", "The Explosion"], ["Trueno negro", "Black Thunder"], ["Fuego rápido", "Rapid Fire"], ["Ráfaga veloz", "Flurry Dash"], ["Expreso loco", "Mad Express"], ["Tirón astuto", "Cunning Pull"], ["Impulso raso", "Low Drive"], ["Mano rebelde", "Unruly Hand"], ["Casa fractal", "Fractal House"], ["Pirocinético", "Pyrokinetic"], ["Entrecruzado", "Criss-Cross"], ["Caída mortal", "Death Drop"], ["Ruptura roja", "Red Break"], ["Embate tigre", "Tiger Drive"], ["Tiro rasante", "Skimming Shot"], ["Juego limpio", "Fair Play"], ["Tiro amasado", "Dough Ray Me"], ["Voltaje dual", "Dual Voltage"], ["Continuar ▶", "Continue ▶"], ["No, gracias", "No, thanks"], ["Ofrecer   M", "Offer   M"], ["–actualidad", "–present"], ["⏸ Descanso:", "⏸ Half-time:"], ["🏆 Ganadores", "🏆 Winners"], ["🔁 Cambio en", "🔁 Substitution at"], ["🥅 ¡Al palo!", "🥅 ¡Off the post!"], ["+1 de media", "+1 overall"], ["De penalti.", "From the penalty spot."], ["Pared entre", "One-two between"], ["✍️ Fichar a", "✍️ Sign"], ["🔢 Dorsal de", "🔢 Shirt number for"], ["🤝 Combinada", "🤝 Combined"], ["(hasta 83),", "(up to 83),"], ["Algunas son", "Some are"], ["Bota de Oro", "Golden Boot"], ["Capitán del", "Captain of"], ["Copa Batuki", "Batuki Cup"], ["Liga Batuki", "Batuki League"], ["Vicecapitán", "Vice-captain"], ["vicecapitán", "vice-captain"], ["¡Y la ataja", "And saved by"], ["⚠️ Atención", "⚠️ Warning"], ["✍️ Fichajes", "✍️ Signings"], ["📜 Historial", "📜 History"], ["📰 Rumor: el", "📰 Rumour:"], ["🧢 Capitanía", "🧢 Captaincy"], ["🧾 Impuestos", "🧾 Taxes"], ["Equilibrado", "Balanced"], ["asistencias", "assists"], ["Rompehielos", "Icebreaker"], ["Red de caza", "Hunting Net"], ["Mano mágica", "Majin the Hand"], ["Lanza letal", "Lethal Spear"], ["Finta veloz", "Feint Dash"], ["Buen olfato", "Good Smell"], ["Cortafuegos", "Firewall"], ["Samba letal", "Lethal Samba"], ["Regate topo", "Mole Dribble"], ["Remate en V", "V Shot"], ["Giro bobina", "Coil Turn"], ["Doble toque", "Double Touch"], ["Mil flechas", "Thousand Arrow"], ["Fuego total", "Total Fire"], ["Tiro sónico", "Sonic Shot"], ["Pez volador", "Flying Fish"], ["Triángulo Z", "Triangle Z"], ["Robo rápido", "Quick Steal"], ["Gravitación", "Gravitation"], ["Patín aéreo", "Air Skate"], ["Vuelo aéreo", "Air Ride"], ["Filo blanco", "White Blade"], ["Giro presto", "Presto Turn"], ["Explosión X", "X Blast"], ["Flor mágica", "Magic Flower"], ["Escudo real", "Royal Shield"], ["Bateo total", "Total Batting"], ["Zona mortal", "Death Zone"], ["Gran Fenrir", "Great Fenrir"], ["Gran seísmo", "Great Earthquake"], ["Mágnum cero", "Zero Magnum"], ["Corte curvo", "Curving Cut"], ["Bebé pesado", "Heavy Baby"], ["Tiro cometa", "Comet Shot"], ["Malabarista", "Juggler"], ["Prima donna", "Prima Donna"], ["Ola de fuga", "Fugue Wave"], ["(asignada)", "(assigned)"], ["El Asesino", "The Assassin"], ["El portero", "The goalkeeper"], ["XI inicial", "Starting XI"], ["a pesar de", "despite"], ["al tiro de", "to the shot from"], ["el fichaje", "the signing"], ["guardas tu", "you keep your"], ["💰 Prima de", "💰 Bonus from"], ["💾 Guardado", "💾 Saved"], ["🔁 Cesiones", "🔁 Loans"], ["Contra del", "Counter-attack by"], ["Noche fría", "Cold night"], ["el portero", "the goalkeeper"], ["se inventa", "conjures up"], ["🧢 Capitán:", "🧢 Captain:"], ["🧤 ¡Lo para", "🧤 Saved by"], ["Mejor once", "Best XI"], ["Por dorsal", "By shirt number"], ["Por nombre", "By name"], ["once ideal", "best XI"], ["⏭ Al final", "⏭ To the end"], ["💰 Finanzas", "💰 Finances"], ["🟨 Tarjetas", "🟨 Cards"], ["equilibrio", "balanced"], ["M y tienes", "M and you have"], ["Entrenador", "Coach"], ["Presidente", "President"], ["Septiembre", "September"], ["Plantilla:", "Squad:"], ["entrenador", "coach"], ["Flor lunar", "Moon Flower"], ["Mano Omega", "Omega The Hand"], ["Torbellino", "Whirlwind"], ["Luna ultra", "Ultra Moon"], ["Ultralunar", "Ultra Lunar"], ["Combustión", "Combustion"], ["Megadragón", "Megadragon"], ["Giroparada", "Spin Save"], ["Zona sigma", "Sigma Zone"], ["Balón yoyó", "Yo-Yo Ball"], ["Tiro Gauss", "Gauss Shot"], ["Bola falsa", "Fake Ball"], ["Rompetiros", "Shot Breaker"], ["La montaña", "The Mountain"], ["El huracán", "The Hurricane"], ["El refugio", "The Shelter"], ["Tiro curvo", "Curving Shot"], ["Finta topo", "Mole Feint"], ["Robo ígneo", "Ignite Steal"], ["Tuneladora", "Tunnel Borer"], ["Magnetismo", "Magnetism"], ["Tirachinas", "Slingshot"], ["3 ranuras", "3 slots"], ["Formación", "Formation"], ["Por línea", "By line"], ["y chuta…!", "and shoots…!"], ["ya es del", "now belongs to"], ["🧤 Paradas", "🧤 Saves"], [", presión", ", pressing"], ["5 cambios", "5 substitutions"], ["Dorsales:", "Shirt numbers:"], ["Por media", "By overall"], ["Vibración", "Vibration"], ["choca con", "clashes with"], ["derriba a", "brings down"], ["la cesión", "the loan"], ["vuelve al", "returns to"], ["⭐ Premios", "⭐ Awards"], ["💸 Vendido", "💸 Sold"], ["Capitanía", "Captaincy"], ["clavado…!", "buried in the corner…!"], ["jornadas.", "matchdays."], ["y prepara", "and sets up"], ["¡Campeón!", "Champions!"], ["🔁 Ceder a", "🔁 Loan out"], ["👟 Sueldos", "👟 Wages"], ["M/jornada", "M/matchday"], ["🏟 Estadio", "🏟 Stadium"], ["🌱 Cantera", "🌱 Academy"], ["Principal", "Main move"], ["Combinada", "Combined"], ["Noviembre", "November"], ["Diciembre", "December"], ["Temporada", "Season"], ["ingresado", "earned"], ["¡GOOOL de", "GOOOAL from"], ["Plantilla", "Squad"], ["plantilla", "squad"], ["La niebla", "The Mist"], ["Balón eco", "Echo Ball"], ["Megalodón", "Megalodon"], ["Fortísimo", "Fortissimo"], ["Espejismo", "Mirage"], ["Piscinazo", "Pool Dive"], ["Arrancada", "Sudden Burst"], ["Terremoto", "Earthquake"], ["Ultraluna", "Ultra Moon"], ["Gran lobo", "Great Wolf"], ["Gran diva", "Prima Donna"], ["El olvido", "Oblivion"], ["La matriz", "The Matrix"], ["Cesión a", "Loan to"], ["Posición", "Position"], ["supera a", "beats"], ["⭐ Puntos", "⭐ Points"], ["🏅 Logros", "🏅 Achievements"], ["Minuto 0", "Minute 0"], ["Tácticas", "Tactics"], ["encara a", "takes on"], ["jornada.", "matchday."], ["posesión", "possession"], ["respira.", "breathes again."], ["y deja a", "and leaves"], ["▶ Seguir", "▶ Resume"], ["🏁 Final:", "🏁 Full time:"], ["🔎 Buscar", "🔎 Search"], ["(actual)", "(current)"], ["A medias", "Split it"], ["Cerrar ✕", "Close ✕"], ["Consejo:", "Tip:"], ["Posesión", "Possession"], ["se va de", "gets away from"], ["y chuta…", "and shoots…"], ["← Volver", "← Back"], ["🏅 Logro:", "🏅 Achievement:"], ["💸 Ventas", "💸 Sales"], ["🚌 Viajes", "🚌 Travel"], ["Normales", "Normal"], ["asignada", "assigned"], ["Analista", "Analyst"], ["GOOOL de", "GOOOAL from"], ["Segadora", "Reaper"], ["Telaraña", "Spider Web"], ["Picadora", "Grinder"], ["Vaselina", "Chip Shot"], ["Ignición", "Ignition"], ["Vendimia", "Grape Harvest"], ["Cascabel", "Jingle Bell"], ["Sorpresa", "Surprise"], ["Remolino", "Whirlpool"], ["Acelerón", "Speed Burst"], ["La torre", "The Tower"], ["El Asura", "The Asura"], ["Gravedad", "Gravity"], ["Cañonazo", "Cannon Shot"], ["El tifón", "The Typhoon"], [", línea", ", line"], [": entra", ": comes on"], ["Afición", "Fans"], ["Capitán", "Captain"], ["Versión", "Version"], ["puntos.", "points."], ["❓ Ayuda", "❓ Help"], [", ritmo", ", tempo"], ["Córners", "Corners"], ["El Muro", "The Wall"], ["y juego", "and game"], ["⏸ Pausa", "⏸ Pause"], ["🃏 Álbum", "🃏 Album"], ["Presión", "Pressing"], ["⚽ Goles", "⚽ Goals"], ["Baratas", "Cheap"], ["Mejorar", "Upgrade"], ["Bloqueo", "Block"], ["Octubre", "October"], ["Febrero", "February"], ["Directo", "Direct"], ["gastado", "spent"], ["Jornada", "Matchday"], ["jornada", "matchday"], ["¡GOL de", "GOAL from"], ["Mercado", "Market"], ["mercado", "market"], ["Premios", "Awards"], ["premios", "awards"], ["Partido", "Match"], ["partido", "match"], ["Jugador", "Player"], ["jugador", "player"], ["capitán", "captain"], ["Central", "Hub"], ["en casa", "at home"], ["Sargazo", "Sargasso"], ["El muro", "The Wall"], ["Cosecha", "Harvest"], ["Bombazo", "Massive Blast"], ["Disparo", "Gunshot"], ["Rechazo", "Rejection"], ["Falange", "Phalanx"], ["Cascada", "Waterfall"], ["Aguijón", "Sting"], [", copa", ", cup"], ["pasa a", "passes to"], [") está", ") is"], [", sale", ", off goes"], ["Forma:", "Form:"], ["Rival:", "Opponent:"], ["córner", "corner"], ["Máximo", "Maxed"], ["Idioma", "Language"], ["Regate", "Dribble"], ["Parada", "Save"], ["BRONCE", "BRONZE"], ["Agosto", "August"], ["mínimo", "minimum"], ["GOL de", "GOAL from"], ["Equipo", "Team"], ["equipo", "team"], ["Inicio", "Home"], ["inicio", "home"], ["contra", "against"], ["Ciclón", "Cyclone"], ["Lápida", "Gravestone"], ["🏆 ¡El", "🏆 ¡The"], ["✍️ El", "✍️"], ["M por", "M for"], ["Caras", "Expensive"], ["nivel", "level"], ["PLATA", "SILVER"], ["Enero", "January"], ["Marzo", "March"], ["goles", "goals"], ["Media", "Overall"], ["Ayuda", "Help"], ["ayuda", "help"], ["Álbum", "Album"], ["fuera", "away"], ["derbi", "derby"], ["Derbi", "Derby"], ["Ícaro", "The Icarus"], ["Sismo", "Earthquake"], ["Fénix", "Phoenix"], ["Magia", "Magic"], ["! El", "! The"], [": el", ": the"], ["y en", "and in"], ["Ojo:", "Watch out:"], ["y un", "and a"], ["y el", "and the"], ["🏆 El", "🏆 The"], ["Tiro", "Shot"], ["más:", "more:"], ["Liga", "League"], ["liga", "league"], ["Caño", "Nutmeg"], ["Más", "More"], ["¡Ni", "Not even"], ["ORO", "GOLD"], ["Coz", "Mule Kick"]];
 
 function traducirHTML(html){
@@ -23534,6 +23534,7 @@ function asegurarDatos(G){
  migrar058(G); // 0.5.5: agencias, directiva viva, cesiones con minutos y 3 puestos en los 20 clubes
  migrar059(G); // 0.5.6: one-club men, vestuario e instalaciones
  migrar060(G); // 0.6.0: agencias vivas, economía, copa juvenil, museo y cantera 120
+ migrarCasa064(G);cicloCasa064(G);
  asegurarTopeCantera(G); // 0.6.0: cantera máximo 120
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
@@ -23711,7 +23712,7 @@ function crearPartido(G,hid,aid,opts){
    reg:{}};
  }
  const P={G:G,H:lado(H,true),A:lado(A,false),min:0,fin:false,eventos:[],clima:clima,arbitro:arbitro,
-  derbi:derbiDe(H.short,A.short),copa:!!opts.copa,competicion:opts.competicion||(opts.copa?'copa':'liga'),analistaBonus:opts.analistaBonus||null,remontada:{}};
+  derbi:derbiDe(H.short,A.short),copa:!!opts.copa,esFinal:!!opts.final,competicion:opts.competicion||(opts.copa?'copa':'liga'),analistaBonus:opts.analistaBonus||null,remontada:{}};
  for(const L of [P.H,P.A])for(const p of L.enCampo)regInit(P,L,p,0,true);
  P.eventos.push({min:0,tipo:'info',txt:'⚽ ¡Rueda el balón! '+H.short+' contra '+A.short+(P.derbi?' · '+P.derbi:'')+'. Clima: '+clima.toLowerCase()+'. Árbitro '+arbitro+'.'});
  const txtBrazalete=L=>{const p=jugadorPorId(G,L.capPartido);if(!p)return '';
@@ -23821,8 +23822,16 @@ function pasoMinuto(P){
  }
 }
 /* ===== Duelos de supertécnicas ===== */
-function claveTecnica(t){return t?(t.nombreEs||t.nombre||''):''}
-function registrarUsoTecnica(p,tec){if(!p||!tec)return;if(!p.tecUsos)p.tecUsos={};const k=claveTecnica(tec);p.tecUsos[k]=(p.tecUsos[k]||0)+1}
+function claveTecnica(t){return t?(t.dinastiaId||t.nombreEs||t.nombre||''):''}
+let _partidoActual064=null;
+function partidoGrande064(){const P=_partidoActual064;return !!(P&&(P.derbi||P.copa||P.competicion==='copa'||P.competicion==='supercopa'||P.esFinal))}
+function registrarUsoTecnica(p,tec,acierto){if(!p||!tec)return;if(!p.tecUsos)p.tecUsos={};const k=claveTecnica(tec);p.tecUsos[k]=(p.tecUsos[k]||0)+1;
+ if(tec.dinastiaId){const propia=(p.tecnicasPropias||[]).find(t=>t.dinastiaId===tec.dinastiaId);
+  if(propia){let xp=partidoGrande064()?4:1;if(acierto)xp+=partidoGrande064()?4:2;
+   ganarExperienciaTecnicaDinastia060(p,propia,xp)}}}
+function registrarAciertoTecnica064(p,tec){if(!p||!tec||!tec.dinastiaId)return;
+ const propia=(p.tecnicasPropias||[]).find(t=>t.dinastiaId===tec.dinastiaId);
+ if(propia)ganarExperienciaTecnicaDinastia060(p,propia,partidoGrande064()?4:2)}
 function gastarPT(L,p,tec){const r=L.reg[p.pid];if(!r)return;r.pt=Math.max(0,(r.pt==null?100:r.pt)-(tec?tec.coste:30));r.tec=(r.tec||0)+1;registrarUsoTecnica(p,tec)}
 function gastarPTCombinada(L,p,companero,tec){
  gastarPT(L,p,tec);
@@ -23855,9 +23864,11 @@ function resolverTiroTecnica(P,L,R,tirador,asistente,portero,min,calidad,lineas,
  const r=rnd();
  if(r<pGol){
   if(gkTec)lineas.push('¡Ni '+nombreTec(gkTec)+' puede con eso!');
+  registrarAciertoTecnica064(tirador,tecTirador);
   gol(P,L,R,tirador,asistente,min,false,lineas);
  }else if(r<pGol+(1-pGol)*(gkTec?.72:.62)){
   if(portero)R.reg[portero.pid].par++;
+  registrarAciertoTecnica064(portero,gkTec);
   lineas.push(gkTec?'¡Y la ataja '+portero.n+'! La grada ruge con la parada.'
     :'🧤 ¡Lo para '+(portero?portero.n:'el portero')+'! '+tirador.n+' se lleva las manos a la cabeza.');
   eventoTecnica(P,min,lineas,'parada');
@@ -23910,11 +23921,13 @@ function dueloRegate(P,L,R,tirador,portero,defensor,min,calidad){
  const pSuperar=clamp(.60+(poderDuelo(L,tirador,tec)-poderDuelo(R,defensor,defTec))*.028-(defTec?.05:0),.32,.84);
  if(rnd()>=pSuperar){
   if(R.reg[defensor.pid])R.reg[defensor.pid].defAcc=(R.reg[defensor.pid].defAcc||0)+1;
+  registrarAciertoTecnica064(defensor,defTec);
   lineas.push(defTec?'¡'+defensor.n+' le roba el balón! Duelo ganado por la defensa.'
     :'¡'+defensor.n+' aguanta y le quita el balón a '+tirador.n+'!');
   eventoTecnica(P,min,lineas,'defensa');
   return;
  }
+ registrarAciertoTecnica064(tirador,tec);
  lineas.push('¡'+tirador.n+' se marcha y se planta ante '+(portero?portero.n:'el portero')+'…!');
  resolverTiroTecnica(P,L,R,tirador,asistente,portero,min,calidad,lineas,.37,tec);
 }
@@ -23927,6 +23940,7 @@ function dueloDefensa(P,L,R,tirador,portero,defensor,min,calidad,r){
  const pRobar=clamp(.46+(poderDuelo(R,defensor,tec)-poderDuelo(L,tirador))*.028+(comb?.05:0),.24,.72);
  if(rnd()<pRobar){
   if(R.reg[defensor.pid])R.reg[defensor.pid].defAcc=(R.reg[defensor.pid].defAcc||0)+1;
+  registrarAciertoTecnica064(defensor,tec);
   lineas.push('¡'+defensor.n+' corta la jugada con '+nombreTec(tec)+'! El '+R.e.short+' respira.');
   eventoTecnica(P,min,lineas,'defensa');
   return;
@@ -24384,8 +24398,8 @@ function calcularPuntosPartido(P){
   txt:'⭐ MVP del partido: '+P.mvp.n+' ('+(P.mvp.equipo===P.H.e.id?P.H.e.short:P.A.e.short)+')'+(P.mvpMotivo?' · '+P.mvpMotivo:'')+'.'});
 }
 function simularPartido(G,hid,aid,opts){
- const P=crearPartido(G,hid,aid,opts);P.enDirecto=false;
- while(!P.fin)pasoMinuto(P);
+ const P=crearPartido(G,hid,aid,opts);P.enDirecto=false;_partidoActual064=P;
+ while(!P.fin)pasoMinuto(P);_partidoActual064=null;
  return P;
 }
 
@@ -27304,7 +27318,7 @@ function nuevaTemporada(G,decisiones){
   p.sub25St=statsVacias();if(!p.sub25Hist)p.sub25Hist=statsVacias()});
  podarGuardado(G);archivarDifuntos(G);
  asegurarPuestosNuevos(G);asegurarPuestos055(G);mejorarInstalacionesIA(G);reiniciarVestuariosTemporada(G);devolverHijosOneClub(G);asegurarTopeCantera(G);
- cicloAgenciasAnual(G);cicloAgenciasVivas060(G);economiaTemporada060(G);iniciarCopaJuvenil060(G);torneoCanterasPretemporada060(G);promesasDirectivaIA(G);
+ cicloAgenciasAnual(G);cicloAgenciasVivas060(G);cicloCasa064(G);economiaTemporada060(G);iniciarCopaJuvenil060(G);torneoCanterasPretemporada060(G);promesasDirectivaIA(G);
  repararPlantillas(G);
  G.equipos.forEach(e=>asegurarCapitania(G,e,{}));sincronizarCapitanes(G);
  G.calendario=crearCalendario(G.equipos);G.copa=crearCopa(G); // calendario normal cada temporada
@@ -27588,10 +27602,18 @@ const CLAVES_CONTRATO=['sueldo','clausula','prima','bonus','rolPrometido'];
 function tecALista(t){
  if(!t||Array.isArray(t))return t;
  const flags=(t.principal?1:0)|(t.combinada?2:0);
+ const def=t.dinastiaId?buscarTecnicaDinastia060(t.dinastiaId):null;
  const l=[t.nombre,(t.nombreEs&&t.nombreEs!==t.nombre)?t.nombreEs:null,
   t.nombreEn||null,t.tipo,t.potencia,t.coste,t.fuente||null,flags,
-  t.companero==null?null:t.companero];
- while(l.length>7&&!l[l.length-1])l.pop();
+  t.companero==null?null:t.companero,
+  t.dinastiaId||null,t.escalaDinastia||null,
+  t.peldanoDinastia==null?null:t.peldanoDinastia,
+  t.peldanoInicialDinastia==null?null:t.peldanoInicialDinastia,
+  t.potenciaBaseDinastia==null?null:t.potenciaBaseDinastia,
+  t.costeBaseDinastia==null?null:t.costeBaseDinastia,
+  t.xpDinastia||0,t.usosDinastia||0,
+  def?null:(t.descripcionEs||null),def?null:(t.descripcionEn||null)];
+ while(l.length>7&&(l[l.length-1]==null||l[l.length-1]===''))l.pop();
  return l;
 }
 function listaATec(l){
@@ -27601,6 +27623,17 @@ function listaATec(l){
  if(l[6]!=null)t.fuente=l[6];
  if(l[7]&2)t.combinada=true;
  if(l[8]!=null)t.companero=l[8];
+ if(l[9]!=null)t.dinastiaId=l[9];
+ if(l[10]!=null)t.escalaDinastia=l[10];
+ if(l[11]!=null)t.peldanoDinastia=l[11];
+ if(l[12]!=null)t.peldanoInicialDinastia=l[12];
+ if(l[13]!=null)t.potenciaBaseDinastia=l[13];
+ if(l[14]!=null)t.costeBaseDinastia=l[14];
+ if(l[15]!=null)t.xpDinastia=l[15];
+ if(l[16]!=null)t.usosDinastia=l[16];
+ if(l[17]!=null)t.descripcionEs=l[17];
+ if(l[18]!=null)t.descripcionEn=l[18];
+ if(t.dinastiaId)normalizarTecnicaDinastia060(t,null,true);
  return t;
 }
 function histALista(hist){
@@ -27631,6 +27664,7 @@ function acortarFace(f){
  if(m)return 'R/'+m[1]+'.'+m[2]+'.'+m[3];
  m=f.match(/^caras\/t(\d+)_([ps])(\d+)\.webp$/);
  if(m)return 'C/'+m[1]+'.'+(m[2]==='s'?'s':'')+m[3];
+ if(f.indexOf('caras-dinastia/')===0)return 'D/'+f.slice(15);
  if(f.indexOf('caras-regen/')===0)return 'R/'+f.slice(12);
  if(f.indexOf('caras/')===0)return 'C/'+f.slice(6);
  return f;
@@ -27641,6 +27675,7 @@ function expandirFace(f){
  if(m)return 'caras-regen/t'+m[1]+'_p'+m[2]+'_g'+m[3]+'.webp';
  m=f.match(/^C\/(\d+)\.(s?)(\d+)$/);
  if(m)return 'caras/t'+m[1]+'_'+(m[2]?'s':'p')+m[3]+'.webp';
+ if(f.indexOf('D/')===0)return 'caras-dinastia/'+f.slice(2);
  if(f.indexOf('R/')===0)return 'caras-regen/'+f.slice(2);
  if(f.indexOf('C/')===0)return 'caras/'+f.slice(2);
  return f;
@@ -30042,16 +30077,26 @@ function historialJugadorHTML(p){
 function supertencicasHTML(p){
  const lista=tecnicasDe(p);
  const orden=['bloqueo','parada','regate','tiro'];
- let h='<h3>⚡ Supertécnicas '+btnAyuda('supertencicas')+'</h3>';
+ const tipoNom={tiro:L('Tiro','Shot'),regate:L('Regate','Dribble'),bloqueo:L('Bloqueo','Block'),parada:L('Parada','Save')};
+ let h='<h3>⚡ '+L('Supertécnicas','Special moves')+' '+btnAyuda('supertencicas')+'</h3>';
+ if(lista.some(t=>t.dinastiaId))h+='<p class="mut">'+explicacionEscaleraDinastia060()+'</p>';
  for(const tipo of orden){
   const del=lista.filter(t=>t.tipo===tipo);
   if(!del.length)continue;
-  h+='<p class="mut" style="margin:8px 0 2px"><b>'+TEC_TIPO_NOM[tipo]+'</b></p><table>';
+  h+='<p class="mut" style="margin:8px 0 2px"><b>'+tipoNom[tipo]+'</b></p><table>';
   for(const t of del){
-   h+='<tr><td>'+(t.principal?'⭐ <b>'+esc(nombreTec(t))+'</b> <span class="pill">Principal</span>':esc(nombreTec(t)))
-     +(t.combinada?' <span class="pill">🤝 Combinada</span>':'')
-     +(t.fuente==='completada'?' <span class="mut">('+L('de la liga','from the league')+')</span>':t.fuente==='asignada'?' <span class="mut">(asignada)</span>':t.fuente==='fundador'?' <span class="mut">('+L('heredada del fundador','inherited from the founder')+')</span>':t.fuente==='padre'?' <span class="mut">('+L('de su padre','from his father')+')</span>':t.fuente==='propia'?' <span class="mut">('+L('propia','his own')+')</span>':'')
-     +'</td><td class="num">Potencia '+t.potencia+'</td><td class="num">'+t.coste+' PT</td></tr>';
+   const nivel=t.dinastiaId?' <span class="pill">'+esc(etiquetaPeldanoDinastia060(t))+'</span>':'';
+   h+='<tr><td>'+(t.dinastiaId==='armagedon-celestial'?'👑 <b>'+esc(nombreTec(t))+'</b> <span class="pill">'+L('Técnica de dinastía','Dynasty move')+'</span>':t.principal?'⭐ <b>'+esc(nombreTec(t))+'</b> <span class="pill">'+L('Principal','Main')+'</span>':esc(nombreTec(t)))
+     +nivel
+     +(t.combinada?' <span class="pill">🤝 '+L('Combinada','Combined')+'</span>':'')
+     +(t.fuente==='completada'?' <span class="mut">('+L('de la liga','from the league')+')</span>':t.fuente==='asignada'?' <span class="mut">('+L('asignada','assigned')+')</span>':t.fuente==='fundador'?' <span class="mut">('+L('heredada del fundador','inherited from the founder')+')</span>':t.fuente==='padre'?' <span class="mut">('+L('de su padre','from his father')+')</span>':t.fuente==='propia'?' <span class="mut">('+L('propia','his own')+')</span>':'')
+     +'</td><td class="num">'+L('Potencia','Power')+' '+t.potencia+'</td><td class="num">'+t.coste+' PT</td></tr>';
+   if(t.dinastiaId){
+    const max=peldanoMaximoDinastia060(t),xp=t.xpDinastia||0;
+    const progreso=t.peldanoDinastia>=max?L('Peldaño máximo alcanzado.','Top rung reached.')
+     :L('Experiencia: ','Experience: ')+xp+'/'+UMBRALES_XP_DINASTIA[t.peldanoDinastia]+' '+L('para subir al siguiente peldaño (+2 potencia y +2 PT).','to climb to the next rung (+2 power and +2 TP).');
+    h+='<tr><td colspan="3" class="mut">'+esc(descripcionTecnicaDinastia060(t))+'<br>'+progreso+'</td></tr>';
+   }
   }
   h+='</table>';
  }
@@ -31228,8 +31273,10 @@ function elegirAgenciaPara(G,p,tipoForzado){
   const agPadre=agenciaTrabajoDe(G,padre)||agenciaDeJugador(G,padre);
   if(agPadre&&agenciaCompatiblePersona(p,agPadre)&&hash026('hijoag'+p.pid)%100<68)return agPadre;
  }
- let cands=G.agencias.filter(a=>a.tipo===tipo&&agenciaCompatiblePersona(p,a));
- if(!cands.length)cands=G.agencias.filter(a=>agenciaCompatiblePersona(p,a));
+ const elegible064=a=>!a.casaDinastia||clienteElegibleCasa064(G,
+  (G.dinastiasCreadas||[]).find(d=>d.id===a.casaDinastia),p);
+ let cands=G.agencias.filter(a=>a.tipo===tipo&&agenciaCompatiblePersona(p,a)&&elegible064(a));
+ if(!cands.length)cands=G.agencias.filter(a=>agenciaCompatiblePersona(p,a)&&elegible064(a));
  if(!cands.length)return null;
  cands.sort((a,b)=>(b.rep||50)-(a.rep||50)||a.id-b.id);
  return cands[hash026('agpick'+p.pid+'-'+tipo)%Math.min(cands.length,2)];
@@ -31238,8 +31285,13 @@ function asignarAgenciaJugador(G,p,opts){
  opts=opts||{};
  if(!p||p.esOculto||p.retirado||p.fallecido)return null;
  if(p.edad<16&&!opts.forzar)return null; // a los 14-15 manda la familia
+ const regCasa064=registroCasa064(G,p);
+ if(regCasa064&&regCasa064.agenciaId!=null){p.agenciaId=regCasa064.agenciaId;
+  sincronizarAgenteLegacy(G,p);return agenciaPorId(G,regCasa064.agenciaId)}
  const actual=agenciaDeJugador(G,p);
- if(actual&&!opts.cambiar&&agenciaCompatiblePersona(p,actual)){sincronizarAgenteLegacy(G,p);return actual}
+ if(actual&&actual.casaDinastia&&!clienteElegibleCasa064(G,
+   (G.dinastiasCreadas||[]).find(d=>d.id===actual.casaDinastia),p))p.agenciaId=null;
+ else if(actual&&!opts.cambiar&&agenciaCompatiblePersona(p,actual)){sincronizarAgenteLegacy(G,p);return actual}
  const ag=elegirAgenciaPara(G,p,opts.tipo);
  if(!ag)return null;
  const anterior=actual;
@@ -31323,7 +31375,9 @@ function migrar058(G){
 function comisionAgencia(G,p,base){
  const ag=agenciaDeJugador(G,p);
  if(!ag||!(base>0))return 0;
- return Math.round(base*AGENCIA_TIPOS[ag.tipo].comision*10)/10;
+ const tasa=ag.casaDinastia?(p.casaDinastia===ag.casaDinastia?0.02:0.12)
+  :AGENCIA_TIPOS[ag.tipo].comision;
+ return Math.round(base*tasa*10)/10;
 }
 function efectoAgenciaTxt(G,p,contexto){
  const ag=agenciaDeJugador(G,p);
@@ -32148,21 +32202,27 @@ function tecnicasRegen(padre,nuevaLinea,tecnicaFundadora,baseRegen){
  const usadas=new Set();const lista=[];
  const fundadora=tecnicaFundadora||padre.tecnicaFundadora||null;
  if(fundadora){
-  const c=Object.assign({},fundadora);
-  c.principal=true;c.fuente='fundador';delete c.companero;
-  c.potencia=clamp(c.potencia+ri(-3,2),62,104);
-  c.coste=clamp(Math.round(c.coste*(0.9+rnd()*.2)),12,60);
+  const c=fundadora.dinastiaId?heredarTecnicaDinastia060(fundadora,true,'fundador')
+   :Object.assign({},fundadora);
+  if(!fundadora.dinastiaId){
+   c.principal=true;c.fuente='fundador';delete c.companero;
+   c.potencia=clamp(c.potencia+ri(-3,2),62,104);
+   c.coste=clamp(Math.round(c.coste*(0.9+rnd()*.2)),12,60);
+  }
   lista.push(c);usadas.add(claveTecnica(c));
  }
  const usos=padre.tecUsos||{};
  const candidatas=tecnicasDe(padre).filter(t=>!usadas.has(claveTecnica(t)))
   .sort((a,b)=>((usos[claveTecnica(b)]||0)-(usos[claveTecnica(a)]||0))||(b.potencia-a.potencia));
  for(const t of candidatas.slice(0,2)){
-  const c=Object.assign({},t);
-  c.principal=false;c.fuente='padre';delete c.companero;
-  c.potencia=clamp(t.potencia+ri(-4,2),62,104);
-  c.coste=clamp(Math.round(t.coste*(0.85+rnd()*.3)),12,60);
-  if(c.combinada&&rnd()<.3)delete c.combinada;
+  const c=t.dinastiaId?heredarTecnicaDinastia060(t,false,'padre')
+   :Object.assign({},t);
+  if(!t.dinastiaId){
+   c.principal=false;c.fuente='padre';delete c.companero;
+   c.potencia=clamp(t.potencia+ri(-4,2),62,104);
+   c.coste=clamp(Math.round(t.coste*(0.85+rnd()*.3)),12,60);
+   if(c.combinada&&rnd()<.3)delete c.combinada;
+  }
   lista.push(c);usadas.add(claveTecnica(c));
  }
  const tipoLinea=nuevaLinea==='POR'?'parada':nuevaLinea==='DEF'?'bloqueo':nuevaLinea==='MED'?'regate':'tiro';
@@ -32210,7 +32270,9 @@ function crearRegen(G,padre,club){
  const pais=PAIS_EQUIPO[nacimiento.club]||'ES';
  const sexo=rnd()<.5?'chica':'chico';
  const nombrePropio=elegirNombreRegen(padre,club,pais,apellido,sexo);
- const caraElegida=elegirCaraRegen(G,padre,fundadorEquipo,fundadorCamiseta,caraGen,sexo);
+ const esCasa064=!!padre.casaDinastia;
+ const caraElegida=esCasa064?{face:caraHerederoCasa064(G,padre,sexo),variante:0}
+  :elegirCaraRegen(G,padre,fundadorEquipo,fundadorCamiseta,caraGen,sexo);
  const linea=sortearLineaRegen(padre.l,padre.fundadorLinea||padre.l);
  /* 0.5.2 (Manuel): media inicial del regen entre 78 los malos
     y 84 los muy buenos. El techo se mide contra lo mejor del
@@ -32263,14 +32325,30 @@ function crearRegen(G,padre,club){
   potencial:potencial,dorado:esCrack||potencial>=techoPadre+1,crack:esCrack||undefined,mediaMaxima:base,
   caraFiltro:null,caraDetalle:null,
   personalidad:pick(PERSONALIDADES),titulos:[],premiosInd:0};
- p.tecnicasPropias=tecnicasRegen(padre,linea,p.tecnicaFundadora,base);
+ const principalPadre=(padre.tecnicasPropias||[]).find(t=>t.principal&&t.dinastiaId);
+ if(esCasa064){
+  p.casaDinastia=padre.casaDinastia;p.dinastiaCreada=true;p.rasgoFamiliar='eclipse';
+  p.tecnicasPropias=tecnicasCasa064(G,linea,padre);
+  if(padre.parejaPid!=null)p.madrePid=padre.parejaPid;
+ }else p.tecnicasPropias=tecnicasRegen(padre,linea,principalPadre||p.tecnicaFundadora,base);
+ const principalHijo=p.tecnicasPropias.find(t=>t.principal);
+ if(principalHijo&&principalHijo.dinastiaId)p.tecnicaFundadora=Object.assign({},principalHijo);
  // combinada familiar garantizada: si ninguna heredada es combinada,
  // la principal del fundador lo es, para hacerla con su padre
- if(!p.tecnicasPropias.some(t=>t.combinada)){
+ if(!esCasa064&&!p.tecnicasPropias.some(t=>t.combinada)){
   const pr=p.tecnicasPropias.find(t=>t.principal)||p.tecnicasPropias[0];
   if(pr)pr.combinada=true;
  }
  agenteDe(p);
+ if(esCasa064){
+  const reg064=registroCasa064(G,p);
+  if(reg064&&reg064.agenciaId!=null)p.agenciaId=reg064.agenciaId;
+  if(p.madrePid!=null){const madre=jugadorPorId(G,p.madrePid);
+   if(madre){if(!madre.hijosPids)madre.hijosPids=[];
+    if(!madre.hijosPids.includes(p.pid))madre.hijosPids.push(p.pid);
+    if(!madre.nombresHijos)madre.nombresHijos=[];
+    if(!madre.nombresHijos.includes(nombrePropio))madre.nombresHijos.push(nombrePropio)}}
+ }
  inicializarJugador026(p,true);
  p.contratoDetalle.rolPrometido='promesa';
  if(!padre.hijosPids)padre.hijosPids=padre.hijoPid!=null?[padre.hijoPid]:[];
@@ -32466,7 +32544,7 @@ function hijosDe(p){return (p&&p.hijosPids&&p.hijosPids.length)?p.hijosPids:(p&&
    tiene: el primero como siempre (40% a los 34, 65% a los
    35-36) y los siguientes cada vez menos probables. */
 function probNacimientoRegen(p){
- if(!p||p.esOculto||p.fallecido||p.eterno)return 0;
+ if(!p||p.esOculto||p.fallecido||p.eterno||p.esFundadoraCasa)return 0;
  const n=hijosDe(p).length;
  if(n>=4)return 0;
  const e=p.edad;
@@ -34287,12 +34365,19 @@ function todosJugadoresPanteon(G){
  porPid.forEach(p=>{
   hijosDe(p).forEach(pid=>mete(p.pid,porPid.get(pid)));
   if(p.padrePid!=null)mete(p.padrePid,p);
+  if(p.madrePid!=null)mete(p.madrePid,p);
  });
  mete(21700,porPid.get(4001)); // Lucian, sobrino de Ray Dark
  hijosMap.forEach(lista=>lista.sort((a,b)=>((b.edad||0)-(a.edad||0))||a.pid-b.pid));
  return {porPid:porPid,ubicacion:ubicacion,hijosMap:hijosMap};
 }
 function raizRamaDe(p,porPid){
+ if(p.esFundadoraCasa&&p.parejaPid!=null){
+  const r=porPid?porPid.get(p.parejaPid):null;
+  return {pid:p.parejaPid,nombre:r?nombreCompleto(r):nombreCompleto(p)}}
+ if(p.casaDinastia&&p.fundadorPid!=null){
+  const r=porPid?porPid.get(p.fundadorPid):null;
+  if(r)return {pid:p.fundadorPid,nombre:nombreCompleto(r)}}
  // 0.5.2: ramas canon Evans/Blaze/Dark, cada raíz la suya
  if(typeof RAICES_CANON!=='undefined'&&RAICES_CANON.has(p.pid))
   return {pid:p.pid,nombre:nombreCompleto(p)};
@@ -35001,6 +35086,16 @@ function parentescoCanonHTML(clave){
 function dinastiaHTML(p){
  let hCanon=parentescoCanonHTML(p.pid);
  let h='';
+ if(p.parejaPid!=null){const pareja=jugadorPorId(G,p.parejaPid);
+  if(pareja)h+='<p>👑 <b>'+L('Pareja de:','Partner of:')+'</b> <span class="club-link" onclick="verJugador('+pareja.pid+')">'+esc(nombreCompleto(pareja))+'</span></p>'}
+ if(p.madrePid!=null){const madre=jugadorPorId(G,p.madrePid);
+  if(madre)h+='<p>👑 <b>'+L('Madre:','Mother:')+'</b> <span class="club-link" onclick="verJugador('+madre.pid+')">'+esc(nombreCompleto(madre))+'</span></p>'}
+ if(p.casaDinastia){const reg=registroCasa064(G,p);
+  if(reg){const jefe=jefeSangre064(G,reg.club);
+   h+='<p class="mut">👑 '+L('Casa ','House ')+esc(reg.apellido)+' · '
+    +L('club de la casa: ','house club: ')+esc(G.equipos[reg.club].short)
+    +(jefe&&jefe.pid===p.pid?' · 👑 '+L('jefe de la sangre','head of the blood'):'')+'</p>'}}
+
  if(p.esRegen&&p.padrePid!=null){
   const cadena=(p.cadena&&p.cadena.length?p.cadena:[{pid:p.padrePid,n:p.padreNombre||'',gen:(p.dinastia||2)-1}]);
   const padre=cadena[cadena.length-1];
@@ -36091,6 +36186,7 @@ function asegurar060(G){
 function migrar060(G){
  if(!G||!G.equipos)return G;
  asegurar060(G);
+ migrarCasa064(G);
  // cantera 120: nadie sale por migrar; solo se asegura estructura.
  // Copa juvenil de la temporada en curso si aún no existe.
  if(G.copaJuvenil.temporada!==G.temporada&&!(G.copaJuvenil.palmares||[]).some(x=>x.temporada===G.temporada))
@@ -36156,13 +36252,27 @@ function tiposAgenciaCompatibles060(a,b){
 function fusionarAgencias060(G,a,b,opts){
  opts=opts||{};asegurar060(G);
  if(!a||!b||a.id===b.id||a.activa===false||b.activa===false)return {ok:false,motivo:'inactiva'};
+ const casaAg=a.casaDinastia?a:(b.casaDinastia?b:null);
+ if(casaAg){
+  const otra=casaAg===a?b:a;
+  const clientesOtra=clientesAgencia(G,otra);
+  const elite=(otra.rep||0)>=70&&(otra.salud||50)>=60
+   &&['familiar','leal','cantera'].includes(otra.tipo)
+   &&clientesOtra.some(p=>p.media>=93);
+  if(!elite)return {ok:false,motivo:'la agencia de la casa solo se fusiona con una agencia élite'};
+  opts=Object.assign({},opts,{forzar:true,ganadoraCasa:casaAg});
+ }
  if(!opts.forzar&&!tiposAgenciaCompatibles060(a.tipo,b.tipo))return {ok:false,motivo:'incompatibles'};
  const clientesA=clientesAgencia(G,a),clientesB=clientesAgencia(G,b);
  if(!opts.forzar&&clientesA.length+clientesB.length>topeClientesAgencia060(G))return {ok:false,motivo:'tope'};
- const ganadora=(a.rep||50)>=(b.rep||50)?a:b,absorbida=ganadora===a?b:a;
+ const ganadora=opts.ganadoraCasa||((a.rep||50)>=(b.rep||50)?a:b),absorbida=ganadora===a?b:a;
  const clientesAbs=ganadora===a?clientesB:clientesA;
  // si el resultado sería leal, los rebeldes huyen antes de fusionar
- clientesAbs.slice().forEach(p=>moverClienteAgencia060(G,p,ganadora,'fusión de agencias','agency merger'));
+ clientesAbs.slice().forEach(p=>{
+  if(ganadora.casaDinastia&&!clienteElegibleCasa064(G,
+    (G.dinastiasCreadas||[]).find(d=>d.id===ganadora.casaDinastia),p)){
+   p.agenciaId=null;asignarAgenciaJugador(G,p,{cambiar:true});return}
+  moverClienteAgencia060(G,p,ganadora,'fusión de agencias','agency merger')});
  (absorbida.agentes||[]).slice().forEach(pid=>{
   const p=jugadorPorId(G,pid);if(!p)return;
   if(p.personalidad==='rebelde'&&ganadora.tipo==='leal'){
@@ -36317,7 +36427,7 @@ function cicloAgenciasVivas060(G,opts){
  opts=opts||{};asegurar060(G);
  const eventos=[];
  // sucesión por muerte/retiro del que dirige: puede partirse
- G.agencias.filter(a=>a.activa!==false).slice().forEach(ag=>{
+ G.agencias.filter(a=>a.activa!==false&&!a.casaDinastia).slice().forEach(ag=>{
   const dir=ag.dirigePid!=null?jugadorPorId(G,ag.dirigePid):null;
   if(dir&&(dir.fallecido||dir.agenteTrabajoId!==ag.id)){
    const motivo=dir.fallecido?'muerte':'retiro';
@@ -36330,14 +36440,14 @@ function cicloAgenciasVivas060(G,opts){
  let mapa=mapaClientesAgencia060(G);
  const tope=topeClientesAgencia060(G);
  // tamaño: ninguna lleva media liga
- G.agencias.filter(a=>a.activa!==false).slice().forEach(ag=>{
+ G.agencias.filter(a=>a.activa!==false&&!a.casaDinastia).slice().forEach(ag=>{
   const n=(mapa.get(ag.id)||[]).length;
   ag.salud=agenciaSalud060(G,ag,mapa.get(ag.id)||[]);
   if(n>tope){const r=dividirAgencia060(G,ag,'tamano',{});if(r.ok)eventos.push(r)}
  });
  mapa=mapaClientesAgencia060(G);
  // quiebra: salud hundida y pocos clientes/estrellas
- G.agencias.filter(a=>a.activa!==false).slice().forEach(ag=>{
+ G.agencias.filter(a=>a.activa!==false&&!a.casaDinastia).slice().forEach(ag=>{
   const clientes=mapa.get(ag.id)||[];
   ag.salud=agenciaSalud060(G,ag,clientes);
   if(ag.salud<24&&clientes.length<28&&(opts.forzar||rnd()<.55)){
@@ -36357,7 +36467,7 @@ function cicloAgenciasVivas060(G,opts){
  }
  // compra tiburón a familiar/cantera débil
  const tiburones=G.agencias.filter(a=>a.activa!==false&&a.tipo==='tiburon');
- const debiles=G.agencias.filter(a=>a.activa!==false&&['familiar','cantera'].includes(a.tipo)&&(a.salud||50)<42);
+ const debiles=G.agencias.filter(a=>a.activa!==false&&!a.casaDinastia&&['familiar','cantera'].includes(a.tipo)&&(a.salud||50)<42);
  if(tiburones.length&&debiles.length&&(opts.forzar||rnd()<.28)){
   const r=comprarAgencia060(G,tiburones[0],debiles[0],{});if(r.ok)eventos.push(r);
  }
@@ -36919,367 +37029,549 @@ function opcionesEdadMercado060(sel,exacta){
  return h;
 }
 
-/* --- Panel secreto: dinastía propia ---
+/* --- Panel secreto: dinastía propia Luz y Oscuridad ---
    Solo se llega desde el código secreto. Nada de esto se
    anuncia en diario, ayuda ni textos públicos. */
 let dinastiaBorrador=null;
-function linajesCara060(){
+function nuevoBorradorDinastia060(){
+ return {nombre:'',apellido:'',nombreFundadora:'',
+  club:(typeof G!=='undefined'&&G&&G.miEquipo>=0)?G.miEquipo:12,
+  edad:18,linea:'DEL',media:86,personalidad:'lider',hijos:2};
+}
+/* Catálogo exclusivo de la casa: 64 creadas + 3 de Manuel.
+   Ningún jugador fuera de la dinastía puede tenerlas. */
+const TECNICAS_DINASTIA060=[{"id": "luz-tiro-amanecer-oscuro", "nombre": "Amanecer oscuro", "nombreEn": "Dark Dawn", "tipo": "tiro", "potencia": 88, "pt": 30, "escala": "Nivel3", "desc": "El balón se tiñe de negro absoluto justo antes del golpeo, como si la noche se cerrara sobre él. Al salir disparado estalla en un amanecer dorado que se abre tras su estela, cegando al portero mientras el tiro atraviesa la luz.", "descEn": "The ball turns pitch black just before the strike, as if night had closed over it. As it rockets away it bursts into a golden dawn that spreads behind its trail, blinding the goalkeeper while the shot tears through the light."}, {"id": "luz-tiro-eclipse-del-linaje", "nombre": "Eclipse del linaje", "nombreEn": "Lineage Eclipse", "tipo": "tiro", "potencia": 92, "pt": 35, "escala": "G2", "desc": "La sombra de la casa se alza detrás del jugador y se proyecta sobre el balón, rodeándolo con el anillo brillante de un eclipse. El disparo parte envuelto en esa corona de luz y oscuridad, pesado como si llevara encima a todas las generaciones del linaje.", "descEn": "The shadow of the house rises behind the player and falls across the ball, surrounding it with the bright ring of an eclipse. The shot sets off wrapped in that crown of light and darkness, heavy as if it carried every generation of the lineage with it."}, {"id": "luz-tiro-sol-negro", "nombre": "Sol negro", "nombreEn": "Black Sun", "tipo": "tiro", "potencia": 94, "pt": 38, "escala": "G2", "desc": "Sobre el balón nace un sol oscuro que absorbe la luz del estadio y deja el campo sumido en penumbra. El tiro avanza como un astro muerto rodeado de un halo tenue, y todo lo que toca pierde brillo antes de que la red reciba el impacto.", "descEn": "A dark sun is born above the ball and absorbs the stadium light, plunging the pitch into gloom. The shot travels like a dead star ringed by a faint halo, and everything it touches loses its shine before the net takes the impact."}, {"id": "luz-tiro-luna-de-fuego", "nombre": "Luna de fuego", "nombreEn": "Fire Moon", "tipo": "tiro", "potencia": 89, "pt": 31, "escala": "Nº1", "desc": "El jugador eleva el balón y lo convierte en una luna roja envuelta en llamas que asciende sobre la defensa. Después cae de golpe hacia la portería, ardiendo como un astro que se desploma y no deja tiempo para reaccionar.", "descEn": "The player lifts the ball and turns it into a red moon wreathed in flames that rises above the defence. Then it drops suddenly towards goal, burning like a falling star and leaving no time to react."}, {"id": "luz-tiro-juicio-de-luz", "nombre": "Juicio de luz", "nombreEn": "Judgment of Light", "tipo": "tiro", "potencia": 91, "pt": 34, "escala": "G1", "desc": "Un rayo de luz desciende del cielo como una sentencia y se clava en el balón en el instante del golpeo. El tiro sigue la trayectoria del rayo hacia la portería, recto e implacable, como si el veredicto ya estuviera dictado.", "descEn": "A beam of light falls from the sky like a sentence and strikes the ball at the moment of the kick. The shot follows the beam towards goal, straight and relentless, as if the verdict had already been passed."}, {"id": "luz-tiro-sombra-ardiente", "nombre": "Sombra ardiente", "nombreEn": "Burning Shadow", "tipo": "tiro", "potencia": 87, "pt": 29, "escala": "Nivel2", "desc": "La sombra del jugador se separa de sus pies, se prende en llamas oscuras y se lanza sobre el balón. Es esa sombra ardiente la que empuja el tiro desde atrás, dándole una fuerza extra que el portero no ve venir.", "descEn": "The player's shadow breaks away from his feet, catches dark fire and hurls itself onto the ball. That burning shadow drives the shot from behind, giving it extra force the goalkeeper never sees coming."}, {"id": "luz-tiro-corona-del-eclipse", "nombre": "Corona del eclipse", "nombreEn": "Eclipse Crown", "tipo": "tiro", "potencia": 95, "pt": 40, "escala": "G2", "desc": "El balón se rodea de oscuridad total mientras una corona de luz arde alrededor de su borde, como en un eclipse perfecto. Al llegar a la portería la corona explota en un estallido de luz que rompe la defensa y arrastra el balón a la red.", "descEn": "The ball is wrapped in total darkness while a crown of light burns around its edge, like a perfect eclipse. On reaching goal the crown explodes in a burst of light that shatters the defence and drags the ball into the net."}, {"id": "luz-tiro-alba-prohibida", "nombre": "Alba prohibida", "nombreEn": "Forbidden Dawn", "tipo": "tiro", "potencia": 86, "pt": 28, "escala": "Nivel2", "desc": "Sin previo aviso, un amanecer imposible irrumpe en pleno partido y tiñe el campo de oro en un instante. El balón sale disparado con esa primera luz prohibida, tan rápido que el portero aún está deslumbrado cuando pasa junto a él.", "descEn": "Without warning, an impossible dawn breaks in the middle of the match and turns the pitch gold in an instant. The ball flies off with that forbidden first light, so fast that the goalkeeper is still dazzled as it passes him."}, {"id": "luz-tiro-trueno-blanco", "nombre": "Trueno blanco", "nombreEn": "White Thunder", "tipo": "tiro", "potencia": 90, "pt": 32, "escala": "Nº2", "desc": "El golpeo desata un trueno que retumba en todo el estadio y deja una estela blanca tras el balón. El tiro cruza el aire como un relámpago pálido, y el sonido llega cuando el balón ya está dentro.", "descEn": "The strike unleashes a thunderclap that echoes around the stadium and leaves a white trail behind the ball. The shot crosses the air like a pale bolt of lightning, and the sound arrives when the ball is already in."}, {"id": "luz-tiro-abismo-luminoso", "nombre": "Abismo luminoso", "nombreEn": "Luminous Abyss", "tipo": "tiro", "potencia": 93, "pt": 36, "escala": "G2", "desc": "Bajo el balón se abre un abismo de luz pura que parece tragárselo por un instante. Enseguida el abismo lo devuelve disparado hacia arriba y hacia la portería, con una fuerza que crece en vez de apagarse.", "descEn": "A chasm of pure light opens beneath the ball and seems to swallow it for an instant. The abyss then hurls it back upwards and towards goal, with a force that grows instead of fading."}, {"id": "luz-tiro-estrella-caida", "nombre": "Estrella caída", "nombreEn": "Fallen Star", "tipo": "tiro", "potencia": 85, "pt": 27, "escala": "Nivel1", "desc": "El balón sube como una estrella recién nacida, brilla un momento en lo alto y de pronto se apaga. Entonces cae ardiendo sobre la portería, trazando una estela de fuego que la defensa no puede seguir.", "descEn": "The ball rises like a newborn star, shines for a moment high above and suddenly goes out. Then it falls burning onto the goal, tracing a trail of fire the defence cannot follow."}, {"id": "luz-tiro-dia-sin-sol", "nombre": "Día sin sol", "nombreEn": "Sunless Day", "tipo": "tiro", "potencia": 90, "pt": 33, "escala": "Nº2", "desc": "El estadio entero se oscurece de golpe, como si el sol hubiera desaparecido en mitad del día. En esa negrura solo se distingue el balón, brillando débilmente mientras vuela hacia una portería que el portero ya no puede ver.", "descEn": "The whole stadium darkens at once, as if the sun had vanished in the middle of the day. In that blackness only the ball can be seen, glowing faintly as it flies towards a goal the goalkeeper can no longer see."}, {"id": "luz-tiro-noche-de-cristal", "nombre": "Noche de cristal", "nombreEn": "Crystal Night", "tipo": "tiro", "potencia": 84, "pt": 26, "escala": "Nivel1", "desc": "El balón se envuelve en un cristal oscuro y frágil, como una noche encerrada en vidrio. Al golpearlo, el cristal se rompe en mil fragmentos que empujan el tiro y llenan el aire de destellos negros.", "descEn": "The ball is wrapped in dark, fragile crystal, like a night sealed inside glass. When it is struck, the crystal shatters into a thousand fragments that drive the shot and fill the air with black flashes."}, {"id": "luz-tiro-lanza-del-amanecer", "nombre": "Lanza del amanecer", "nombreEn": "Dawn Lance", "tipo": "tiro", "potencia": 88, "pt": 30, "escala": "Nivel3", "desc": "El jugador carga el balón con la primera luz del día hasta convertirlo en la punta de una lanza dorada. El disparo sale recto y afilado hacia la portería, atravesando la defensa como si nada pudiera desviarlo.", "descEn": "The player charges the ball with the first light of day until it becomes the tip of a golden lance. The shot flies straight and sharp towards goal, piercing the defence as if nothing could deflect it."}, {"id": "luz-tiro-corazon-en-eclipse", "nombre": "Corazón en eclipse", "nombreEn": "Heart in Eclipse", "tipo": "tiro", "potencia": 92, "pt": 35, "escala": "G2", "desc": "Un corazón enorme late sobre el jugador, alternando luz y oscuridad con cada latido como un eclipse vivo. Esa energía baja hasta su pierna y se libera en el golpeo, y el balón sale latiendo con la misma fuerza.", "descEn": "A huge heart beats above the player, alternating light and darkness with every beat like a living eclipse. That energy runs down into his leg and is released in the strike, and the ball flies off pulsing with the same force."}, {"id": "luz-tiro-ultima-luz", "nombre": "Última luz", "nombreEn": "Last Light", "tipo": "tiro", "potencia": 96, "pt": 42, "escala": "G2", "desc": "El jugador guarda hasta el final la última luz que le queda y la libera de golpe en el disparo. El estallido ciega a todo el que mira hacia la portería, y cuando la vista vuelve el balón ya descansa en la red.", "descEn": "The player saves the last light he has until the very end and releases it all at once in the shot. The burst blinds everyone looking towards goal, and when their sight returns the ball is already resting in the net."}, {"id": "luz-tiro-rey-basilisco", "nombre": "Rey Basilisco", "nombreEn": "Basilisk King", "tipo": "tiro", "potencia": 90, "pt": 32, "escala": "Nº1", "desc": "Los dos jugadores crean rayos y una tormenta eléctrica a su alrededor: uno lanza el balón al aire mientras el otro sube con el balón y golpea de tacón hacia abajo con todas sus fuerzas, y el de abajo remata ese balón. La combinación hace los rayos más fuertes y de la tormenta nace el Rey Basilisco, que se abalanza sobre la portería con el disparo.", "descEn": "The two players create lightning and an electric storm around them: one launches the ball into the air while the other rises with it and heels it downwards with all his strength, and the one below volleys that ball. The combination makes the lightning stronger and from the storm the Basilisk King is born, lunging at the goal with the shot."}, {"id": "luz-tiro-armagedon-celestial", "nombre": "Armagedón Celestial", "nombreEn": "Celestial Armageddon", "tipo": "tiro", "potencia": 94, "pt": 38, "escala": "G1", "desc": "Un jugador de luz y uno de oscuridad pelean por el balón para marcar y ninguno de los dos cede, cada uno intentando hacer suyo el balón con su energía. Al final el balón sufre una transformación de energía positiva y negativa y se convierte en una espiral de luz y oscuridad que revienta la portería.", "descEn": "A player of light and a player of darkness fight over the ball to score and neither gives way, each trying to claim the ball with his own energy. In the end the ball undergoes a transformation of positive and negative energy and becomes a spiral of light and darkness that bursts through the goal.", "dinastia": true}, {"id": "luz-regate-paso-entre-mundos", "nombre": "Paso entre mundos", "nombreEn": "Step Between Worlds", "tipo": "regate", "potencia": 89, "pt": 30, "escala": "Nº1", "desc": "El jugador desaparece dentro de su propia sombra justo cuando el defensor se lanza a por él. Reaparece un instante después en un destello de luz al otro lado, con el balón controlado y el rival agarrando el aire.", "descEn": "The player vanishes into his own shadow just as the defender lunges for him. He reappears an instant later in a flash of light on the other side, ball under control and his opponent grasping at air."}, {"id": "luz-regate-espejo-de-sombra", "nombre": "Espejo de sombra", "nombreEn": "Shadow Mirror", "tipo": "regate", "potencia": 88, "pt": 29, "escala": "Nivel3", "desc": "Una copia oscura del jugador surge a su lado como un reflejo en un espejo de sombra y amaga hacia un lado. El defensor sigue al señuelo mientras el verdadero jugador se escapa por el otro con el balón.", "descEn": "A dark copy of the player rises beside him like a reflection in a shadow mirror and feints one way. The defender follows the decoy while the real player escapes the other way with the ball."}, {"id": "luz-regate-vals-del-eclipse", "nombre": "Vals del eclipse", "nombreEn": "Eclipse Waltz", "tipo": "regate", "potencia": 90, "pt": 31, "escala": "Nº2", "desc": "El jugador gira sobre sí mismo en un vals elegante, pasando de la luz a la sombra con cada vuelta. El balón baila pegado a sus pies y los defensores pierden el ritmo hasta quedar fuera de compás.", "descEn": "The player spins in an elegant waltz, passing from light to shadow with every turn. The ball dances glued to his feet and the defenders lose the rhythm until they are left out of step."}, {"id": "luz-regate-luz-invisible", "nombre": "Luz invisible", "nombreEn": "Invisible Light", "tipo": "regate", "potencia": 87, "pt": 28, "escala": "Nivel2", "desc": "Un destello de luz tan intenso que se vuelve invisible estalla frente al defensor y lo ciega por un instante. Cuando recupera la vista, el jugador ya ha pasado con el balón y solo queda el resplandor en sus ojos.", "descEn": "A flash of light so intense it becomes invisible bursts in front of the defender and blinds him for an instant. When his sight returns, the player is already past him with the ball and only the glare remains in his eyes."}, {"id": "luz-regate-sombra-danzante", "nombre": "Sombra danzante", "nombreEn": "Dancing Shadow", "tipo": "regate", "potencia": 86, "pt": 27, "escala": "Nivel2", "desc": "La sombra del jugador se adelanta y empieza a bailar sobre el césped antes de que él se mueva. El defensor sigue los pasos de la sombra, y cuando el jugador arranca de verdad ya va en la dirección contraria.", "descEn": "The player's shadow moves ahead and starts dancing across the grass before he moves at all. The defender follows the shadow's steps, and when the player truly sets off he is already going the other way."}, {"id": "luz-regate-puerta-del-alba", "nombre": "Puerta del alba", "nombreEn": "Dawn Gate", "tipo": "regate", "potencia": 85, "pt": 26, "escala": "Nivel1", "desc": "Una puerta de luz del amanecer se abre frente al jugador en mitad del campo. La atraviesa con el balón y aparece al otro lado de la línea defensiva, mientras la puerta se cierra tras él.", "descEn": "A gate of dawn light opens in front of the player in the middle of the pitch. He steps through it with the ball and emerges beyond the defensive line, while the gate closes behind him."}, {"id": "luz-regate-camino-de-noche", "nombre": "Camino de noche", "nombreEn": "Night Path", "tipo": "regate", "potencia": 88, "pt": 30, "escala": "Nivel3", "desc": "Un camino oscuro se dibuja sobre el césped, visible solo para el jugador que lo invoca. Lo recorre con el balón entre defensores que no entienden por dónde pasa, porque para ellos ese camino no existe.", "descEn": "A dark path is drawn across the grass, visible only to the player who summons it. He follows it with the ball between defenders who cannot understand where he is going, because for them that path does not exist."}, {"id": "luz-regate-reloj-de-luna", "nombre": "Reloj de luna", "nombreEn": "Moon Clock", "tipo": "regate", "potencia": 91, "pt": 33, "escala": "G1", "desc": "Un reloj de luna aparece sobre el jugador y sus agujas giran hasta doblar el tiempo a su alrededor. Todo se ralentiza para los demás mientras él pasa con el balón a velocidad normal, como si caminara entre estatuas.", "descEn": "A moon clock appears above the player and its hands turn until time bends around him. Everything slows down for the others while he passes with the ball at normal speed, as if walking between statues."}, {"id": "luz-regate-capa-de-amanecer", "nombre": "Capa de amanecer", "nombreEn": "Dawn Cloak", "tipo": "regate", "potencia": 84, "pt": 25, "escala": "Nivel1", "desc": "El jugador se envuelve en una capa hecha de luz del amanecer que ondea tras él al correr. Con un giro de la capa cambia de dirección de golpe y deja al defensor siguiendo el resplandor equivocado.", "descEn": "The player wraps himself in a cloak made of dawn light that billows behind him as he runs. With a swirl of the cloak he changes direction suddenly and leaves the defender chasing the wrong glow."}, {"id": "luz-regate-giro-oscuro", "nombre": "Giro oscuro", "nombreEn": "Dark Turn", "tipo": "regate", "potencia": 87, "pt": 28, "escala": "Nivel2", "desc": "El jugador gira dentro de su propia sombra, que se cierra sobre él como un remolino negro. Sale del giro por el lado contrario con el balón pegado al pie y el defensor todavía mirando donde estaba.", "descEn": "The player spins inside his own shadow, which closes over him like a black whirlpool. He comes out of the turn on the opposite side with the ball glued to his foot and the defender still looking where he was."}, {"id": "luz-regate-mariposa-de-luz", "nombre": "Mariposa de luz", "nombreEn": "Light Butterfly", "tipo": "regate", "potencia": 83, "pt": 24, "escala": "Nivel1", "desc": "Una mariposa de luz se posa un instante sobre el balón y luego vuela marcando el hueco exacto entre los defensores. El jugador sigue su vuelo con un toque suave y se cuela por donde nadie esperaba.", "descEn": "A butterfly of light rests for an instant on the ball and then flies off, marking the exact gap between the defenders. The player follows its flight with a soft touch and slips through where nobody expected."}, {"id": "luz-regate-eco-del-abismo", "nombre": "Eco del abismo", "nombreEn": "Abyss Echo", "tipo": "regate", "potencia": 90, "pt": 32, "escala": "Nº2", "desc": "El eco del abismo devuelve una imagen del jugador que corre hacia un lado como un señuelo perfecto. Mientras la defensa persigue ese eco, el jugador de verdad avanza por el otro lado con el balón.", "descEn": "The echo of the abyss sends back an image of the player running one way as a perfect decoy. While the defence chases that echo, the real player advances down the other side with the ball."}, {"id": "luz-regate-nombre-en-sombra", "nombre": "Nombre en sombra", "nombreEn": "Name in Shadow", "tipo": "regate", "potencia": 92, "pt": 34, "escala": "G2", "desc": "El nombre del jugador se apaga como una vela y su figura se funde con la sombra hasta volverse invisible. Reaparece ya superada la defensa, cuando su nombre vuelve a encenderse sobre el campo.", "descEn": "The player's name goes out like a candle and his figure melts into shadow until he becomes invisible. He reappears beyond the defence, when his name lights up again over the pitch."}, {"id": "luz-regate-viento-blanco", "nombre": "Viento blanco", "nombreEn": "White Wind", "tipo": "regate", "potencia": 85, "pt": 26, "escala": "Nivel1", "desc": "Un viento blanco sopla de repente entre las piernas del defensor y arrastra el balón con él. El jugador recoge el balón al otro lado sin haberlo tocado, dejando al rival mirando entre sus propios pies.", "descEn": "A white wind suddenly blows between the defender's legs and carries the ball with it. The player collects the ball on the other side without having touched it, leaving his opponent staring between his own feet."}, {"id": "luz-regate-corona-esquiva", "nombre": "Corona esquiva", "nombreEn": "Evasive Crown", "tipo": "regate", "potencia": 89, "pt": 30, "escala": "Nº1", "desc": "Una corona de eclipse se forma sobre el jugador y gira a su alrededor como un escudo de luz y oscuridad. Cuando el defensor entra, la corona desvía su entrada y el jugador se escapa limpio con el balón.", "descEn": "An eclipse crown forms above the player and spins around him like a shield of light and darkness. When the defender tackles, the crown deflects his challenge and the player escapes cleanly with the ball."}, {"id": "luz-regate-entre-luz-y-nada", "nombre": "Entre luz y nada", "nombreEn": "Between Light and Nothing", "tipo": "regate", "potencia": 94, "pt": 37, "escala": "G2", "desc": "El jugador se desliza por el filo imposible que separa la luz del vacío, donde nadie puede seguirle. Pasa entre la luz y la nada con el balón y emerge al otro lado como si la defensa nunca hubiera estado allí.", "descEn": "The player slips along the impossible edge that separates light from the void, where nobody can follow him. He passes between light and nothing with the ball and emerges on the other side as if the defence had never been there."}, {"id": "luz-bloqueo-muro-del-eclipse", "nombre": "Muro del eclipse", "nombreEn": "Eclipse Wall", "tipo": "bloqueo", "potencia": 91, "pt": 33, "escala": "G1", "desc": "Un muro mitad luz y mitad oscuridad se alza frente al atacante, dividido por la línea exacta de un eclipse. El balón choca contra esa frontera imposible y queda detenido, sin poder cruzar a ningún lado.", "descEn": "A wall half light and half darkness rises in front of the attacker, split by the exact line of an eclipse. The ball crashes into that impossible frontier and is stopped dead, unable to cross either way."}, {"id": "luz-bloqueo-escudo-de-amanecer", "nombre": "Escudo de amanecer", "nombreEn": "Dawn Shield", "tipo": "bloqueo", "potencia": 89, "pt": 30, "escala": "Nº1", "desc": "Un escudo dorado de luz del amanecer se despliega ante el defensor y cubre todo su frente. El ataque se estrella contra ese resplandor y el balón sale rechazado lejos del peligro.", "descEn": "A golden shield of dawn light unfolds before the defender and covers his whole front. The attack crashes into that radiance and the ball is repelled far from danger."}, {"id": "luz-bloqueo-raices-de-sombra", "nombre": "Raíces de sombra", "nombreEn": "Shadow Roots", "tipo": "bloqueo", "potencia": 88, "pt": 29, "escala": "Nivel3", "desc": "Raíces oscuras brotan del suelo y agarran el balón y las piernas del rival al mismo tiempo. El atacante queda enredado en esa maraña de sombra mientras el defensor se lleva el balón con calma.", "descEn": "Dark roots burst from the ground and grab the ball and the opponent's legs at the same time. The attacker is tangled in that web of shadow while the defender calmly takes the ball away."}, {"id": "luz-bloqueo-puerta-de-luz", "nombre": "Puerta de luz", "nombreEn": "Light Gate", "tipo": "bloqueo", "potencia": 87, "pt": 28, "escala": "Nivel2", "desc": "Una puerta de luz se cierra de golpe justo ante el atacante, cortándole el camino en seco. El balón rebota contra la puerta cerrada y el defensor lo recoge antes de que el rival reaccione.", "descEn": "A gate of light slams shut right in front of the attacker, cutting off his path dead. The ball rebounds off the closed gate and the defender collects it before his opponent can react."}, {"id": "luz-bloqueo-circulo-oscuro", "nombre": "Círculo oscuro", "nombreEn": "Dark Circle", "tipo": "bloqueo", "potencia": 90, "pt": 31, "escala": "Nº2", "desc": "Un círculo negro se abre bajo el balón y empieza a drenar su fuerza y su velocidad. El ataque se apaga dentro del círculo hasta quedar muerto a los pies del defensor.", "descEn": "A black circle opens beneath the ball and begins to drain its force and speed. The attack dies inside the circle until it lies dead at the defender's feet."}, {"id": "luz-bloqueo-torre-de-luna", "nombre": "Torre de luna", "nombreEn": "Moon Tower", "tipo": "bloqueo", "potencia": 86, "pt": 27, "escala": "Nivel2", "desc": "Una torre de luz de luna se levanta sobre el defensor y lo convierte en una fortaleza inamovible. El atacante choca contra esa torre y el balón queda detenido a su sombra.", "descEn": "A tower of moonlight rises over the defender and turns him into an immovable fortress. The attacker crashes into that tower and the ball is stopped in its shadow."}, {"id": "luz-bloqueo-cadena-del-alba", "nombre": "Cadena del alba", "nombreEn": "Dawn Chain", "tipo": "bloqueo", "potencia": 89, "pt": 30, "escala": "Nº1", "desc": "Cadenas doradas de luz del alba salen disparadas y clavan el balón contra el suelo. El atacante tira de él en vano, porque las cadenas solo se sueltan cuando el defensor ya lo tiene asegurado.", "descEn": "Golden chains of dawn light shoot out and pin the ball to the ground. The attacker pulls at it in vain, because the chains only release when the defender already has it secured."}, {"id": "luz-bloqueo-monte-sin-sol", "nombre": "Monte sin sol", "nombreEn": "Sunless Mount", "tipo": "bloqueo", "potencia": 88, "pt": 29, "escala": "Nivel3", "desc": "El cuerpo del defensor se vuelve una montaña oscura sobre la que nunca sale el sol, plantada en mitad del camino. El atacante se estrella contra esa ladera imposible y pierde el balón en el choque.", "descEn": "The defender's body becomes a dark mountain over which the sun never rises, planted in the middle of the path. The attacker crashes into that impossible slope and loses the ball in the collision."}, {"id": "luz-bloqueo-sello-del-eclipse", "nombre": "Sello del eclipse", "nombreEn": "Eclipse Seal", "tipo": "bloqueo", "potencia": 93, "pt": 36, "escala": "G2", "desc": "El sello del eclipse se graba en el aire y encierra al rival dentro de un anillo de luz y oscuridad. Sellado y sin salida, el atacante solo puede mirar cómo el defensor le roba el balón.", "descEn": "The eclipse seal is carved into the air and locks the opponent inside a ring of light and darkness. Sealed in with no way out, the attacker can only watch as the defender steals the ball from him."}, {"id": "luz-bloqueo-barrera-blanca", "nombre": "Barrera blanca", "nombreEn": "White Barrier", "tipo": "bloqueo", "potencia": 87, "pt": 28, "escala": "Nivel2", "desc": "Una barrera de luz blanca se extiende de lado a lado frente al defensor, brillante y sólida. Ningún pase ni regate la atraviesa, y el balón rebota siempre hacia el lado del atacante.", "descEn": "A barrier of white light stretches from side to side in front of the defender, bright and solid. No pass or dribble gets through it, and the ball always rebounds back to the attacker's side."}, {"id": "luz-bloqueo-garra-de-noche", "nombre": "Garra de noche", "nombreEn": "Night Claw", "tipo": "bloqueo", "potencia": 85, "pt": 26, "escala": "Nivel1", "desc": "Una garra oscura surge desde el suelo y se cierra sobre el balón justo cuando el rival va a tocarlo. La garra lo arrastra hacia el defensor y desaparece en la tierra con su presa asegurada.", "descEn": "A dark claw rises from the ground and closes over the ball just as the opponent is about to touch it. The claw drags it towards the defender and vanishes into the earth with its prey secured."}, {"id": "luz-bloqueo-trono-en-sombra", "nombre": "Trono en sombra", "nombreEn": "Throne in Shadow", "tipo": "bloqueo", "potencia": 90, "pt": 32, "escala": "Nº2", "desc": "Un trono oscuro se alza tras el defensor y su presencia mantiene al rival lejos, como si no pudiera acercarse a un rey. El atacante se detiene ante ese trono en sombra y el balón queda a merced del defensor.", "descEn": "A dark throne rises behind the defender and its presence keeps the opponent at a distance, as if he could not approach a king. The attacker halts before that throne in shadow and the ball is left at the defender's mercy."}, {"id": "luz-bloqueo-velo-de-luz", "nombre": "Velo de luz", "nombreEn": "Veil of Light", "tipo": "bloqueo", "potencia": 88, "pt": 29, "escala": "Nivel3", "desc": "Un velo de luz cegadora cae sobre el atacante y le borra el campo de la vista por un instante. En ese momento el defensor intercepta el balón sin que el rival llegue a ver la mano que se lo quita.", "descEn": "A veil of blinding light falls over the attacker and wipes the pitch from his sight for an instant. In that moment the defender intercepts the ball without his opponent ever seeing the hand that takes it."}, {"id": "luz-bloqueo-guardian-del-abismo", "nombre": "Guardián del abismo", "nombreEn": "Guardian of the Abyss", "tipo": "bloqueo", "potencia": 94, "pt": 38, "escala": "G2", "desc": "El guardián del abismo emerge de la oscuridad y cierra el camino con su enorme figura. El atacante no encuentra hueco por ningún lado y el balón termina en poder del defensor.", "descEn": "The guardian of the abyss emerges from the darkness and blocks the path with its enormous figure. The attacker finds no gap anywhere and the ball ends up in the defender's possession."}, {"id": "luz-bloqueo-raiz-luminosa", "nombre": "Raíz luminosa", "nombreEn": "Luminous Root", "tipo": "bloqueo", "potencia": 84, "pt": 25, "escala": "Nivel1", "desc": "Raíces de luz brotan del césped y se enredan alrededor del balón y de los pies del rival. El atacante queda atrapado en ese brillo enredado mientras el defensor despeja el peligro.", "descEn": "Roots of light sprout from the grass and tangle around the ball and the opponent's feet. The attacker is caught in that glowing tangle while the defender clears the danger."}, {"id": "luz-bloqueo-ultima-muralla-oscura", "nombre": "Última muralla oscura", "nombreEn": "Last Dark Wall", "tipo": "bloqueo", "potencia": 95, "pt": 39, "escala": "G2", "desc": "La última muralla oscura se levanta como la defensa final del linaje, negra y sin una sola grieta. Nadie pasa a través de ella: el ataque entero se estrella y muere contra su piedra de sombra.", "descEn": "The last dark wall rises as the lineage's final defence, black and without a single crack. Nobody gets through it: the whole attack crashes and dies against its stone of shadow."}, {"id": "luz-parada-manos-del-eclipse", "nombre": "Manos del eclipse", "nombreEn": "Eclipse Hands", "tipo": "parada", "potencia": 92, "pt": 34, "escala": "G2", "desc": "Dos manos enormes, una de luz y otra de oscuridad, surgen a ambos lados del portero y se cierran sobre el tiro. El balón queda atrapado entre ambas, en el punto exacto donde la luz y la sombra se tocan.", "descEn": "Two enormous hands, one of light and one of darkness, rise on either side of the goalkeeper and close over the shot. The ball is trapped between them, at the exact point where light and shadow meet."}, {"id": "luz-parada-puerta-del-amanecer", "nombre": "Puerta del amanecer", "nombreEn": "Gate of the Dawn", "tipo": "parada", "potencia": 89, "pt": 30, "escala": "Nº1", "desc": "Una puerta dorada del amanecer se cierra frente a la portería justo cuando llega el disparo. El balón choca contra la puerta y cae muerto, mientras la luz se filtra por sus rendijas.", "descEn": "A golden gate of the dawn closes in front of the goal just as the shot arrives. The ball crashes into the gate and drops dead, while light seeps through its cracks."}, {"id": "luz-parada-corazon-de-sombra", "nombre": "Corazón de sombra", "nombreEn": "Shadow Heart", "tipo": "parada", "potencia": 91, "pt": 33, "escala": "G1", "desc": "Un corazón oscuro late en el pecho del portero y absorbe toda la fuerza del disparo al tocarlo. El tiro se apaga contra ese latido de sombra y el balón queda manso entre sus manos.", "descEn": "A dark heart beats in the goalkeeper's chest and absorbs all the force of the shot on contact. The strike dies against that heartbeat of shadow and the ball rests meekly in his hands."}, {"id": "luz-parada-red-de-luna", "nombre": "Red de luna", "nombreEn": "Moon Net", "tipo": "parada", "potencia": 87, "pt": 28, "escala": "Nivel2", "desc": "Una red tejida con luz de luna se extiende por toda la portería y atrapa el disparo en su malla brillante. El balón queda colgando en la red lunar, incapaz de llegar a la red de verdad.", "descEn": "A net woven from moonlight stretches across the whole goal and catches the shot in its shining mesh. The ball hangs in the lunar net, unable to reach the real net."}, {"id": "luz-parada-juramento-de-luz", "nombre": "Juramento de luz", "nombreEn": "Oath of Light", "tipo": "parada", "potencia": 90, "pt": 31, "escala": "Nº2", "desc": "El portero pronuncia un juramento y la luz responde envolviendo la portería en un resplandor protector. El disparo se detiene contra esa promesa luminosa, como si romperla fuera imposible.", "descEn": "The goalkeeper speaks an oath and the light answers by wrapping the goal in a protective glow. The shot stops against that luminous promise, as if breaking it were impossible."}, {"id": "luz-parada-luna-en-las-manos", "nombre": "Luna en las manos", "nombreEn": "Moon in the Hands", "tipo": "parada", "potencia": 88, "pt": 29, "escala": "Nivel3", "desc": "El portero atrapa el balón como quien sostiene una luna entre las manos, y el balón brilla con luz lunar al quedar sujeto. Lo baja con calma, convertido en un astro pequeño y dócil.", "descEn": "The goalkeeper catches the ball like someone holding a moon in his hands, and the ball shines with lunar light once held. He brings it down calmly, turned into a small, docile star."}, {"id": "luz-parada-muro-invisible-oscuro", "nombre": "Muro invisible oscuro", "nombreEn": "Invisible Dark Wall", "tipo": "parada", "potencia": 93, "pt": 36, "escala": "G2", "desc": "Un muro de oscuridad invisible se levanta frente a la portería sin que el delantero lo perciba. El disparo se estrella contra la nada aparente y cae al suelo, ante la incredulidad de quien tiró.", "descEn": "An invisible wall of darkness rises in front of the goal without the striker noticing it. The shot crashes into apparent nothing and drops to the ground, to the disbelief of the player who struck it."}, {"id": "luz-parada-rio-de-noche", "nombre": "Río de noche", "nombreEn": "Night River", "tipo": "parada", "potencia": 86, "pt": 27, "escala": "Nivel2", "desc": "Un río oscuro atraviesa la portería fluyendo de poste a poste como agua de medianoche. La corriente se lleva el tiro lejos de la línea y lo deja varado donde ya no hace daño.", "descEn": "A dark river crosses the goal, flowing from post to post like midnight water. The current carries the shot away from the line and leaves it stranded where it can do no harm."}, {"id": "luz-parada-escudo-del-alba", "nombre": "Escudo del alba", "nombreEn": "Shield of Dawn", "tipo": "parada", "potencia": 91, "pt": 33, "escala": "G1", "desc": "Un escudo dorado del alba se despliega ante el portero y cubre la portería de lado a lado. El disparo rebota contra su superficie brillante y sale despedido lejos del área.", "descEn": "A golden shield of dawn unfolds before the goalkeeper and covers the goal from side to side. The shot rebounds off its shining surface and flies far away from the area."}, {"id": "luz-parada-vuelo-blanco", "nombre": "Vuelo blanco", "nombreEn": "White Flight", "tipo": "parada", "potencia": 85, "pt": 26, "escala": "Nivel1", "desc": "El portero se lanza en un vuelo con una larga estela blanca tras él, cruzando la portería de un lado a otro. Alcanza el balón en el último instante y lo desvía con la punta de los dedos.", "descEn": "The goalkeeper launches into a flight with a long white trail behind him, crossing the goal from one side to the other. He reaches the ball at the last instant and tips it away with his fingertips."}, {"id": "luz-parada-cadena-de-sombra", "nombre": "Cadena de sombra", "nombreEn": "Shadow Chain", "tipo": "parada", "potencia": 89, "pt": 30, "escala": "Nº1", "desc": "Cadenas oscuras salen de la sombra del portero y sujetan el balón en pleno vuelo. El disparo queda colgando de las cadenas, detenido antes de cruzar la línea, y el portero lo recoge sin esfuerzo.", "descEn": "Dark chains shoot from the goalkeeper's shadow and hold the ball in mid-flight. The shot hangs from the chains, stopped before crossing the line, and the goalkeeper collects it effortlessly."}, {"id": "luz-parada-guardian-del-eclipse", "nombre": "Guardián del eclipse", "nombreEn": "Eclipse Guardian", "tipo": "parada", "potencia": 92, "pt": 34, "escala": "G2", "desc": "El guardián del eclipse se planta frente a la portería y la cierra con su figura de luz y oscuridad. El delantero dispara contra ese guardián y el balón no encuentra ni un resquicio por donde pasar.", "descEn": "The eclipse guardian plants itself in front of the goal and closes it off with its figure of light and darkness. The striker shoots at that guardian and the ball finds not a single crack to pass through."}, {"id": "luz-parada-eco-de-la-luna", "nombre": "Eco de la luna", "nombreEn": "Moon Echo", "tipo": "parada", "potencia": 84, "pt": 25, "escala": "Nivel1", "desc": "El eco de la luna devuelve el disparo cambiado de trayectoria, como si la luna hubiera respondido al tiro. El balón se desvía en el aire y se marcha fuera, lejos de donde apuntaba.", "descEn": "The echo of the moon sends the shot back with its trajectory changed, as if the moon had answered the strike. The ball veers in the air and goes wide, far from where it was aimed."}, {"id": "luz-parada-sello-de-luz", "nombre": "Sello de luz", "nombreEn": "Seal of Light", "tipo": "parada", "potencia": 94, "pt": 38, "escala": "G2", "desc": "Un sello de luz se graba sobre la portería entera y la deja cerrada como una puerta sellada. El disparo choca contra el sello y cae rechazado, porque nada puede entrar en una portería sellada.", "descEn": "A seal of light is carved over the whole goal and leaves it closed like a sealed door. The shot crashes into the seal and drops away rejected, because nothing can enter a sealed goal."}, {"id": "luz-parada-mano-del-abismo", "nombre": "Mano del abismo", "nombreEn": "Hand of the Abyss", "tipo": "parada", "potencia": 93, "pt": 36, "escala": "G2", "desc": "Una mano gigante surge del abismo frente a la portería y se abre ante el disparo. La mano traga el tiro entero y se cierra sobre él, llevándoselo a la oscuridad de donde vino.", "descEn": "A giant hand rises from the abyss in front of the goal and opens before the shot. The hand swallows the whole strike and closes over it, carrying it back into the darkness it came from."}, {"id": "luz-parada-ultima-luz", "nombre": "Última luz", "nombreEn": "Last Light", "tipo": "parada", "potencia": 96, "pt": 42, "escala": "G2", "desc": "El portero libera su última luz en la parada imposible, la que ya nadie esperaba que pudiera hacer. El estallido detiene el disparo en seco y, cuando la luz se apaga, el balón está seguro entre sus manos.", "descEn": "The goalkeeper releases his last light in the impossible save, the one nobody expected him to make any more. The burst stops the shot dead and, when the light fades, the ball is safe in his hands."}, {"id": "luz-parada-ojo-del-verdugo", "nombre": "Ojo del Verdugo", "nombreEn": "Executioner's Eye", "tipo": "parada", "potencia": 92, "pt": 34, "escala": "G1", "desc": "El portero mira el balón con energía maldita y un ojo maligno surge tras él, detiene el balón y lo deja en trance, en tiempo muerto, flotando quieto en el aire envuelto en energía maldita. Después el portero se acerca y lo atrapa con calma, como si el disparo nunca hubiera existido.", "descEn": "The goalkeeper stares at the ball with cursed energy and an evil eye rises behind him, stops the ball and leaves it in a trance, in dead time, floating still in the air wrapped in cursed energy. Then the goalkeeper steps up and catches it calmly, as if the shot had never existed."}].map(x=>({id:/basilisco/.test(x.id)?'rey-basilisco':/armaged/.test(x.id)?'armagedon-celestial':/verdugo/.test(x.id)?'ojo-del-verdugo':x.id,nombre:x.nombre,nombreEs:x.nombre,
+ nombreEn:x.nombreEn,tipo:x.tipo,potencia:x.potencia,coste:x.pt,escala:x.escala,
+ descripcionEs:x.desc,descripcionEn:x.descEn,
+ combinada:/basilisco|armaged/i.test(x.id),
+ dinastia:/armaged/i.test(x.id)}));
+const UMBRALES_XP_DINASTIA=[5,8,12,18,25,50,70,100,150];
+function peldanoInicialDinastia060(def){
+ if(!def)return 0;
+ const e=String(def.escala||'');
+ if(e==='Nivel1')return 0;if(e==='Nivel2')return 1;if(e==='Nivel3')return 2;
+ if(e==='Nº1')return 3;if(e==='Nº2'||e==='G1')return 4;
+ if(e==='Nº3'||e==='G2')return 5;if(e==='Nº4'||e==='G3')return 6;
+ if(e==='Nº5'||e==='G4')return 7;if(e==='Δ'||e==='G5')return 8;
+ return 0;
+}
+function peldanoMinimoDinastia060(t){
+ return t&&t.peldanoInicialDinastia!=null?t.peldanoInicialDinastia
+  :peldanoInicialDinastia060(buscarTecnicaDinastia060(t&&t.dinastiaId));
+}
+function peldanoMaximoDinastia060(t){
+ return t&&t.dinastiaId==='rey-basilisco'?8:9;
+}
+function etiquetaPeldanoDinastia060(t){
+ const i=clamp(t&&t.peldanoDinastia!=null?t.peldanoDinastia:peldanoMinimoDinastia060(t),0,9);
+ const en=IDIOMA==='en';
+ const def=buscarTecnicaDinastia060(t&&t.dinastiaId);
+ const escala=def?String(def.escala||''):'';
+ if(i>=9)return '♾️';
+ if(escala.charAt(0)==='G')return 'G'+(i-3);
+ if(t&&t.dinastiaId==='rey-basilisco')return i>=8?'Δ':(en?'No.':'Nº')+(i-2);
+ return [(en?'Level 1':'Nivel 1'),(en?'Level 2':'Nivel 2'),(en?'Level 3':'Nivel 3'),
+  (en?'No.1':'Nº1'),(en?'No.2':'Nº2'),(en?'No.3 · G2':'Nº3 · G2'),
+  (en?'No.4 · G3':'Nº4 · G3'),(en?'No.5 · G4':'Nº5 · G4'),'Δ · G5'][i];
+}
+function explicacionEscaleraDinastia060(){
+ return L('Escalera de fuerza, de débil a fuerte: Nivel 1 < Nivel 2 < Nivel 3 < Nº1 < Nº2 < Nº3 = G2 < Nº4 = G3 < Nº5 = G4 < Δ = G5 < ♾️. Cada uso en partido da 1 de experiencia, acertar da +2 y en derbi, Copa o final +1 más (Sangre de eclipse: el doble en esos partidos). Al llenar la barra sube un peldaño: +2 potencia y +2 PT.',
+  'Strength ladder, weak to strong: Level 1 < Level 2 < Level 3 < No.1 < No.2 < No.3 = G2 < No.4 = G3 < No.5 = G4 < Δ = G5 < ♾️. Each match use gives 1 experience, success +2 and a derby, Cup or final +1 more (Eclipse Blood: double in those matches). Filling the bar climbs one rung: +2 power and +2 TP.');
+}
+function descripcionTecnicaDinastia060(t){
+ if(!t)return '';
+ const def=buscarTecnicaDinastia060(t.dinastiaId);
+ if(IDIOMA==='en')return (def&&def.descripcionEn)||t.descripcionEn||'';
+ return (def&&def.descripcionEs)||t.descripcionEs||'';
+}
+function buscarTecnicaDinastia060(idONombre){
+ if(!idONombre)return null;
+ const q=normTxt(String(idONombre).replace(/\s+(Nivel|Level|Nº|No\.|nº|G)\s*\d+.*$/i,'').replace(/\s+(Δ|♾️).*$/,''));
+ return TECNICAS_DINASTIA060.find(t=>t.id===idONombre||normTxt(t.nombre)===q||normTxt(t.nombreEn)===q)||null;
+}
+function recalcularTecnicaDinastia060(t){
+ if(!t||!t.dinastiaId)return t;
+ const def=buscarTecnicaDinastia060(t.dinastiaId);if(!def)return t;
+ const ini=peldanoInicialDinastia060(def);
+ t.peldanoInicialDinastia=ini;
+ t.peldanoDinastia=clamp(t.peldanoDinastia==null?ini:t.peldanoDinastia,ini,peldanoMaximoDinastia060(t));
+ const subida=t.peldanoDinastia-ini;
+ t.potencia=def.potencia+2*subida;t.coste=def.coste+2*subida;
+ t.potenciaBaseDinastia=def.potencia;t.costeBaseDinastia=def.coste;
+ t.nombre=def.nombre;t.nombreEs=def.nombre;t.nombreEn=def.nombreEn;t.tipo=def.tipo;
+ if(def.combinada)t.combinada=true;
+ if(t.peldanoDinastia>=peldanoMaximoDinastia060(t))t.xpDinastia=0;
+ return t;
+}
+function crearTecnicaDinastia060(def,principal,fuente){
+ const ini=peldanoInicialDinastia060(def);
+ const t={nombre:def.nombre,nombreEs:def.nombre,nombreEn:def.nombreEn,tipo:def.tipo,
+  potencia:def.potencia,coste:def.coste,principal:!!principal,fuente:fuente||'propia',
+  dinastiaId:def.id,escalaDinastia:def.escala,peldanoDinastia:ini,peldanoInicialDinastia:ini,
+  potenciaBaseDinastia:def.potencia,costeBaseDinastia:def.coste,xpDinastia:0,usosDinastia:0};
+ if(def.combinada)t.combinada=true;
+ return recalcularTecnicaDinastia060(t);
+}
+function normalizarTecnicaDinastia060(t,persona,forzar){
+ if(!t||typeof t!=='object')return t;
+ const def=buscarTecnicaDinastia060(t.dinastiaId||t.nombreEs||t.nombre);
+ if(!def)return t;
+ const principal=!!t.principal,fuente=t.fuente;
+ const peldano=t.peldanoDinastia,xp=t.xpDinastia,usos=t.usosDinastia;
+ Object.assign(t,crearTecnicaDinastia060(def,principal,fuente));
+ if(peldano!=null)t.peldanoDinastia=peldano;
+ if(xp!=null)t.xpDinastia=xp;
+ if(usos!=null)t.usosDinastia=usos;
+ return recalcularTecnicaDinastia060(t);
+}
+function ganarExperienciaTecnicaDinastia060(p,t,cantidad){
+ if(!t||!t.dinastiaId)return 0;
+ normalizarTecnicaDinastia060(t,p,true);
+ t.usosDinastia=(t.usosDinastia||0)+1;
+ t.xpDinastia=(t.xpDinastia||0)+(cantidad||1);
+ let subidas=0;
+ while(t.peldanoDinastia<peldanoMaximoDinastia060(t)
+  &&t.xpDinastia>=UMBRALES_XP_DINASTIA[t.peldanoDinastia]){
+  t.xpDinastia-=UMBRALES_XP_DINASTIA[t.peldanoDinastia];
+  t.peldanoDinastia++;subidas++;
+ }
+ recalcularTecnicaDinastia060(t);
+ if(p&&p.tecnicaFundadora&&p.tecnicaFundadora.dinastiaId===t.dinastiaId)
+  p.tecnicaFundadora=Object.assign({},t);
+ return subidas;
+}
+function heredarTecnicaDinastia060(t,principal,fuente){
+ const c=Object.assign({},t);
+ normalizarTecnicaDinastia060(c,null,true);
+ c.principal=!!principal;c.fuente=fuente||'padre';delete c.companero;
+ c.peldanoDinastia=Math.max(peldanoMinimoDinastia060(c),
+  (c.peldanoDinastia||peldanoMinimoDinastia060(c))-1);
+ c.xpDinastia=0;c.usosDinastia=0;
+ return recalcularTecnicaDinastia060(c);
+}
+function catalogoDinastia060(tipo){
+ return TECNICAS_DINASTIA060.filter(t=>!tipo||t.tipo===tipo);
+}
+/* 7 técnicas siempre: Armagedón Celestial + 6 por posición.
+   De las 6, 2 de padre/familiar si hay, el resto al azar. */
+const BLOQUES_CASA064={POR:['parada','parada','parada','parada','parada','parada'],
+ DEF:['bloqueo','bloqueo','bloqueo','bloqueo','regate','tiro'],
+ MED:['regate','regate','regate','bloqueo','bloqueo','tiro'],
+ DEL:['tiro','tiro','tiro','tiro','regate','bloqueo']};
+function tecnicasCasa064(G,linea,padre){
+ const bloques=(BLOQUES_CASA064[linea]||BLOQUES_CASA064.DEL).slice();
+ const usadas=new Set(['armagedon-celestial']);
+ const familiares=[];
+ if(padre){
+  const fuentes=[padre];
+  (padre.cadena||[]).forEach(x=>{const q=x&&x.pid!=null?jugadorPorId(G,x.pid):null;if(q)fuentes.push(q)});
+  if(padre.padrePid!=null){const ab=jugadorPorId(G,padre.padrePid);if(ab)fuentes.push(ab)}
+  fuentes.forEach(f=>(f.tecnicasPropias||[]).forEach(t=>{
+   if(t.dinastiaId&&t.dinastiaId!=='armagedon-celestial'
+    &&!familiares.some(x=>x.dinastiaId===t.dinastiaId))familiares.push(t)}));
+ }
+ const slotsFamiliares=new Set();const famReservadas=new Set();
+ familiares.slice().sort(()=>rnd()-.5).forEach(t=>{
+  if(slotsFamiliares.size>=2)return;
+  const i=bloques.findIndex((tipo,j)=>tipo===t.tipo&&!slotsFamiliares.has(j));
+  if(i>=0){slotsFamiliares.add(i);famReservadas.add(t.dinastiaId)}
+ });
+ const lista=[crearTecnicaDinastia060(buscarTecnicaDinastia060('armagedon-celestial'),true,'dinastia')];
+ if(padre){
+  const armPadre=(padre.tecnicasPropias||[]).find(t=>t.dinastiaId==='armagedon-celestial');
+  if(armPadre)lista[0]=heredarTecnicaDinastia060(armPadre,true,'dinastia');
+ }
+ bloques.forEach((tipo,i)=>{
+  let t=null;
+  if(slotsFamiliares.has(i)){
+   const cand=familiares.filter(x=>x.tipo===tipo&&!usadas.has(x.dinastiaId));
+   if(cand.length)t=heredarTecnicaDinastia060(pick(cand),false,'padre');
+  }
+  if(!t){
+   const cand=catalogoDinastia060(tipo).filter(d=>!usadas.has(d.id));
+   t=crearTecnicaDinastia060(pick(cand),false,'propia');
+  }
+  usadas.add(t.dinastiaId);lista.push(t);
+ });
+ return lista;
+}
+function esMiembroCasa064(p){return !!(p&&p.casaDinastia)}
+function registroCasa064(G,p){
+ if(!G||!p||!p.casaDinastia)return null;
+ return (G.dinastiasCreadas||[]).find(d=>d.id===p.casaDinastia)||null;
+}
+function miembrosCasa064(G,reg){
  const out=[];
- DATA.forEach((eq,ti)=>eq.players.forEach(j=>{
-  out.push({equipo:ti,dorsal:j.d,camiseta:j.n,nombre:j.n,full:j.full||j.n,linea:j.l||'MED',
-   slug:slugCara053(j.n),apellido:apellidoFamiliarDe({full:j.full||j.n,n:j.n})});
- }));
+ const add=p=>{if(p&&p.casaDinastia===reg.id)out.push(p)};
+ G.equipos.forEach(e=>{e.jugadores.forEach(add);(e.cantera||[]).forEach(add)});
+ (G.agentesLibres||[]).forEach(add);(G.retirados||[]).forEach(add);
  return out;
 }
-function caraLinaje060(equipo,camiseta,sexo,generacion){
- const g=Math.min(7,Math.max(2,generacion||2));
- return caraRegenPath(equipo,camiseta,g,sexo);
-}
-function vistaPreviaLinaje060(equipo,camiseta){
- const img=(sexo,g,label)=>'<div style="display:inline-block;text-align:center;margin:2px">'
-  +'<img src="'+caraLinaje060(equipo,camiseta,sexo,g)+'" style="width:54px;height:54px;object-fit:cover;border-radius:8px" alt="">'
-  +'<div class="mut" style="font-size:11px">'+label+'</div></div>';
- return img('chico',2,L('Hijo','Son'))+img('chica',2,L('Hija','Daughter'))+img('chico',4,L('Nieto','Grandson'))
-  +img('chica',4,L('Nieta','Granddaughter'))+img('chico',7,L('Gen. lejana','Far generation'))+img('chica',7,L('Gen. lejana','Far generation'));
-}
-function nuevoBorradorDinastia060(){
- return {nombre:'',apellido:'',club:G.miEquipo>=0?G.miEquipo:12,edad:18,sexo:'chico',
-  linea:'DEL',media:86,personalidad:'lider',agenciaTipo:'familiar',
-  caraEquipo:12,caraCamiseta:'Hiroto',rasgo:'orgullo',hijos:2,
-  tecnicaPrincipal:'',tecnicas:['','',''],usarCatalogo:true,
-  filtroClub:'',filtroLinea:'',filtroTexto:''};
-}
-function tecnicasCatalogo060(linea){
- const tipos={POR:['parada','regate'],DEF:['bloqueo','regate'],MED:['regate','tiro'],DEL:['tiro','regate']}[linea]||['tiro'];
- const out=[];
- Object.values((TECNICAS&&TECNICAS.jugadores)||{}).forEach(j=>(j.tecnicas||[]).forEach(t=>{
-  if(tipos.includes(String(t.tipo||'').toLowerCase())&&!out.some(x=>x.nombre===t.nombre))out.push(t);
- }));
- return out.sort((a,b)=>(b.potencia||0)-(a.potencia||0)).slice(0,80);
-}
-function tecnicaEquilibrada060(nombre,linea,principal,media){
- const tipo=linea==='POR'?'parada':linea==='DEF'?'bloqueo':linea==='MED'?'regate':'tiro';
- const poder=clamp(Math.round((media||86)+(principal?8:2)+(hash026(nombre)%7)-3),78,99);
- return {nombre:nombre,nombreEs:nombre,nombreEn:nombre,tipo:tipo,potencia:poder,coste:clamp(Math.round(poder/6),12,20),
-  principal:!!principal,propia:true};
-}
-function rasgosDinastia060(){
- return {orgullo:{es:'Orgullo de casa',en:'House pride',desc:'Moral alta en derbis y finales; le cuesta aceptar banquillo.'},
-  tecnica:{es:'Sangre técnica',en:'Technical blood',desc:'Sus supertécnicas salen con más naturalidad.'},
-  capitan:{es:'Casta de capitanes',en:'Captain caste',desc:'Liderazgo familiar: optan antes a capitán.'},
-  cantera:{es:'Raíz de cantera',en:'Academy root',desc:'La afición los quiere más si suben de la cantera.'},
-  rebelde:{es:'Sangre rebelde',en:'Rebel blood',desc:'Talento con carácter: nunca encajan en agencia leal.'}};
+function caraHerederoCasa064(G,padre,sexo){
+ const pref=sexo==='chica'?'f':'m';
+ const usadas=new Set(padre&&padre.carasHijos?padre.carasHijos:[]);
+ const opciones=[];
+ for(let i=1;i<=10;i++){
+  const f='caras-dinastia/heredero-'+pref+String(i).padStart(2,'0')+'.webp';
+  if(!usadas.has(f))opciones.push(f);
+ }
+ return opciones.length?pick(opciones)
+  :'caras-dinastia/heredero-'+pref+String(ri(1,10)).padStart(2,'0')+'.webp';
 }
 function prestigioCasa060(G,apellido){
- const miembros=[];
- const add=p=>{if(p&&(p.apellido===apellido||apellidoFamiliarDe(p)===apellido))miembros.push(p)};
- G.equipos.forEach(e=>{e.jugadores.forEach(add);(e.cantera||[]).forEach(add)});
- (G.retirados||[]).forEach(add);(G.agentesLibres||[]).forEach(add);
+ const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido||d.id===apellido);
+ const miembros=reg?miembrosCasa064(G,reg)
+  :(()=>{const m=[];G.equipos.forEach(e=>{e.jugadores.forEach(p=>{if(p.apellido===apellido)m.push(p)});
+    (e.cantera||[]).forEach(p=>{if(p.apellido===apellido)m.push(p)})});
+   (G.retirados||[]).forEach(p=>{if(p.apellido===apellido)m.push(p)});return m})();
  const titulos=miembros.reduce((s,p)=>s+(p.titulos?p.titulos.length:0),0);
  const premios=miembros.reduce((s,p)=>s+(p.premiosInd||0),0);
- const capitanias=miembros.filter(p=>p.cap||p.temporadasCapitan>0).length;
+ const cracks=miembros.filter(p=>p.media>=93).length;
  const generaciones=Math.max(1,...miembros.map(p=>p.dinastia||p.generacion||1));
- const puntos=titulos*12+premios*8+capitanias*10+(generaciones-1)*15+miembros.length*2;
+ const puntos=titulos*12+premios*8+cracks*10+(generaciones-1)*15+miembros.length*2;
  const nivel=puntos>=220?'Casa legendaria':puntos>=130?'Casa grande':puntos>=65?'Casa respetada':puntos>=25?'Casa naciente':'Casa nueva';
  const nivelEn=puntos>=220?'Legendary house':puntos>=130?'Great house':puntos>=65?'Respected house':puntos>=25?'Rising house':'New house';
  return {apellido:apellido,miembros:miembros.length,titulos:titulos,premios:premios,
-  capitanias:capitanias,generaciones:generaciones,puntos:puntos,nivel:nivel,nivelEn:nivelEn};
+  cracks:cracks,generaciones:generaciones,puntos:puntos,nivel:nivel,nivelEn:nivelEn};
 }
 function objetivosDinastia060(G,apellido){
- const pr=prestigioCasa060(G,apellido);
+ const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido||d.id===apellido);
+ const miembros=reg?miembrosCasa064(G,reg):[];
+ const enCasa=reg?miembros.filter(p=>p.equipo===reg.club&&!p.retirado).length:0;
+ const balon=miembros.some(p=>p.premiosDetalle&&Object.keys(p.premiosDetalle)
+  .some(k=>/bal[oó]n/i.test(k)));
  return [
-  {texto:'Primer título con un miembro de la casa',textoEn:'First title with a house member',hecho:pr.titulos>0},
-  {texto:'Un capitán de la casa',textoEn:'A house captain',hecho:pr.capitanias>0},
-  {texto:'Llegar a la tercera generación',textoEn:'Reach the third generation',hecho:pr.generaciones>=3},
-  {texto:'Cinco títulos de casa',textoEn:'Five house titles',hecho:pr.titulos>=5},
-  {texto:'Casa legendaria (220 de prestigio)',textoEn:'Legendary house (220 prestige)',hecho:pr.puntos>=220}];
+  {texto:'Primer hijo en el primer equipo',textoEn:'First child in the first team',
+   hecho:miembros.some(p=>(p.dinastia||1)>=2&&!p.retirado
+    &&G.equipos.some(e=>e.jugadores.some(x=>x.pid===p.pid)))},
+  {texto:'Primer Balón de Oro de la casa',textoEn:'First Ballon d’Or of the house',hecho:balon},
+  {texto:'Reunir a 5 familiares en el club de la casa',textoEn:'Gather 5 family members at the house club',
+   hecho:enCasa>=5}];
 }
-function aplicarRasgoDinastia060(p,rasgo){
- p.rasgoFamiliar=rasgo;
- if(rasgo==='orgullo'){p.moral=clamp((p.moral||60)+8,5,100);p.ego=clamp((p.ego||50)+10,0,100)}
- if(rasgo==='capitan'){p.personalidad=p.personalidad==='rebelde'?'rebelde':'lider'}
- if(rasgo==='rebelde'){p.personalidad='rebelde'}
- return p;
+function crearAgenciaCasa064(G,reg,fundadora){
+ asegurarAgencias(G);
+ const ag={id:G.siguienteAgenciaId++,nombre:'Agencia '+reg.apellido,tipo:'familiar',
+  rep:85,fundadorPid:fundadora.pid,fundadorNombre:nombreCompleto(fundadora),
+  dirigePid:fundadora.pid,agentes:[fundadora.pid],rel:{},movs:[],historial060:[],
+  fundada:G.temporada,activa:true,salud:90,casaDinastia:reg.id,elite:true};
+ G.agencias.push(ag);reg.agenciaId=ag.id;
+ fundadora.agenteTrabajoId=ag.id;fundadora.funcionRetirada='agente';
+ return ag;
 }
 function crearFundadorDinastia060(G,borrador){
  asegurar060(G);
  const b=Object.assign(nuevoBorradorDinastia060(),borrador||{});
  const nombre=String(b.nombre||'').trim(),apellido=String(b.apellido||'').trim();
- if(!nombre||!apellido)return {ok:false,motivo:L('Falta nombre o apellido.','First name or surname is missing.')};
+ const nombreFundadora=String(b.nombreFundadora||'').trim();
+ if(!nombre||!apellido||!nombreFundadora)
+  return {ok:false,motivo:L('Falta nombre, apellido de la casa o nombre de la fundadora.',
+   'First name, house surname or foundress name is missing.')};
+ if((G.dinastiasCreadas||[]).some(d=>normTxt(d.apellido)===normTxt(apellido)))
+  return {ok:false,motivo:L('Ya existe una casa con ese apellido.','A house with that surname already exists.')};
  const club=G.equipos[clamp(parseInt(b.club)||0,0,19)];
  const edad=clamp(parseInt(b.edad)||18,14,45);
  const media=clamp(parseInt(b.media)||86,70,99);
  const linea=LINEAS.includes(b.linea)?b.linea:'DEL';
- const sexo=b.sexo==='chica'?'chica':'chico';
- let tecnicas=[];
- const catalogo=tecnicasCatalogo060(linea);
- const nombres=[b.tecnicaPrincipal].concat(b.tecnicas||[]).map(x=>String(x||'').trim()).filter(Boolean);
- nombres.slice(0,4).forEach((nom,i)=>{
-  const cat=catalogo.find(t=>normTxt(t.nombre)===normTxt(nom))
-   ||tecnicasCatalogo060('DEL').concat(tecnicasCatalogo060('POR'),tecnicasCatalogo060('DEF'),tecnicasCatalogo060('MED')).find(t=>normTxt(t.nombre)===normTxt(nom));
-  if(cat&&b.usarCatalogo!==false)tecnicas.push(Object.assign({},cat,{principal:i===0}));
-  else tecnicas.push(tecnicaEquilibrada060(nom,linea,i===0,media));
- });
- while(tecnicas.length<4){
-  const cat=catalogo[tecnicas.length*3];
-  if(cat)tecnicas.push(Object.assign({},cat,{principal:tecnicas.length===0}));
-  else tecnicas.push(tecnicaEquilibrada060('Sello '+apellido+' '+(tecnicas.length+1),linea,tecnicas.length===0,media));
- }
- tecnicas[0].principal=true;
+ if(!G.dinastiasCreadas)G.dinastiasCreadas=[];
+ const reg={id:'casa'+(G.siguientePid)+'-'+normTxt(apellido).replace(/[^a-z0-9]+/g,''),
+  apellido:apellido,club:club.id,creada:G.temporada,agenciaId:null,avisos:{}};
+ const tecnicas=tecnicasCasa064(G,linea,null);
  const fundador={
   pid:G.siguientePid++,n:apellido,full:nombre+' '+apellido,nombrePropio:nombre,apellido:apellido,
   d:dorsalLibre(club,linea==='POR'?1:linea==='DEF'?4:linea==='MED'?8:9),
   dHab:linea==='POR'?1:linea==='DEF'?4:linea==='MED'?8:9,
   l:linea,edad:edad,media:media,mediaMaxima:media,base:media,potencial:clamp(media+4,media,99),
-  forma:0,moral:72,ego:55,personalidad:b.personalidad||'lider',sexo:sexo,
+  forma:0,moral:80,cansancio:0,ego:55,personalidad:b.personalidad||'lider',sexo:'chico',
   equipo:club.id,ultimoClub:club.id,agenteLibre:false,retirado:edad>=34,
   contrato:edad>=34?0:3,salarioBase:0,valorBase:0,lesion:0,sancion:0,amarillas:0,
   cap:false,vice:false,cedidoDe:null,cesion:null,preacuerdo:null,preacuerdoContrato:null,
-  hist:[],titulos:[],premiosInd:0,premiosDetalle:{},hijosPids:[],generacion:1,
-  fundadorNombre:nombre+' '+apellido,fundadorEquipo:b.caraEquipo,fundadorCamiseta:b.caraCamiseta,
-  padreNombre:null,padrePid:null,regen:true,esOculto:false,
+  hist:[],titulos:[],premiosInd:0,premiosDetalle:{},hijosPids:[],generacion:1,dinastia:1,
+  fundadorNombre:nombre+' '+apellido,fundadorEquipo:club.id,fundadorCamiseta:apellido,
+  padreNombre:null,padrePid:null,regen:true,esRegen:false,esOculto:false,
   tecnicasPropias:tecnicas,tecnicaFundadora:Object.assign({},tecnicas[0]),
-  face:caraRegenPath(b.caraEquipo,b.caraCamiseta,2,sexo),dinastia:1,esRegen:false,
-  fundadorPid:null,fundadorLinea:linea,cadena:[],tecUsos:{},comp:compVacias(),compHist:compVacias(),mes:statsVacias(),
-  caraFiltro:'none',caraDetalle:'',
-  st:statsVacias(),totw:0,totm:0,totwSub21:0,totwSub25:0,mitadSub21:0,mitadSub25:0,
+  face:'caras-dinastia/fundador.webp',fundadorLinea:linea,cadena:[],tecUsos:{},
+  comp:compVacias(),compHist:compVacias(),mes:statsVacias(),st:statsVacias(),
+  totw:0,totm:0,totwSub21:0,totwSub25:0,mitadSub21:0,mitadSub25:0,
   sub21St:statsVacias(),sub25St:statsVacias(),agenciaId:null,adaptacion:100,
-  dinastiaCreada:true
- };
+  dinastiaCreada:true,casaDinastia:reg.id,esFundadorCasa:true,rasgoFamiliar:'eclipse'};
  fundador.fundadorPid=fundador.pid;
- inicializarJugador026(fundador,true);
- aplicarRasgoDinastia060(fundador,b.rasgo||'orgullo');
- fundador.salarioBase=sueldoBaseJugador(fundador);
- fundador.valorBase=valorJugador(fundador);
- const tipoAgencia=fundador.personalidad==='rebelde'&&b.agenciaTipo==='leal'?'rebelde':(b.agenciaTipo||'familiar');
- asignarAgenciaJugador(G,fundador,{cambiar:true,tipo:tipoAgencia});
- if(edad<16){
+ const fundadora={
+  pid:G.siguientePid++,n:apellido,full:nombreFundadora+' '+apellido,
+  nombrePropio:nombreFundadora,apellido:apellido,d:99,dHab:99,l:'MED',
+  edad:edad,media:80,mediaMaxima:80,base:80,potencial:80,forma:0,moral:80,cansancio:0,ego:50,
+  personalidad:'lider',sexo:'chica',equipo:null,ultimoClub:club.id,agenteLibre:false,
+  retirado:true,funcionRetirada:'agente',temporadaRetirada:G.temporada,
+  contrato:0,salarioBase:0,valorBase:0,lesion:0,sancion:0,amarillas:0,cap:false,vice:false,
+  cedidoDe:null,cesion:null,hist:[],titulos:[],premiosInd:0,premiosDetalle:{},
+  hijosPids:[],generacion:1,dinastia:1,fundadorNombre:nombre+' '+apellido,
+  fundadorEquipo:club.id,fundadorCamiseta:apellido,padreNombre:null,padrePid:null,
+  regen:true,esRegen:false,esOculto:false,tecnicasPropias:[],tecnicaFundadora:null,
+  face:'caras-dinastia/fundadora.webp',fundadorLinea:linea,cadena:[],tecUsos:{},
+  comp:compVacias(),compHist:compVacias(),mes:statsVacias(),st:statsVacias(),
+  totw:0,totm:0,totwSub21:0,totwSub25:0,mitadSub21:0,mitadSub25:0,
+  sub21St:statsVacias(),sub25St:statsVacias(),agenciaId:null,adaptacion:100,
+  dinastiaCreada:true,casaDinastia:reg.id,esFundadoraCasa:true,rasgoFamiliar:'eclipse',
+  parejaPid:fundador.pid};
+ fundador.parejaPid=fundadora.pid;
+ reg.fundadorPid=fundador.pid;reg.fundadoraPid=fundadora.pid;
+ G.dinastiasCreadas.push(reg);
+ inicializarJugador026(fundador,true);inicializarJugador026(fundadora,true);
+ fundador.salarioBase=sueldoBaseJugador(fundador);fundador.valorBase=valorJugador(fundador);
+ G.retirados.unshift(fundadora);
+ if(edad>=16)crearAgenciaCasa064(G,reg,fundadora);
+ if(fundador.agenciaId==null&&reg.agenciaId!=null)fundador.agenciaId=reg.agenciaId;
+ if(edad<18){
   hacerHuecoCantera(G,club,1);club.cantera.push(fundador);
  }else if(edad>=34){
   fundador.equipo=null;fundador.retirado=true;fundador.funcionRetirada='jugador';
   fundador.edadRetiro=edad;fundador.temporadaRetiro=G.temporada;
-  G.retirados.push(fundador);
+  G.retirados.unshift(fundador);
  }else{
   if(club.jugadores.filter(p=>!p.esOculto).length>=topePlantilla(G)){
    const saliente=club.jugadores.filter(p=>!p.esOculto&&!p.cap)
     .sort((a,b2)=>a.media-b2.media)[0];
    if(saliente){club.jugadores=club.jugadores.filter(p=>p.pid!==saliente.pid);
-    saliente.agenteLibre=true;saliente.equipo=null;saliente.ultimoClub=club.id;G.agentesLibres.push(saliente)}
+    saliente.agenteLibre=true;saliente.equipo=null;saliente.ultimoClub=club.id;
+    G.agentesLibres.push(saliente)}
   }
-  club.jugadores.push(fundador);asegurarCapitania(G,club,{excluirPid:fundador.pid});
+  club.jugadores.push(fundador);
+  if(Array.isArray(club.xiInicial)&&club.xiInicial.length){
+   const misma=club.xiInicial.map(pid=>club.jugadores.find(p=>p.pid===pid))
+    .filter(p=>p&&p.l===linea).sort((x,y)=>x.media-y.media)[0];
+   if(misma&&fundador.media>=misma.media)
+    club.xiInicial[club.xiInicial.indexOf(misma.pid)]=fundador.pid;
+   else if(!club.xiInicial.includes(fundador.pid))club.xiInicial.push(fundador.pid);
+  }
+  autoOnce(G,club,true);asegurarCapitania(G,club,{excluirPid:fundador.pid});
  }
  asegurarOcultos(G,club);
- if(!G.dinastiasCreadas)G.dinastiasCreadas=[];
- const registro={apellido:apellido,fundadorPid:fundador.pid,club:club.id,
-  caraEquipo:b.caraEquipo,caraCamiseta:b.caraCamiseta,rasgo:b.rasgo||'orgullo',
-  tecnicas:tecnicas.map(t=>t.nombre),creada:G.temporada};
- G.dinastiasCreadas.push(registro);
  const hijos=[];
  const nHijos=edad>=34?clamp(parseInt(b.hijos)||0,0,4):0;
  for(let i=0;i<nHijos;i++){
   const hijo=crearRegen(G,fundador,club);
-  if(hijo){aplicarRasgoDinastia060(hijo,registro.rasgo);hijo.dinastiaCreada=true;hijos.push(hijo)}
+  if(hijo){hacerHuecoCantera(G,club,1);club.cantera.push(hijo);hijos.push(hijo)}
  }
- prensa026(G,'👑 Nace una nueva casa en el '+club.short+': '+nombre+' '+apellido+' entra en la historia de la liga.',
-  '👑 A new house is born at '+club.short+': '+nombre+' '+apellido+' enters league history.');
+ prensa026(G,'👑 Nace la Casa '+apellido+' en el '+club.short+'.',
+  '👑 House '+apellido+' is born at '+club.short+'.');
  guardar();
- return {ok:true,fundador:fundador,hijos:hijos,registro:registro,
+ return {ok:true,fundador:fundador,fundadora:fundadora,hijos:hijos,registro:reg,
   prestigio:prestigioCasa060(G,apellido),objetivos:objetivosDinastia060(G,apellido)};
 }
-function evolucionarTecnicaDinastia060(G,hijo){
- if(!hijo||!hijo.tecnicasPropias||!hijo.tecnicasPropias.length)return null;
- const padre=hijo.padrePid!=null?jugadorPorId(G,hijo.padrePid):null;
- const principal=hijo.tecnicasPropias.find(t=>t.principal)||hijo.tecnicasPropias[0];
- const supera=padre&&(hijo.media>(padre.mediaMaxima||padre.media));
- if(!supera)return null;
- const gen=hijo.dinastia||hijo.generacion||2;const sufijo=gen>=4?' III':' II';
- if(principal.nombre.endsWith(sufijo))return null;
- principal.nombre=principal.nombre.replace(/ (II|III)$/,'')+sufijo;
- principal.potencia=clamp((principal.potencia||85)+2,0,99);
- hijo.tecnicaFundadora=Object.assign({},principal);
- return principal;
+function jefeSangre064(G,clubId){
+ const cand=[];
+ G.equipos.forEach(e=>{e.jugadores.forEach(p=>{
+  if(p.casaDinastia&&p.equipo===clubId&&!p.retirado)cand.push(p)})});
+ const reg=(G.dinastiasCreadas||[]).find(d=>d.club===clubId);
+ const deCasa=reg?cand.filter(p=>p.casaDinastia===reg.id):cand;
+ return deCasa.sort((a,b)=>((a.dinastia||1)-(b.dinastia||1))
+  ||(b.edad-a.edad)||(b.media-a.media))[0]||null;
 }
-function anadirHijoDinastia060(G,apellido,padrePid){
- const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido);
- const padre=padrePid!=null?jugadorPorId(G,padrePid)
-  :reg?jugadorPorId(G,reg.fundadorPid):null;
- if(!padre)return {ok:false,motivo:L('Sin padre válido.','No valid father.')};
- const club=G.equipos[padre.equipo!=null?padre.equipo:(padre.ultimoClub!=null?padre.ultimoClub:(reg?reg.club:0))];
- const hijo=crearRegen(G,padre,club);
- if(!hijo)return {ok:false,motivo:L('No se pudo crear.','It could not be created.')};
- if(reg){aplicarRasgoDinastia060(hijo,reg.rasgo);hijo.dinastiaCreada=true}
- evolucionarTecnicaDinastia060(G,hijo);
- guardar();
- return {ok:true,hijo:hijo};
+function clienteElegibleCasa064(G,reg,p){
+ if(!p||p.esOculto)return false;
+ if(p.casaDinastia===reg.id)return true;
+ if(p.media>=93||p.entroCasa93)return true;
+ const padre=p.padrePid!=null?jugadorPorId(G,p.padrePid):null;
+ if(padre&&padre.media>=93)return true;
+ return hijosDe(p).some(pid=>{const h=jugadorPorId(G,pid);return h&&h.media>=93});
 }
-function cambiarCaraFuturaDinastia060(G,apellido,equipo,camiseta){
- const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido);
- if(!reg)return {ok:false,motivo:L('Casa no encontrada.','House not found.')};
- reg.caraEquipo=equipo;reg.caraCamiseta=camiseta;
- const fundador=jugadorPorId(G,reg.fundadorPid);
- if(fundador){fundador.fundadorEquipo=equipo;fundador.fundadorCamiseta=camiseta}
- guardar();return {ok:true,registro:reg};
+function sucesionAgenciaCasa064(G,reg,ag){
+ const dir=ag.dirigePid!=null?jugadorPorId(G,ag.dirigePid):null;
+ const necesita=!dir||dir.fallecido||dir.edad>=65||dir.agenteTrabajoId!==ag.id;
+ if(!necesita)return;
+ const cand=miembrosCasa064(G,reg)
+  .filter(p=>!p.fallecido&&p.edad>=18&&p.pid!==ag.dirigePid
+   &&!estaEnStaffActivo(G,p.pid))
+  .sort((a,b)=>((a.dinastia||1)-(b.dinastia||1))||(b.edad-a.edad));
+ if(cand.length){
+  const nuevo=cand[0];
+  ag.dirigePid=nuevo.pid;ag.enPausa=false;
+  if(!ag.agentes.includes(nuevo.pid))ag.agentes.push(nuevo.pid);
+  nuevo.agenteTrabajoId=ag.id;
+  if(nuevo.retirado)nuevo.funcionRetirada='agente';
+  registrarEventoAgencia060(G,ag,
+   nombreCompleto(nuevo)+' hereda la dirección de la agencia de la casa.',
+   nombreCompleto(nuevo)+' inherits the house agency.');
+ }else{
+  ag.enPausa=true;ag.dirigePid=null;
+ }
 }
-function moverRamaDinastia060(G,apellido,clubId){
- const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido);
- if(!reg)return {ok:false,motivo:L('Casa no encontrada.','House not found.')};
- const destino=G.equipos[clamp(clubId,0,19)];let movidos=0;
- G.equipos.forEach(e=>{
-  (e.cantera||[]).slice().forEach(p=>{
-   if((p.apellido===apellido||apellidoFamiliarDe(p)===apellido)&&p.edad<=17
-    &&!precontratoCanteraActivo(p,e.id)){
-    e.cantera=e.cantera.filter(x=>x.pid!==p.pid);
-    hacerHuecoCantera(G,destino,1);p.equipo=destino.id;p.ultimoClub=destino.id;
-    destino.cantera.push(p);movidos++;
+function cicloCasa064(G){
+ (G.dinastiasCreadas||[]).forEach(reg=>{
+  const fundadora=jugadorPorId(G,reg.fundadoraPid);
+  let ag=reg.agenciaId!=null?agenciaPorId(G,reg.agenciaId):null;
+  if(!ag&&fundadora&&!fundadora.fallecido&&fundadora.edad>=16)
+   ag=crearAgenciaCasa064(G,reg,fundadora);
+  const miembros=miembrosCasa064(G,reg);
+  if(ag){
+   sucesionAgenciaCasa064(G,reg,ag);
+   // familia siempre en la agencia de la casa
+   miembros.forEach(p=>{
+    if(!p.retirado&&!p.fallecido&&p.edad>=16)p.agenciaId=ag.id;
+   });
+   // elegibilidad: fuera quien no cumpla (salvo entró con 93+)
+   clientesAgencia(G,ag).slice().forEach(p=>{
+    if(clienteElegibleCasa064(G,reg,p)){
+     if(p.media>=93)p.entroCasa93=true;
+    }else{
+     p.agenciaId=null;asignarAgenciaJugador(G,p,{cambiar:true});
+    }
+   });
+   // captar cracks 93+ si la agencia no está en pausa
+   if(!ag.enPausa){
+    const cracks=[];
+    G.equipos.forEach(e=>e.jugadores.forEach(p=>{
+     if(!p.esOculto&&p.media>=93&&p.agenciaId!==ag.id
+      &&p.personalidad!=='rebelde')cracks.push(p)}));
+    cracks.sort((a,b)=>b.media-a.media).slice(0,2).forEach(p=>{
+     if(rnd()<.35){p.entroCasa93=true;moverClienteAgencia060(G,p,ag,
+      'agencia élite de la casa','elite house agency')}
+    });
+   }
+   ag.rep=clamp(80+miembros.filter(p=>p.media>=93).length*2,80,97);
+   ag.salud=90;
+  }
+  // fundadora reúne a la familia en el club de la casa
+  const club=G.equipos[reg.club];
+  miembros.forEach(p=>{
+   if(p.retirado||p.fallecido||p.esFundadoraCasa)return;
+   p.moral=clamp((p.moral||60)+(p.equipo===reg.club?6:2),5,100);
+   if(p.equipo===reg.club&&p.contrato!=null&&p.contrato<=1&&p.edad<34)
+    p.contrato=3;
+   if(p.cedidoDe===reg.club&&p.equipo!==reg.club){
+    const clave='cedido'+p.pid+'-'+G.temporada;
+    if(!reg.avisos[clave]){reg.avisos[clave]=1;
+     prensa026(G,'👑 La Casa '+reg.apellido+' sigue de cerca a '+nombreCompleto(p)
+      +', cedido fuera del '+club.short+': volverá a casa.',
+      '👑 House '+reg.apellido+' watches '+nombreCompleto(p)+' on loan away from '
+      +club.short+': he will come home.');}
+   }
+   if(p.agenteLibre&&p.edad>=16&&p.edad<=33){
+    if(club.jugadores.filter(x=>!x.esOculto).length<topePlantilla(G)){
+     G.agentesLibres=G.agentesLibres.filter(x=>x.pid!==p.pid);
+     p.agenteLibre=false;p.equipo=reg.club;p.ultimoClub=reg.club;p.contrato=3;
+     club.jugadores.push(p);asegurarOcultos(G,club);
+     prensa026(G,'👑 '+nombreCompleto(p)+' vuelve al '+club.short+', el club de su casa.',
+      '👑 '+nombreCompleto(p)+' returns to '+club.short+', his house club.');
+    }else{
+     const clave='sinSitio'+p.pid+'-'+G.temporada;
+     if(!reg.avisos[clave]){reg.avisos[clave]=1;
+      prensa026(G,'👑 La Casa '+reg.apellido+' quiere reunir a '+nombreCompleto(p)
+       +' en el '+club.short+', pero ahora mismo no hay sitio en plantilla.',
+       '👑 House '+reg.apellido+' wants '+nombreCompleto(p)+' back at '+club.short
+       +', but there is no squad room right now.');}
+    }
    }
   });
+  // objetivos: aviso una vez
+  objetivosDinastia060(G,reg.apellido).forEach((o,i)=>{
+   const clave='obj'+i;
+   if(o.hecho&&!reg.avisos[clave]){reg.avisos[clave]=1;
+    prensa026(G,'👑 Casa '+reg.apellido+': objetivo cumplido — '+o.texto+'.',
+     '👑 House '+reg.apellido+': objective achieved — '+o.textoEn+'.');}
+  });
  });
- reg.club=destino.id;guardar();
- return {ok:true,movidos:movidos,club:destino};
 }
-function exportarDinastia060(G,apellido){
- const reg=(G.dinastiasCreadas||[]).find(d=>d.apellido===apellido);
- if(!reg)return '';
- const fundador=jugadorPorId(G,reg.fundadorPid);
- const datos={v:1,apellido:reg.apellido,club:reg.club,caraEquipo:reg.caraEquipo,
-  caraCamiseta:reg.caraCamiseta,rasgo:reg.rasgo,tecnicas:reg.tecnicas,
-  nombre:fundador?fundador.nombrePropio:'',linea:fundador?fundador.l:'DEL',
-  media:fundador?fundador.media:86,personalidad:fundador?fundador.personalidad:'lider'};
- return btoa(unescape(encodeURIComponent(JSON.stringify(datos))));
-}
-function importarDinastia060(G,codigo){
- try{
-  const datos=JSON.parse(decodeURIComponent(escape(atob(String(codigo||'').trim()))));
-  return crearFundadorDinastia060(G,{nombre:datos.nombre||'Fundador',apellido:datos.apellido,
-   club:datos.club,edad:18,linea:datos.linea,media:datos.media,personalidad:datos.personalidad,
-   caraEquipo:datos.caraEquipo,caraCamiseta:datos.caraCamiseta,rasgo:datos.rasgo,
-   tecnicaPrincipal:(datos.tecnicas||[])[0],tecnicas:(datos.tecnicas||[]).slice(1)});
- }catch(e){return {ok:false,motivo:L('Código no válido.','Invalid code.')}}
-}
-function estatuaDinastia060(G,apellido){
- const pr=prestigioCasa060(G,apellido);
- return pr.puntos>=130;
+function migrarCasa064(G){
+ if(!G||!G.equipos)return G;
+ const personas=[];
+ G.equipos.forEach(e=>{personas.push.apply(personas,e.jugadores||[]);
+  personas.push.apply(personas,e.cantera||[])});
+ personas.push.apply(personas,G.retirados||[]);
+ personas.push.apply(personas,G.agentesLibres||[]);
+ personas.forEach(p=>{
+  const lista=p.tecnicasPropias||[];
+  if(esMiembroCasa064(p)&&!p.esFundadoraCasa){
+   const validas=lista.filter(t=>buscarTecnicaDinastia060(t.dinastiaId));
+   const arm=validas.find(t=>t.dinastiaId==='armagedon-celestial');
+   if(validas.length!==7||!arm){
+    const padre=p.padrePid!=null?jugadorPorId(G,p.padrePid):null;
+    p.tecnicasPropias=tecnicasCasa064(G,p.l||'DEL',
+     padre&&esMiembroCasa064(padre)?padre:null);
+   }else{
+    validas.forEach(t=>normalizarTecnicaDinastia060(t,p,true));
+    validas.sort((a,b)=>(b.dinastiaId==='armagedon-celestial')-(a.dinastiaId==='armagedon-celestial'));
+    validas.forEach((t,i)=>t.principal=i===0);
+    p.tecnicasPropias=validas;
+   }
+   p.tecnicaFundadora=Object.assign({},p.tecnicasPropias[0]);
+  }else if(!esMiembroCasa064(p)){
+   const antes=lista.length;
+   p.tecnicasPropias=lista.filter(t=>!buscarTecnicaDinastia060(t.dinastiaId||t.nombreEs||t.nombre));
+   if(p.tecnicaFundadora&&buscarTecnicaDinastia060(
+     p.tecnicaFundadora.dinastiaId||p.tecnicaFundadora.nombreEs||p.tecnicaFundadora.nombre))
+    p.tecnicaFundadora=p.tecnicasPropias.find(t=>t.principal)||null;
+   if(antes&&!p.tecnicasPropias.length)delete p.tecnicasPropias;
+  }
+ });
+ return G;
 }
 function htmlPanelDinastia060(){
  dinastiaBorrador=Object.assign(nuevoBorradorDinastia060(),dinastiaBorrador||{});
- if(!Array.isArray(dinastiaBorrador.tecnicas))dinastiaBorrador.tecnicas=['','',''];
- while(dinastiaBorrador.tecnicas.length<3)dinastiaBorrador.tecnicas.push('');
  const b=dinastiaBorrador;
- const linajes=linajesCara060().filter(x=>
-  (b.filtroClub===''||x.equipo===parseInt(b.filtroClub))
-  &&(!b.filtroLinea||x.linea===b.filtroLinea)
-  &&(!b.filtroTexto||normTxt(x.full).includes(normTxt(b.filtroTexto))));
- const tecnicas=tecnicasCatalogo060(b.linea);
  const casas=(G.dinastiasCreadas||[]);
  const personalidades={lider:L('líder','leader'),ambicioso:L('ambicioso','ambitious'),
-  tranquilo:L('tranquilo','calm'),rebelde:L('rebelde','rebel'),timido:L('tímido','shy'),payaso:L('payaso','joker')};
- const ayudaEdad=b.edad===14?L('Entra en la cantera de ese club y juega Sub21.','He joins that club academy and plays U21.')
-  :b.edad===16?L('Entra en cantera/Sub21 y ya puede subir al primer equipo.','He joins academy/U21 and can already be promoted to the first team.')
-  :b.edad>=34?L('Ya está retirado. Si pones hijos, nacen en la cantera del club elegido.','He is already retired. If you add children, they enter the chosen club academy.')
-  :L('Entra directo en el primer equipo del club elegido.','He goes straight into the chosen club first team.');
+  tranquilo:L('tranquilo','calm'),rebelde:L('rebelde','rebel'),
+  timido:L('tímido','shy'),payaso:L('payaso','joker')};
+ const ayudaEdad=b.edad===14?L('Entra en cantera/Sub21. Ella funda la agencia a los 16 y los hijos llegan desde los 33.',
+   'He joins the academy/U21. She founds the agency at 16 and children arrive from 33.')
+  :b.edad===16?L('Entra en cantera/Sub21 y ya puede subir al primer equipo. Ella funda la agencia ya.',
+   'He joins academy/U21 and can be promoted. She founds the agency now.')
+  :b.edad>=34?L('Ya retirado. Los hijos iniciales entran en la cantera del club de la casa.',
+   'Already retired. Initial children join the house club academy.')
+  :L('Entra directo en el primer equipo. Ella dirige la agencia de la casa.',
+   'He goes straight into the first team. She runs the house agency.');
  return '<div class="card"><h3>👑 '+L('Crear dinastía propia','Create your own dynasty')+'</h3>'
-  +'<p class="mut">'+L('Paso a paso, en llano. Creas un fundador nuevo en esta partida y su apellido se convierte en una casa con hijos, panteón y prestigio.',
-    'Step by step, plainly. You create a new founder in this save and his surname becomes a house with children, a pantheon and prestige.')+'</p>'
-  +'<h4>1. '+L('¿Quién funda la casa?','Who founds the house?')+'</h4>'
-  +'<p class="mut">'+L('El fundador es el primero de la dinastía. Sus hijos llevarán su apellido.',
-    'The founder is the first member of the dynasty. His children will carry his surname.')+'</p>'
-  +'<label>'+L('Nombre','First name')+' <input id="din-nombre" value="'+esc(b.nombre||'')+'" oninput="dinastiaBorrador.nombre=this.value"></label> '
-  +'<label>'+L('Apellido de la casa','House surname')+' <input id="din-apellido" value="'+esc(b.apellido||'')+'" oninput="dinastiaBorrador.apellido=this.value"></label><br>'
-  +'<label>'+L('Posición','Position')+' <select onchange="dinastiaBorrador.linea=this.value;refrescarPanelDinastia060()">'
+  +'<p class="mut">'+L('Casa de Luz y Oscuridad: fundador y fundadora con caras únicas, agencia élite de la familia y 7 técnicas exclusivas por miembro. Nadie fuera de la casa puede tenerlas.',
+   'Light and Darkness house: founder and foundress with unique faces, an elite family agency and 7 exclusive techniques per member. Nobody outside the house can have them.')+'</p>'
+  +'<h4>1. '+L('Nombres de la casa','House names')+'</h4>'
+  +'<label>'+L('Nombre del fundador','Founder first name')+' <input value="'+esc(b.nombre||'')+'" oninput="dinastiaBorrador.nombre=this.value"></label> '
+  +'<label>'+L('Apellido de la casa','House surname')+' <input value="'+esc(b.apellido||'')+'" oninput="dinastiaBorrador.apellido=this.value"></label> '
+  +'<label>'+L('Nombre de la fundadora','Foundress first name')+' <input value="'+esc(b.nombreFundadora||'')+'" oninput="dinastiaBorrador.nombreFundadora=this.value"></label>'
+  +'<p><img src="caras-dinastia/fundador.webp" style="width:72px;height:72px;object-fit:cover;border-radius:10px"> '
+  +'<img src="caras-dinastia/fundadora.webp" style="width:72px;height:72px;object-fit:cover;border-radius:10px"> '
+  +'<span class="mut">'+L('Fundador y fundadora. Los herederos llevan las caras nuevas de la casa.',
+   'Founder and foundress. Heirs carry the new house faces.')+'</span></p>'
+  +'<h4>2. '+L('Club, edad, posición y media','Club, age, position and overall')+'</h4>'
+  +'<label>'+L('Club de la casa (fijo para siempre)','House club (fixed forever)')+' <select onchange="dinastiaBorrador.club=parseInt(this.value)">'
+  +G.equipos.map(e=>'<option value="'+e.id+'"'+(b.club===e.id?' selected':'')+'>'+esc(e.name||e.short)+'</option>').join('')+'</select></label> '
+  +'<label>'+L('Edad de entrada','Entry age')+' <select onchange="dinastiaBorrador.edad=parseInt(this.value);refrescarPanelDinastia060()">'
+  +[14,16,18,19,20,21,22,23,24,25,36].map(ed=>'<option value="'+ed+'"'+(b.edad===ed?' selected':'')+'>'
+   +(ed===36?L('Retirado con hijos','Retired with children'):ed+' '+L('años','years old'))+'</option>').join('')+'</select></label> '
+  +'<label>'+L('Posición','Position')+' <select onchange="dinastiaBorrador.linea=this.value">'
   +LINEAS.map(l=>'<option value="'+l+'"'+(b.linea===l?' selected':'')+'>'+l+'</option>').join('')+'</select></label> '
   +'<label>'+L('Media','Overall')+' <input type="number" min="70" max="99" value="'+b.media+'" style="width:64px" onchange="dinastiaBorrador.media=parseInt(this.value)"></label> '
   +'<label>'+L('Personalidad','Personality')+' <select onchange="dinastiaBorrador.personalidad=this.value">'
-  +Object.keys(personalidades).map(p=>'<option value="'+p+'"'+(b.personalidad===p?' selected':'')+'>'+personalidades[p]+'</option>').join('')+'</select></label> '
-  +'<label>'+L('Agencia','Agency')+' <select onchange="dinastiaBorrador.agenciaTipo=this.value">'
-  +Object.keys(AGENCIA_TIPOS).map(t=>'<option value="'+t+'"'+(b.agenciaTipo===t?' selected':'')+'>'+agenciaTipoNom(t)+'</option>').join('')+'</select></label>'
-  +'<h4>2. '+L('¿Dónde y con qué edad entra?','Where and at what age does he enter?')+'</h4>'
-  +'<label>'+L('Club donde entra','Club he joins')+' <select onchange="dinastiaBorrador.club=parseInt(this.value)">'
-  +G.equipos.map(e=>'<option value="'+e.id+'"'+(b.club===e.id?' selected':'')+'>'+esc(e.name||e.short||('Club '+(e.id+1)))+'</option>').join('')+'</select></label> '
-  +'<label>'+L('Edad de entrada','Entry age')+' <select onchange="dinastiaBorrador.edad=parseInt(this.value);refrescarPanelDinastia060()">'
-  +[14,16,18,19,20,21,22,23,24,25,36].map(ed=>'<option value="'+ed+'"'+(b.edad===ed?' selected':'')+'>'
-   +(ed===36?L('Retirado con hijos','Retired with children'):ed+' '+L('años','years old'))+'</option>').join('')+'</select></label>'
-  +'<p class="mut">'+ayudaEdad+' '+L('Puede ser tu club o cualquier otro.','It can be your club or any other.')+'</p>'
-  +(b.edad>=34?'<label>'+L('Hijos iniciales en cantera','Initial academy children')+' <input type="number" min="0" max="4" value="'+b.hijos+'" style="width:56px" onchange="dinastiaBorrador.hijos=parseInt(this.value)"></label>'
-   +'<p class="mut">'+L('Solo el fundador retirado puede empezar ya con hijos.','Only a retired founder can start with children already.')+'</p>':'')
-  +'<h4>3. '+L('Cara y linaje de la familia','Family face and lineage')+'</h4>'
-  +'<p class="mut">'+L('Elige una cara base. No copias a ese jugador: tomas su línea de caras para que hijos e hijas se parezcan a la familia. Mira la vista previa antes de crear.',
-    'Choose a base face. You are not copying that player: you take his face line so sons and daughters look like family. Check the preview before creating.')+'</p>'
-  +'<select onchange="dinastiaBorrador.filtroClub=this.value;refrescarPanelDinastia060()"><option value="">'+L('Todos los clubes','All clubs')+'</option>'
-  +G.equipos.map(e=>'<option value="'+e.id+'"'+(String(b.filtroClub)===String(e.id)?' selected':'')+'>'+esc(e.name||e.short||('Club '+(e.id+1)))+'</option>').join('')+'</select> '
-  +'<select onchange="dinastiaBorrador.filtroLinea=this.value;refrescarPanelDinastia060()"><option value="">'+L('Todas las líneas','All lines')+'</option>'
-  +LINEAS.map(l=>'<option value="'+l+'"'+(b.filtroLinea===l?' selected':'')+'>'+l+'</option>').join('')+'</select> '
-  +'<input placeholder="'+L('Buscar linaje','Search lineage')+'" value="'+esc(b.filtroTexto||'')+'" oninput="dinastiaBorrador.filtroTexto=this.value" onchange="refrescarPanelDinastia060()">'
-  +'<div style="max-height:220px;overflow:auto;margin:6px 0">'
-  +linajes.slice(0,80).map(x=>'<button class="btn mini" onclick="elegirCaraDinastia060('+x.equipo+','+x.camiseta+')">'
-   +'<img src="'+caraLinaje060(x.equipo,x.camiseta,'chico',2)+'" style="width:34px;height:34px;object-fit:cover;border-radius:6px;vertical-align:middle"> '
-   +esc(x.full||x.nombre||'')+' · '+x.linea+'</button>').join(' ')
-  +'</div><p><b>'+L('Así se verán hijo, hija, nietos y generaciones lejanas:','This is how son, daughter, grandchildren and far generations will look:')+'</b><br>'
-  +vistaPreviaLinaje060(b.caraEquipo,b.caraCamiseta)+'</p>'
-  +'<h4>4. '+L('Técnicas y rasgo familiar','Techniques and family trait')+'</h4>'
-  +'<p class="mut">'+L('La técnica principal se hereda siempre y puede evolucionar a II/III si un hijo supera al padre. Elige del catálogo o escribe un nombre propio; la potencia se equilibra sola.',
-    'The main technique is always inherited and can evolve to II/III if a son surpasses his father. Pick from the catalogue or write your own name; power is balanced automatically.')+'</p>'
-  +'<input list="tec-din" placeholder="'+L('Técnica principal','Main technique')+'" value="'+esc(b.tecnicaPrincipal||'')+'" oninput="dinastiaBorrador.tecnicaPrincipal=this.value"> '
-  +[0,1,2].map(i=>'<input list="tec-din" placeholder="'+L('Técnica ','Technique ')+(i+2)+'" value="'+esc(b.tecnicas[i]||'')+'" oninput="dinastiaBorrador.tecnicas['+i+']=this.value">').join(' ')
-  +'<datalist id="tec-din">'+tecnicas.map(t=>'<option value="'+esc(t.nombre||'')+'">').join('')+'</datalist><br>'
-  +'<label>'+L('Rasgo de la casa','House trait')+' <select onchange="dinastiaBorrador.rasgo=this.value">'
-  +Object.entries(rasgosDinastia060()).map(([k,v])=>'<option value="'+k+'"'+(b.rasgo===k?' selected':'')+'>'+L(v.es,v.en)+'</option>').join('')+'</select></label>'
-  +'<p class="mut">'+L('El rasgo es el carácter de sangre: orgullo, técnica, capitanes, raíz de cantera o sangre rebelde.',
-    'The trait is the blood character: pride, technique, captains, academy root or rebel blood.')+'</p>'
-  +'<h4>5. '+L('Crear y qué pasa después','Create and what happens next')+'</h4>'
-  +'<p class="mut">'+L('Al crear, el fundador entra en el club y edad elegidos, la casa aparece en su panteón y gana prestigio con títulos, capitanes y generaciones. Si juega toda su vida en un club, será one-club man y sus hijos directos irán a la cantera de ese club; un nieto solo si su padre también es one-club man.',
-    'On creation, the founder enters the chosen club at the chosen age, the house appears in its pantheon and gains prestige through titles, captains and generations. If he plays his whole career at one club, he becomes a one-club man and his direct children go to that club academy; a grandchild only if his father is also a one-club man.')+'</p>'
-  +'<button class="btn" onclick="crearDinastiaUI060()">👑 '+L('Crear fundador y casa','Create founder and house')+'</button>'
+  +Object.keys(personalidades).map(p=>'<option value="'+p+'"'+(b.personalidad===p?' selected':'')+'>'+personalidades[p]+'</option>').join('')+'</select></label>'
+  +'<p class="mut">'+ayudaEdad+'</p>'
+  +(b.edad>=34?'<label>'+L('Hijos iniciales en cantera','Initial academy children')
+   +' <input type="number" min="0" max="4" value="'+b.hijos+'" style="width:56px" onchange="dinastiaBorrador.hijos=parseInt(this.value)"></label>':'')
+  +'<h4>3. '+L('Técnicas y agencia','Techniques and agency')+'</h4>'
+  +'<p class="mut">'+L('Cada miembro tendrá siempre 7 técnicas: 👑 Armagedón Celestial, la de la dinastía, más 6 según su posición (4 al azar y 2 de padre o familiar). ',
+   'Every member always has 7 techniques: 👑 Celestial Armageddon, the dynasty move, plus 6 by position (4 random and 2 from father or family). ')
+  +explicacionEscaleraDinastia060()+'</p>'
+  +'<p class="mut">'+L('La fundadora dirige la agencia de la casa: solo familia, jugadores de 93+ y familiares de 93+. La sucesión es siempre de su panteón y ella trabaja para reunir a la familia en el club de la casa.',
+   'The foundress runs the house agency: family only, 93+ players and relatives of 93+. Succession always stays in her pantheon and she works to gather the family at the house club.')+'</p>'
+  +'<button class="btn" onclick="crearDinastiaUI060()">👑 '+L('Crear fundador, fundadora y casa','Create founder, foundress and house')+'</button>'
   +(casas.length?'<h4>'+L('Casas creadas','Created houses')+'</h4>'+casas.map(c=>{
      const pr=prestigioCasa060(G,c.apellido);
-     return '<div class="card"><b>'+L('Casa ','House ')+esc(c.apellido||'')+'</b> · '+L(pr.nivel,pr.nivelEn)+' · '+L('prestigio','prestige')+' '+pr.puntos
-      +' · '+pr.miembros+' '+L('miembros','members')+' · '+pr.titulos+' '+L('títulos','titles')
-      +(estatuaDinastia060(G,c.apellido)?' · 🗿 '+L('Estatua en el museo','Statue in the museum'):'')
-      +'<br><span class="mut">'+objetivosDinastia060(G,c.apellido).map(o=>(o.hecho?'✅ ':'⬜ ')+L(o.texto,o.textoEn)).join(' · ')+'</span>'
-      +'<br><button class="btn mini" onclick="anadirHijoDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Añadir hijo','Add child')+'</button> '
-      +'<button class="btn mini" onclick="cambiarCaraDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Cara futura = elegida','Future face = selected')+'</button> '
-      +'<button class="btn mini" onclick="moverRamaDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Mover rama al club elegido','Move branch to selected club')+'</button> '
-      +'<button class="btn mini" onclick="exportarDinastiaUI060(\''+esc(c.apellido||'')+'\')">'+L('Exportar código','Export code')+'</button></div>';
+     return '<div class="card"><b>'+L('Casa ','House ')+esc(c.apellido)+'</b> · '
+      +esc(G.equipos[c.club]?G.equipos[c.club].short:'')+' · '+L(pr.nivel,pr.nivelEn)
+      +' · '+L('prestigio','prestige')+' '+pr.puntos+' · '+pr.miembros+' '
+      +L('miembros','members')
+      +'<br><span class="mut">'+objetivosDinastia060(G,c.apellido)
+       .map(o=>(o.hecho?'✅ ':'⬜ ')+L(o.texto,o.textoEn)).join(' · ')+'</span></div>';
     }).join(''):'')
-  +'<p><input id="din-import" placeholder="'+L('Pegar código de dinastía','Paste dynasty code')+'" style="width:70%"> '
-  +'<button class="btn mini" onclick="importarDinastiaUI060()">'+L('Importar','Import')+'</button></p></div>';
+  +'</div>';
 }
 function refrescarPanelDinastia060(){
  const el=document.getElementById('panel-dinastia060');
  if(el)el.innerHTML=htmlPanelDinastia060();
 }
-function elegirCaraDinastia060(equipo,camiseta){
- dinastiaBorrador.caraEquipo=equipo;dinastiaBorrador.caraCamiseta=camiseta;
- refrescarPanelDinastia060();
-}
 function crearDinastiaUI060(){
  const r=crearFundadorDinastia060(G,dinastiaBorrador);
  if(!r.ok){aviso(r.motivo);return}
- aviso(L('Casa ','House ')+r.registro.apellido+L(' creada: ',' created: ')+nombreCompleto(r.fundador)+L(' en ',' at ')+G.equipos[r.registro.club].short
-  +(r.hijos.length?L('. Hijos en cantera: ','. Children in the academy: ')+r.hijos.map(nombreCompleto).join(', '):''));
- refrescarPanelDinastia060();
-}
-function anadirHijoDinastiaUI060(apellido){
- const r=anadirHijoDinastia060(G,apellido);
- aviso(r.ok?L('Hijo añadido: ','Child added: ')+nombreCompleto(r.hijo):r.motivo);refrescarPanelDinastia060();
-}
-function cambiarCaraDinastiaUI060(apellido){
- const r=cambiarCaraFuturaDinastia060(G,apellido,dinastiaBorrador.caraEquipo,dinastiaBorrador.caraCamiseta);
- aviso(r.ok?L('Cara futura cambiada para la Casa ','Future face changed for House ')+apellido+L('. Los ya nacidos no cambian.','. Those already born do not change.'):r.motivo);
- refrescarPanelDinastia060();
-}
-function moverRamaDinastiaUI060(apellido){
- const r=moverRamaDinastia060(G,apellido,dinastiaBorrador.club);
- aviso(r.ok?L('Rama movida: ','Branch moved: ')+r.movidos+L(' menores a ',' minors to ')+r.club.short+'.':r.motivo);
- refrescarPanelDinastia060();
-}
-function exportarDinastiaUI060(apellido){
- const codigo=exportarDinastia060(G,apellido);
- aviso(L('Código Casa ','House code ')+apellido+': '+codigo);
-}
-function importarDinastiaUI060(){
- const el=document.getElementById('din-import');
- const r=importarDinastia060(G,el?el.value:'');
- aviso(r.ok?L('Dinastía importada: Casa ','Dynasty imported: House ')+r.registro.apellido:r.motivo);
+ aviso(L('Casa ','House ')+r.registro.apellido+L(' creada en el ',' created at ')
+  +G.equipos[r.registro.club].short+'.');
  refrescarPanelDinastia060();
 }
 

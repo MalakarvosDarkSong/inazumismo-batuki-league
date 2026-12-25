@@ -59,6 +59,7 @@ function cargarPack(pack,prefijo){
   return packsCargando[pack];
 }
 function packDe(ruta){
+  if(ruta.indexOf('caras-dinastia/')===0)return ['caras-dinastia','caras-dinastia/'];
   if(ruta.indexOf('caras/')===0)return ['caras','caras/'];
   var m=ruta.match(/^caras-regen\/([^\/]+)\//);
   if(m)return [m[1],'caras-regen/'+m[1]+'/'];

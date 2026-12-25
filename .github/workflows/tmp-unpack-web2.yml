@@ -1,0 +1,26 @@
+name: tmp-unpack-web2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack web zip into docs
+        run: |
+          git pull origin main || true
+          curl -L -o /tmp/web-batuki.zip "https://github.com/MalakarvosDarkSong/inazumismo-batuki-league/releases/download/v0.5.6/web-batuki.zip"
+          rm -rf /tmp/webx && mkdir -p /tmp/webx
+          unzip -o -q /tmp/web-batuki.zip -d /tmp/webx
+          SRC=/tmp/webx
+          if [ ! -f "$SRC/index.html" ]; then SRC=$(dirname "$(find /tmp/webx -name index.html | head -1)"); fi
+          echo "SRC=$SRC"
+          rm -rf docs && mkdir -p docs
+          cp -a "$SRC"/. docs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs
+          git status --short
+          git commit -m "Actualizar web a 0.5.6" || echo "sin cambios"
+          git push

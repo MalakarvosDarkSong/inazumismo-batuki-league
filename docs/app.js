@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.5.4 */
 const VERSION='0.5.4';
-const VERSION_CODE=58;
+const VERSION_CODE=59;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -23387,6 +23387,43 @@ function palmaresHTML(quien){
    ' <span class="mut">'+anoTemporada(x.temporada)+(x.club!=null&&G.equipos[x.club]?' · '+esc(G.equipos[x.club].short):'')+
    (x.cifra?' · '+esc(x.cifra):'')+'</span></div>').join('')+'</div>';
 }
+/* Migración hijos/cesiones: el sistema viejo se llevaba a la cantera del
+   club destino a los hijos de un padre cedido. Si el padre sigue cedido y
+   el hijo sigue en esa cantera, vuelve a la del club dueño aunque ahora
+   tenga 18+. No se toca a quien tenga evidencia de fichaje independiente
+   por ese club (evento de venta/opción/libre/trueque a ese destino), ni se
+   reescribe la historia si la cesión ya terminó. Idempotente. */
+function evidenciaFichajeIndependienteHijo(h,clubId){
+ return (h.eventos||[]).some(ev=>ev&&ev.a===clubId&&
+  ['venta','opcion','libre','trueque'].includes(ev.tipo));
+}
+function migrar056(G){
+ if(!G||G.version056)return G;
+ const devueltos=[];
+ G.equipos.forEach(destino=>{
+  (destino.jugadores||[]).filter(p=>p.cedidoDe!=null&&G.equipos[p.cedidoDe]).forEach(padre=>{
+   const dueno=G.equipos[padre.cedidoDe];
+   if(!dueno.cantera)dueno.cantera=[];
+   const hijos=(destino.cantera||[]).filter(h=>h.esRegen&&
+    (h.padrePid===padre.pid||(padre.hijosPids||[]).includes(h.pid)||padre.hijoPid===h.pid)&&
+    !evidenciaFichajeIndependienteHijo(h,destino.id));
+   if(!hijos.length)return;
+   hacerHuecoCantera(G,dueno,hijos.filter(h=>!dueno.cantera.some(x=>x.pid===h.pid)).length);
+   hijos.forEach(h=>{
+    G.equipos.forEach(e=>{if(e.cantera)e.cantera=e.cantera.filter(x=>x.pid!==h.pid)});
+    h.equipo=dueno.id;h.padreClub=dueno.id;h.ultimoClub=dueno.id;
+    if(!dueno.cantera.some(x=>x.pid===h.pid))dueno.cantera.push(h);
+    if(!h.eventos)h.eventos=[];
+    h.eventos.push({temporada:G.temporada,tipo:'migracionCesion',de:destino.id,a:dueno.id});
+    devueltos.push({h:h,padre:padre,dueno:dueno,destino:destino});
+   });
+  });
+ });
+ if(devueltos.length)prensa026(G,'👑 Corrección de cantera: '+devueltos.map(x=>(x.h.full||x.h.n)+' vuelve a la cantera del '+x.dueno.short+', club dueño de su padre '+x.padre.n+' (la cesión no mueve hijos).').join(' '),
+  '👑 Academy correction: '+devueltos.map(x=>(x.h.full||x.h.n)+' returns to the '+x.dueno.short+' academy, his father '+x.padre.n+"'s owner club (loans do not move sons).").join(' '));
+ G.version056=true;return G;
+}
+
 function asegurarDatos(G){
  if(!G)return G;
  if(!G.ajustes)G.ajustes={sonido:true,vibracion:true,velocidad:1,cambiosAuto:false,cambiosAutoNum:5};
@@ -23476,13 +23513,14 @@ function asegurarDatos(G){
  migrar053(G); // 0.5.3: nombres España y caras nuevas
  migrar054(G); // fantasma 0.5.3: referencias de nombre y caras recortadas bien
  migrar055(G); // 0.5.4: Sub25, nadie retirado joven, cantera 80
+ migrar056(G); // fantasma 0.5.4: hijos de cedidos vuelven al club dueño
  asegurarSexoCarasRegen(G); // 0.5.2: chico/chica y hermanos sin repetir cara
  asegurarPuestosNuevos(G); // 0.5.2: puestos nuevos si ya hay regens
  asegurarTopeCantera(G); // 0.5.4: cantera máximo 80
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
  enlazarCargos(G);
- G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version=VERSION;
+ G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version=VERSION;
  return G;
 }
 function crearPartida(miEquipo){
@@ -23502,7 +23540,7 @@ function crearPartida(miEquipo){
   asegurarCapitania(G,e,{temporada:1})});
  sincronizarCapitanes(G);
  G.copa=crearCopa(G);
- G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;
+ G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;
  inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);
  return G;
 }
@@ -25333,31 +25371,94 @@ function plantillaValida(e,extra,quitar){
  }
  return null;
 }
-/* 0.3.9/0.5.1: si el padre cambia de club, sus hijos canteranos
-   (en la cantera Sub21) se van con él a la cantera del nuevo
-   club. El hijo ya subido al primer equipo se queda donde está. */
-function moverHijosCanteraConPadre(G,padre,destino){
- if(!G||!padre||!destino)return [];
- const hijos=(padre.hijosPids&&padre.hijosPids.length)?padre.hijosPids:(padre.hijoPid!=null?[padre.hijoPid]:[]);
+/* 0.5.4 fantasma (hijos y cesiones, aprobado 2026-12-25):
+   - En cesión no se mueve ningún hijo: la cantera sigue en el club dueño.
+   - En fichaje definitivo solo siguen al padre los hijos que estén en la
+     cantera del club anterior/dueño y tengan 14, 15, 16 o 17 años en el
+     momento efectivo. Desde los 18 no se mueven; un hijo ya en el primer
+     equipo tampoco. Cada hijo se juzga por separado.
+   - Un hijo fichado independientemente desde los 19 no es arrastrado: o
+     ya tiene 18+ o ya no está en la cantera del club anterior/dueño. */
+function hijosDePadreObjetos(G,padre){
+ const ids=new Set(padre.hijosPids||[]);if(padre.hijoPid!=null)ids.add(padre.hijoPid);
+ const out=[];ids.forEach(pid=>{const h=jugadorPorId(G,pid);if(h&&h.esRegen)out.push(h)});
+ G.equipos.forEach(e=>(e.cantera||[]).forEach(h=>{
+  if(h.esRegen&&h.padrePid===padre.pid&&!out.some(x=>x.pid===h.pid))out.push(h)}));
+ return out;
+}
+function resumenHijosPadre(G,padre,origen){
+ const hijos=hijosDePadreObjetos(G,padre);
+ const enCanteraOrigen=hijos.filter(h=>origen&&h.equipo===origen.id&&enCantera(G,h));
+ return {
+  siguen:enCanteraOrigen.filter(h=>h.edad>=14&&h.edad<=17),
+  quedan18:enCanteraOrigen.filter(h=>h.edad>=18),
+  primerEquipo:hijos.filter(h=>origen&&h.equipo===origen.id&&origen.jugadores.some(x=>x.pid===h.pid)),
+  canteraDueno:enCanteraOrigen
+ };
+}
+function listaHijosTxt(hijos){return hijos.map(h=>(h.full||h.n)+' ('+h.edad+')').join(', ')}
+function textoHijosFichajeHTML(G,padre,origen,destino){
+ if(!padre||!origen)return '';
+ const r=resumenHijosPadre(G,padre,origen);
+ if(!r.siguen.length&&!r.quedan18.length&&!r.primerEquipo.length)return '';
+ const partesEs=[],partesEn=[];
+ if(r.siguen.length){
+  partesEs.push('le seguirán a la cantera '+(destino?'del '+destino.short:'del club comprador')+': <b>'+esc(listaHijosTxt(r.siguen))+'</b> (14-17 años)');
+  partesEn.push('will follow him to '+(destino?'the '+destino.short+' academy':'the buying club academy')+': <b>'+esc(listaHijosTxt(r.siguen))+'</b> (aged 14-17)');
+ }
+ if(r.quedan18.length){
+  partesEs.push('se quedan en la cantera del '+origen.short+' por tener 18 o más: <b>'+esc(listaHijosTxt(r.quedan18))+'</b>');
+  partesEn.push('stay in the '+origen.short+' academy because they are 18 or older: <b>'+esc(listaHijosTxt(r.quedan18))+'</b>');
+ }
+ if(r.primerEquipo.length){
+  partesEs.push('no se mueve quien ya está en el primer equipo: <b>'+esc(listaHijosTxt(r.primerEquipo))+'</b>');
+  partesEn.push('anyone already in the first team does not move: <b>'+esc(listaHijosTxt(r.primerEquipo))+'</b>');
+ }
+ return '<div class="aviso">👑 '+L('Hijos: '+partesEs.join('; ')+'.','Sons: '+partesEn.join('; ')+'.')+'</div>';
+}
+function textoHijosCesionHTML(G,padre,dueno){
+ if(!padre||!dueno)return '';
+ const r=resumenHijosPadre(G,padre,dueno);
+ const lista=r.canteraDueno.length?' <b>'+esc(listaHijosTxt(r.canteraDueno))+'</b>':'';
+ return '<div class="aviso">👑 '+L('En cesión no se mueve ningún hijo: su cantera se queda en el club dueño, el '+dueno.short+'.'+(lista?' Hijos en esa cantera:'+lista+'.':''),
+  'No son moves on loan: his academy stays at the owner club, '+dueno.short+'.'+(lista?' Sons in that academy:'+lista+'.':''))+'</div>';
+}
+function moverHijosCanteraConPadre(G,padre,destino,origen){
+ if(!padre||!destino||(origen&&origen.id===destino.id))return [];
+ const hijos=hijosDePadreObjetos(G,padre).filter(h=>
+  h.edad>=14&&h.edad<=17&&enCantera(G,h)&&(!origen||h.equipo===origen.id));
  if(!hijos.length)return [];
  if(!destino.cantera)destino.cantera=[];
- const nHijosFuera=hijos.filter(pid=>!destino.cantera.some(x=>x.pid===pid)).length;
- if(nHijosFuera)hacerHuecoCantera(G,destino,nHijosFuera);
+ const yaEstan=new Set(destino.cantera.map(h=>h.pid));
+ hacerHuecoCantera(G,destino,hijos.filter(h=>!yaEstan.has(h.pid)).length);
  const movidos=[];
- G.equipos.forEach(e=>{
-  if(e.id===destino.id||!e.cantera)return;
-  e.cantera=e.cantera.filter(h=>{
-   if(hijos.includes(h.pid)&&h.esRegen&&h.edad<22){
-    h.equipo=destino.id;h.padreClub=destino.id;
-    if(!destino.cantera.some(x=>x.pid===h.pid))destino.cantera.push(h);
-    movidos.push(h);return false;
-   }
-   return true;
-  });
+ hijos.forEach(h=>{
+  const deId=h.equipo;
+  G.equipos.forEach(e=>{if(e.cantera)e.cantera=e.cantera.filter(x=>x.pid!==h.pid)});
+  h.equipo=destino.id;h.padreClub=destino.id;h.ultimoClub=destino.id;
+  if(!destino.cantera.some(x=>x.pid===h.pid))destino.cantera.push(h);
+  if(!h.eventos)h.eventos=[];
+  h.eventos.push({temporada:G.temporada,tipo:'canteraPadre',de:deId,a:destino.id});
+  movidos.push(h);
  });
- if(movidos.length&&G.prensa)prensa026(G,'🌱 '+movidos.map(h=>h.full||h.n).join(' y ')+' se va'+(movidos.length>1?'n':'')+' con su padre '+padre.n+' a la cantera del '+destino.short+'.',
-  '🌱 '+movidos.map(h=>h.full||h.n).join(' and ')+' go'+(movidos.length>1?'':'es')+' with his father '+padre.n+' to the '+destino.short+' academy.');
+ if(movidos.length&&G.prensa)prensa026(G,'👑 '+listaHijosTxt(movidos)+' se '+(movidos.length===1?'va':'van')+' con su padre a la cantera del '+destino.short+' (14-17 años). Los de 18 o más no se mueven.',
+  '👑 '+listaHijosTxt(movidos)+' '+(movidos.length===1?'goes':'go')+' with their father to the '+destino.short+' academy (aged 14-17). Those aged 18 or older do not move.');
  return movidos;
+}
+function clubAnteriorPadreStaff(G,padre,nuevo,destino){
+ const activo=estaEnStaffActivo(G,padre.pid);
+ if(activo&&activo.equipo)return activo.equipo;
+ const cargos=padre.cargos||[];
+ if(cargos.length){const ultimo=cargos[cargos.length-1];if(G.equipos[ultimo.club])return G.equipos[ultimo.club]}
+ if(nuevo&&nuevo.clubOrigen!=null&&(!destino||nuevo.clubOrigen!==destino.id)&&G.equipos[nuevo.clubOrigen])
+  return G.equipos[nuevo.clubOrigen];
+ return ultimoClubDe(G,padre);
+}
+function moverHijosPadreStaff(G,padre,destino,nuevo,origen){
+ if(!padre||!destino)return [];
+ const de=origen||clubAnteriorPadreStaff(G,padre,nuevo,destino);
+ if(!de||de.id===destino.id)return [];
+ return moverHijosCanteraConPadre(G,padre,destino,de);
 }
 function moverJugador(G,p,destino,precio,cesion,opts){
  opts=opts||{};
@@ -25365,6 +25466,7 @@ function moverJugador(G,p,destino,precio,cesion,opts){
  const eraCargo=origen.capitan===p.pid;
  const eraVice=origen.vicecapitan===p.pid;
  const esRetorno=!cesion&&p.cedidoDe===destino.id;
+ const duenoAnterior=p.cedidoDe!=null?G.equipos[p.cedidoDe]:origen;
  origen.jugadores=origen.jugadores.filter(x=>x!==p);
  destino.jugadores.push(p);
  if(cesion){
@@ -25372,7 +25474,12 @@ function moverJugador(G,p,destino,precio,cesion,opts){
   p.cesion={de:origen.id,opcion:opts.opcion||null,salario:opts.salario||'destino',temporada:G.temporada};
  }else{p.cedidoDe=null;p.cesion=null}
  p.equipo=destino.id;
- moverHijosCanteraConPadre(G,p,destino); // hijos 14-15 en cantera le siguen
+ // Hijos: cesión y retorno no mueven a nadie. En definitivo solo siguen
+ // los de cantera de 14-17 desde el club dueño/anterior (si el padre estaba
+ // cedido y se vende a un tercero, salen de la cantera del dueño, no de la
+ // del club donde estaba cedido).
+ if(!cesion&&!esRetorno)moverHijosCanteraConPadre(G,p,destino,duenoAnterior);
+ p.ultimoClub=cesion?origen.id:destino.id;
  // dorsal: el elegido si está libre; si no, su habitual; si tampoco, el primer libre
  p.d=dorsalLibre(destino,opts.dorsal||p.dHab||p.d,p.pid);
  if(cesion){
@@ -25401,7 +25508,7 @@ function moverJugador(G,p,destino,precio,cesion,opts){
  if(!p.eventos)p.eventos=[];
  if(opts.evento!==false){
   if(cesion)p.eventos.push({temporada:G.temporada,tipo:'cesion',de:origen.id,a:destino.id,precio:precio,opcion:opts.opcion||null});
-  else if(precio>0)p.eventos.push({temporada:G.temporada,tipo:opts.opcionEjecutada?'opcion':'venta',de:origen.id,a:destino.id,precio:precio});
+  else if(precio>0)p.eventos.push({temporada:G.temporada,tipo:opts.opcionEjecutada?'opcion':'venta',de:(duenoAnterior?duenoAnterior.id:origen.id),a:destino.id,precio:precio});
  }
  p.ultimoMov=ventanaMercado(G);
  G.traspasos.unshift({temporada:G.temporada,jornada:G.jornada,jugador:p.n,de:origen.short,a:destino.short,precio:precio,cesion:!!cesion});
@@ -26113,7 +26220,10 @@ function resolverCedidos(G,decisiones){
    ingreso(G,destino,'fichajes',-opcion);ingreso(G,propietario,'ventas',opcion);
    if(!p.eventos)p.eventos=[];
    p.eventos.push({temporada:G.temporada+1,tipo:'opcion',de:propietario.id,a:destino.id,precio:opcion});
-   p.cedidoDe=null;p.cesion=null;
+   p.cedidoDe=null;p.cesion=null;p.ultimoClub=destino.id;
+   // Ejecutar la opción sí es fichaje definitivo: siguen solo los hijos
+   // de 14-17 en la cantera del antiguo dueño, edad de este momento.
+   moverHijosCanteraConPadre(G,p,destino,propietario);
    if(propietario.capitan===p.pid){
     cerrarCapitania(G,p,propietario.id,'capitan',G.temporada+1);propietario.capitan=null;
     asegurarCapitania(G,propietario,{anunciar:true,moral:true,temporada:G.temporada+1});
@@ -27840,6 +27950,7 @@ function vistaMercado(){
  if(G.ofertas.length&&e){
   html+='<h3>📩 Ofertas por tus jugadores</h3>'+G.ofertas.map((o,i)=>{const p=jugadorPorId(G,o.pid);
    return p?`<div class="card"><b>${esc(p.n)}</b> (${p.media}) · El ${clubLink(o.de)} ${o.tipo==='opcion'?'quiere pactar una <b>opción de compra</b> por tu cedido allí: pagaría':o.clausula?'ha pagado su <b>cláusula</b> de':'ofrece'} <b class="gold">${o.precio} M</b>${o.tipo==='opcion'?' si la ejecuta al final de la cesión. Si aceptas, queda registrada y podrá quedárselo por ese precio.':''}${o.clausula?'<div class="aviso">💎 Cláusula pagada: aún puedes negociar con él para que se quede. Si acepta, la cláusula se devuelve y la suya sube; si no, se va y cobras.</div>':''}
+   ${o.tipo==='opcion'?'<div class="aviso">👑 Pactar la opción no mueve hijos: solo si la ejecuta seguirán los de cantera de 14-17 años, con la edad de ese momento.</div>'+textoHijosFichajeHTML(G,p,e,G.equipos[o.de]):textoHijosFichajeHTML(G,p,e,G.equipos[o.de])}
    <div class="row">${o.clausula?`<button class="btn small" onclick="negociarClausulazoUI(${i})">🤝 Negociar para que se quede</button>`:''}<button class="btn small" onclick="aceptarOferta(${i})">${o.tipo==='opcion'?'Pactar la opción':o.clausula?'Confirmar salida':'Vender'}</button>
    ${o.clausula?'':`<button class="btn small sec" onclick="rechazarOferta(${i})">Rechazar</button>`}</div></div>`:''}).join('');
  }
@@ -28331,6 +28442,7 @@ const AYUDA=[
  <p>En tu plantilla, igual: <b>Vender</b> y <b>Ceder</b>. Las plantillas van de <b>18 a 30 jugadores</b> hasta que llegan los primeros regens y desde entonces el máximo es <b>50</b>, con al menos 1 jugador real por línea: si estás en el máximo no puedes fichar, y si estás en 18 no puedes vender ni ceder, porque 18 es el mínimo de plantilla. Un portero puede salir dejando 1 portero real: El Oculto cubre el segundo puesto.</p>
  <p><b>Pedir opción de compra durante la cesión:</b> si tienes un cedido sin opción, en su ficha puedes <b>pedirla a su club dueño</b> y negociar el precio (según su valor, contrato, rendimiento y derbi). Si pactáis, queda registrada y al final de la temporada podrás ejecutar la compra por ese precio, como cualquier opción. Y al revés: otros clubes pueden pedirte la opción por tus jugadores cedidos fuera; la oferta llega al Mercado y tú decides.</p>
  <p><b>Trueque de porteros:</b> si prefieres cambiar portero por portero en vez de comprarlo, está el trueque, <b>solo de porteros</b>: tu portero por el suyo, con <b>dinero añadido a favor de quien lo necesite</b> según la diferencia de valor (puedes proponer y te harán contraoferta). Cada portero se lleva su contrato y su sueldo, buscará su dorsal habitual y las plantillas quedan válidas. Nada de trueques de jugadores de campo.</p>
+ <p><b>Hijos y cesiones:</b> en cesión no se mueve ningún hijo, sea cual sea su edad. En fichaje definitivo solo siguen al padre los hijos que estén en cantera con <b>14, 15, 16 o 17 años</b>; desde los <b>18</b> se quedan y un hijo ya en el primer equipo tampoco se mueve. Lo mismo al ejecutar una opción de compra, al llegar por Ley Bosman, al firmar como agente libre o al fichar al padre retirado como staff o presidente. Un hijo fichado independientemente desde los 19 ya no es arrastrado.</p>
  <p><b>Dorsales:</b> quien llega elige dorsal entre los libres del 1 al 99; si su dorsal de siempre está libre, viene sugerido, y si está ocupado verás quién lo lleva. También puedes cambiar los dorsales de tu plantilla en pretemporada y con el mercado de invierno abierto. Nunca hay dos dorsales iguales en un equipo.</p>`],
  ['copa','🏆 Copa y Supercopa',`<p>La <b>Copa Batuki</b> es eliminatoria a partido único entre los 20 equipos: ronda previa, octavos, cuartos, semifinales y final. Si hay empate, prórroga. Los puntos de copa valen la mitad para los premios, y cada ronda paga taquilla y premio por pasar.</p>
  <p><b>La copa va por calendario:</b> cada ronda se desbloquea tras su jornada de liga —ronda previa tras la <b>4</b>, octavos tras la <b>10</b>, cuartos tras la <b>16</b>, semifinales tras la <b>24</b> y la <b>final tras la 32</b>—. No se puede jugar toda la copa seguida ni repetir la final: la final se juega <b>una sola vez</b> por temporada. Si una ronda se te pasa de fecha, puedes jugarla después, pero nunca dos rondas en la misma jornada. En la Central verás los próximos hitos y en la pantalla de la copa, su calendario con cada ronda y su fecha. Si al cerrar la temporada quedara alguna ronda sin jugar, se resuelve sola antes de la gala para que siempre haya campeón.</p>
@@ -28362,7 +28474,7 @@ const AYUDA=[
  ['edades','🎂 Edades, declive y retirada',`<p>Al empezar la partida <b>nadie es menor de edad</b>: todos los jugadores empiezan con <b>18 años</b>, y el staff y los presidentes tienen <b>al menos 18</b>. Si vienes de la 0.2.6, quien tuviera menos de 18 pasa a tener 18 al actualizar. Los <b>eternos</b> con edad imposible se quedan tal cual: no envejecen ni se retiran por edad.</p>
  <p>Cada temporada todos cumplen un año. Desde los <b>32</b> llega el declive: pierden <b>−1, −2, −3 y −4</b> de media por temporada (32, 33, 34, 35+). Ganar premios <b>solo lo frena</b>: cada 3 premios de la temporada reduce la pérdida en 1, hasta 2.</p>
  <p>La <b>retirada</b> es posible desde los 33 y <b>segura a los 36</b>. Desde que el padre cumple <b>34 años</b>, su <b>hijo regen de 16</b> puede entrar cada temporada en su cantera/club (40% a los 34, 65% a los 35) y coincidir con él en el campo; entre los <b>34 y los 36</b> puede haber <b>hasta dos hijos</b> (el segundo: 25% a los 35, 40% a los 36). Si no ha nacido ninguno al retirarse el padre, surge <b>seguro al menos uno</b> entonces en el club dueño: mira el tema <b>👑 Dinastías y regens</b>. Si la plantilla está llena (30), espera en la <b>cantera</b>: pestaña 🌱 Cantera en Plantilla, y súbele cuando haya hueco. Las plantillas siempre quedan entre 18 y 30, con 2 porteros y 1 capitán.</p>`],
- ['dinastias','👑 Dinastías y regens',`<p>Desde que el padre cumple <b>33 años</b>, su <b>hijo regen</b> puede entrar cada temporada con <b>14 años</b> en la cantera del club del padre en ese momento (<b>40%</b> a los 34 y <b>65%</b> a los 35 el primero), jugar la <b>Liga Sub21</b> de los 14 a los 21 si no sube antes, y con 16 cumplidos ya puede subir al primer equipo —antes de los 16 no juega con el primer equipo ni cubre huecos, eso lo hace El Oculto—: si el padre sigue en activo, padre e hijo pueden <b>coincidir en el campo</b> y hacer su <b>combinada familiar</b> (🤝, se hacen entre ellos antes que con nadie). Entre los <b>33 y los 45</b> del padre puede haber <b>hasta 4 hijos</b> por personaje, cada siguiente menos probable que el anterior, <b>también retirado o ejerciendo de staff o presidente</b> en otro club: el hijo va a la cantera del club del padre en ese momento, o de su <b>último club</b> si no tiene. Cada hermano lleva <b>nombre propio distinto</b>, la misma familia y apellido, la <b>cara de la generación siguiente</b> a la de su hermano, su línea sorteada con la tendencia familiar y sus técnicas heredadas como el primero; en la ficha de cada uno verás a su <b>hermano</b> y también pueden hacer la combinada familiar entre ellos. Si no ha nacido ninguno cuando el padre se retira, surge <b>seguro al menos uno</b> entonces, con 14 años en la cantera de su club dueño; y si se retira como <b>agente libre</b>, en la cantera de su <b>último club</b>. Si ya nació alguno, al retiro no nace otro por la retirada, pero puede seguir teniendo más hasta los 45. Ya no es un «II»: nace con <b>nombre propio + apellido familiar</b>, por ejemplo <b>Mateo Hiroto, hijo de Kira Hiroto</b>. En la camiseta lleva su nombre propio y el apellido de la familia <b>nunca se pierde</b>, generación tras generación.</p>
+ ['dinastias','👑 Dinastías y regens',`<p>Desde que el padre cumple <b>33 años</b>, su <b>hijo regen</b> puede entrar cada temporada con <b>14 años</b> en la cantera del <b>club dueño</b> del padre en ese momento —si está cedido, la del club que lo cede, no la del destino— (<b>40%</b> a los 34 y <b>65%</b> a los 35 el primero), jugar la <b>Liga Sub21</b> de los 14 a los 21 si no sube antes, y con 16 cumplidos ya puede subir al primer equipo —antes de los 16 no juega con el primer equipo ni cubre huecos, eso lo hace El Oculto—: si el padre sigue en activo, padre e hijo pueden <b>coincidir en el campo</b> y hacer su <b>combinada familiar</b> (🤝, se hacen entre ellos antes que con nadie). Entre los <b>33 y los 45</b> del padre puede haber <b>hasta 4 hijos</b> por personaje, cada siguiente menos probable que el anterior, <b>también retirado o ejerciendo de staff o presidente</b> en otro club: el hijo va a la cantera del <b>club dueño</b> del padre en ese momento —si está cedido, la del club que lo cede— o de su <b>último club</b> si no tiene. Cada hermano lleva <b>nombre propio distinto</b>, la misma familia y apellido, la <b>cara de la generación siguiente</b> a la de su hermano, su línea sorteada con la tendencia familiar y sus técnicas heredadas como el primero; en la ficha de cada uno verás a su <b>hermano</b> y también pueden hacer la combinada familiar entre ellos. Si no ha nacido ninguno cuando el padre se retira, surge <b>seguro al menos uno</b> entonces, con 14 años en la cantera de su club dueño; y si se retira como <b>agente libre</b>, en la cantera de su <b>último club</b>. Si ya nació alguno, al retiro no nace otro por la retirada, pero puede seguir teniendo más hasta los 45. Ya no es un «II»: nace con <b>nombre propio + apellido familiar</b>, por ejemplo <b>Mateo Hiroto, hijo de Kira Hiroto</b>. En la camiseta lleva su nombre propio y el apellido de la familia <b>nunca se pierde</b>, generación tras generación.</p>
  <p><b>¿De dónde sale su nombre?</b> Del <b>país del equipo donde estaba su padre cuando el hijo nació</b>, 14 años antes de entrar en cantera con 14: si entra a los 35 del padre, se restan 14 y el nombre es del país del club del padre a los 21, según el <b>historial de clubes por temporada</b> (si no hay registro de entonces, el club actual del padre). España, Alemania, Francia, Italia o Inglaterra, según los 20 equipos. En su ficha verás <b>«Hijo de:»</b> y, si tiene hermano, <b>«Hermano de:»</b>, ambos clicables. Los hermanos reales de la liga también se enlazan así en su ficha y en su panteón: los Trungus, los Murdock, los Ash, los Froste, los Baran, Victor y Vladimir Blade y Arkew e Icer. Cada país tiene una lista amplia de nombres con <b>probabilidad ponderada</b>: los nombres más comunes de ese país salen más a menudo y los raros, menos. Nunca se repite un nombre dentro de la misma dinastía —y jamás en las últimas 6 generaciones—, así que cada 6 generaciones no vuelve el mismo jugador ni se repite el ciclo. Tampoco se duplica el nombre de camiseta dentro de la misma plantilla si se puede evitar.</p>
  <p><b>Cadena de dinastía:</b> en su ficha verás «hijo de…», «nieto de…», «bisnieto de…», «tataranieto de…» y así hasta el <b>fundador</b>. Cada nombre es clicable y abre su ficha o su leyenda. La línea nunca se pierde, aunque el regen cambie de club.</p>
  <p><b>Chico o chica:</b> al nacer se decide, y el <b>nombre y la cara cuadran siempre</b>: nombre de chica con cara de chica y nombre de chico con cara de chico, cada uno de la lista de su país.</p>
@@ -28370,12 +28482,12 @@ const AYUDA=[
  <p><b>Su línea</b> se sortea con la tendencia de la familia. Según la línea del padre, las probabilidades (DEL/MED/DEF/POR) son: padre <b>DEL</b> 70/15/10/5; padre <b>MED</b> 15/70/10/5; padre <b>DEF</b> 10/15/70/5; padre <b>POR</b> 5/10/15/70. Y se mezclan <b>50% padre + 50% fundador</b>: una familia de delanteros seguirá sacando delanteros casi siempre, pero de vez en cuando saldrá un medio, un defensa o hasta un portero.</p>
  <p><b>Sus supertécnicas:</b> hereda <b>siempre la técnica principal del fundador</b> de la dinastía, más las <b>dos técnicas más usadas por su padre</b> en los partidos, y estrena <b>una o dos técnicas nuevas propias</b> según su línea. En su ficha verás de dónde viene cada una.</p>
  <p>Media inicial <b>entre 78 los malos y 84 los muy buenos</b>, y el <b>5% de cada camada nace crack sí o sí, entre 87 y 90</b> (si salen 100 regens, 5 cracks), <b>sin techo de potencial</b>: si gana premios, sube de media siempre; solo frena la puerta del platino (<b>98</b> con 3 TOTW estando en 97 y <b>99</b> con 5 TOTW estando en 98). El brillo dorado ✨ marca a quien puede igualar o superar a su padre: un regen de <b>95+</b> puede existir, pero es un salto generacional, no lo normal. Si sostiene una media alta, su base se consolida y sube, dorsal del padre si está libre y personalidad propia. La prensa le compara con su padre; sus estadísticas son separadas.</p>`],
- ['sub21','🌱 Liga Sub21, Sub25 y Golden Boy',`<p>Los 20 equipos tienen su espejo Sub21 —<b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>…— y cada jornada juegan su <b>liga, solo liga</b>: sin copa ni supercopa Sub21. Juegan los canteranos de <b>14 a 21 años</b> que no han subido al primer equipo; si a un Sub21 le falta una línea, la cubre <b>El Oculto de 75</b>, que se va solo cuando hay canteranos suficientes. La cantera tiene <b>máximo 80 canteranos</b>: si se llena, hace sitio el mayor y más flojo de 19 o más, que queda agente libre. Tu <b>entrenador Sub21</b> da un boost a tus canteranos según sus estrellas.</p><p>En <b>Liga → Liga Sub21</b> ves la clasificación, la jornada, los goleadores y los rankings Sub21, y en <b>Rankings e Historial → Estadísticas → 🌱 Sub21 · siempre</b> tienes goles, asistencias, paradas y porterías a cero Sub21 de toda la historia de tu partida, <b>sin contar para el Global histórico</b>: el rey del Sub21 lo sigue siendo por siglos. Quien sale del Sub21 lleva su marca de <b>retirado de Sub21</b>. No se guarda historial de partidos Sub21. El palmarés Sub21 de cada club cuenta <b>solo ligas ganadas</b>.</p><p><b>Media a la mitad:</b> cada jornada hay <b>TOTW Sub21</b> y <b>cada dos TOTW sube 1 de media</b>. El medio punto se ve en su ficha y se guarda entre temporadas. En la gala solo hay <b>cinco premios Sub21</b> —<b>Golden Boy</b> (el mejor Sub21, sin porteros), mejor portero Sub21, mejor goleador, mejor asistidor y mejor defensa Sub21— y dan <b>+1 entero de media</b>. Quien sube a los <b>16</b> al primer equipo sigue ganando <b>premios enteros</b> arriba: justo para los dos caminos.</p><p><b>Fichajes:</b> de <b>14 a 18 años son intocables</b>, nadie puede ficharles. Con <b>19 años en Sub21</b> ya pueden ser fichados por otro club pagando <b>compensación</b> (en Mercado → Sub21 fichables, o desde su ficha). Al cumplir <b>22</b> pasa a la <b>Liga Sub25</b> si no ha subido, y a los <b>26</b> se acaba la cantera: o <b>sube al primer equipo</b> de su club, o lo <b>ficha otro club</b> para su primer equipo, o queda <b>agente libre</b>. Si el padre cambia de club, su hijo canterano se va con él a la cantera del nuevo club; si el hijo ya subió al primer equipo, se queda donde está.</p><p><b>🌿 Liga Sub25:</b> al cumplir 22 no se acaba la cantera. Quien no ha subido al primer equipo pasa a la <b>Liga Sub25 (22 a 25 años)</b>, con sus 20 equipos espejo, clasificación, goleadores y rankings en <b>Premios → Liga Sub25</b> y en <b>Rankings → 🌿 Sub25 · siempre</b>, sin contar para el Global histórico. Cada dos <b>TOTW Sub25</b>, +1 de media, y en la gala hay cinco premios como los del Sub21 pero sin Golden Boy: <b>mejor jugador Sub25, mejor portero, goleador, asistidor y defensa Sub25</b>, también +1 entero. El palmarés Sub25 cuenta solo ligas y quien sale lleva su marca de <b>retirado de Sub25</b>. A los 26 sí: primer equipo, fichado por otro club o agente libre. La cantera tiene <b>80 plazas</b> para que convivan Sub21 y Sub25.</p>`],
+ ['sub21','🌱 Liga Sub21, Sub25 y Golden Boy',`<p>Los 20 equipos tienen su espejo Sub21 —<b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>…— y cada jornada juegan su <b>liga, solo liga</b>: sin copa ni supercopa Sub21. Juegan los canteranos de <b>14 a 21 años</b> que no han subido al primer equipo; si a un Sub21 le falta una línea, la cubre <b>El Oculto de 75</b>, que se va solo cuando hay canteranos suficientes. La cantera tiene <b>máximo 80 canteranos</b>: si se llena, hace sitio el mayor y más flojo de 19 o más, que queda agente libre. Tu <b>entrenador Sub21</b> da un boost a tus canteranos según sus estrellas.</p><p>En <b>Liga → Liga Sub21</b> ves la clasificación, la jornada, los goleadores y los rankings Sub21, y en <b>Rankings e Historial → Estadísticas → 🌱 Sub21 · siempre</b> tienes goles, asistencias, paradas y porterías a cero Sub21 de toda la historia de tu partida, <b>sin contar para el Global histórico</b>: el rey del Sub21 lo sigue siendo por siglos. Quien sale del Sub21 lleva su marca de <b>retirado de Sub21</b>. No se guarda historial de partidos Sub21. El palmarés Sub21 de cada club cuenta <b>solo ligas ganadas</b>.</p><p><b>Media a la mitad:</b> cada jornada hay <b>TOTW Sub21</b> y <b>cada dos TOTW sube 1 de media</b>. El medio punto se ve en su ficha y se guarda entre temporadas. En la gala solo hay <b>cinco premios Sub21</b> —<b>Golden Boy</b> (el mejor Sub21, sin porteros), mejor portero Sub21, mejor goleador, mejor asistidor y mejor defensa Sub21— y dan <b>+1 entero de media</b>. Quien sube a los <b>16</b> al primer equipo sigue ganando <b>premios enteros</b> arriba: justo para los dos caminos.</p><p><b>Fichajes:</b> de <b>14 a 18 años son intocables</b>, nadie puede ficharles. Con <b>19 años en Sub21</b> ya pueden ser fichados por otro club pagando <b>compensación</b> (en Mercado → Sub21 fichables, o desde su ficha). Al cumplir <b>22</b> pasa a la <b>Liga Sub25</b> si no ha subido, y a los <b>26</b> se acaba la cantera: o <b>sube al primer equipo</b> de su club, o lo <b>ficha otro club</b> para su primer equipo, o queda <b>agente libre</b>. En <b>cesión</b> no se mueve ningún hijo: la cantera se queda en el <b>club dueño</b>. En <b>fichaje definitivo</b> solo siguen al padre los hijos de cantera de <b>14, 15, 16 o 17 años</b>; desde los <b>18</b> se quedan, y quien ya está en el primer equipo tampoco se mueve.</p><p><b>🌿 Liga Sub25:</b> al cumplir 22 no se acaba la cantera. Quien no ha subido al primer equipo pasa a la <b>Liga Sub25 (22 a 25 años)</b>, con sus 20 equipos espejo, clasificación, goleadores y rankings en <b>Premios → Liga Sub25</b> y en <b>Rankings → 🌿 Sub25 · siempre</b>, sin contar para el Global histórico. Cada dos <b>TOTW Sub25</b>, +1 de media, y en la gala hay cinco premios como los del Sub21 pero sin Golden Boy: <b>mejor jugador Sub25, mejor portero, goleador, asistidor y defensa Sub25</b>, también +1 entero. El palmarés Sub25 cuenta solo ligas y quien sale lleva su marca de <b>retirado de Sub25</b>. A los 26 sí: primer equipo, fichado por otro club o agente libre. La cantera tiene <b>80 plazas</b> para que convivan Sub21 y Sub25.</p>`],
  ['contratos','🤝 Contratos y negociación',`<p>Todos cobran un <b>sueldo real desde el inicio</b>, también el presidente. En la ficha de cada jugador ves edad, personalidad, agente, años de contrato, sueldo, <b>cláusula</b>, bonus por premio y rol prometido. La <b>masa salarial</b> real se paga cada jornada y se ve en Plantilla y Finanzas.</p>
  <p>Con <b>🤝 Negociar contrato</b> negocias por rondas: años, sueldo, cláusula, prima (se paga ya), bonus por premio y rol prometido (estrella, titular, rotación o promesa). Su <b>agente tiene carácter</b> (duro, codicioso, leal, paciente o mediático): contraoferta, tiene una línea roja y si la negociación se rompe la moral cae. Prometer titularidad y no darle minutos también enfada.</p>
  <p><b>Un jugador cedido no puede renovar con el club donde está cedido.</b> Su contrato es con su <b>club dueño</b>: solo puede renovar con él —aunque esté jugando cedido en otro sitio— o quedarse en el club de la cesión si al acabar se <b>ejecuta la opción de compra</b>. En su ficha el botón de negociar sale bloqueado con la explicación, y la IA cumple la misma regla: si tu cedido entra en último año, la prensa te avisa para que renueves tú como dueño.</p>
  <p>En su <b>último año</b>, desde enero puede firmar un preacuerdo y marcharse <b>libre</b> en verano: la Central te avisa. Y si alguien <b>paga su cláusula</b>, no se va sí o sí: recibes un <b>correo importante</b> y puedes negociar con él en el Mercado para que se quede (sueldo, cláusula que sube y rol; decide por moral, personalidad, proyecto y dinero). Si se queda, la cláusula pagada se devuelve. Si el clausulazo lo haces tú, el club vendedor puede hacer lo mismo y retenerle.</p>
- <p><b>Ley Bosman (precontrato gratis):</b> desde <b>enero</b> (jornada 20), en la ficha de un jugador <b>rival en su último año</b> aparece el botón <b>«🆓 Ley Bosman»</b> (también en <b>Mercado</b>, aunque el mercado de traspasos esté cerrado). Negocias con él y su agente igual que un contrato —años, sueldo, cláusula, prima, bonus y rol— <b>sin pagar traspaso</b> a su club. Si firma, sigue jugando allí hasta final de temporada y en <b>verano llega libre</b> a tu equipo con el contrato pactado; la prima se paga al firmar. Te llega un <b>correo importante</b> al firmar y otro al llegar. Ojo: la <b>IA hace lo mismo</b> con tus jugadores en último año —te avisa con correo importante— El precontrato firmado es <b>vinculante</b>: su club ya <b>no puede renovarle</b> para anularlo; si se hace, se hace. Un cedido no puede firmar precontrato: su contrato es de su club dueño.</p><p><b>El Oculto:</b> si un club se queda <b>corto de plantilla o de una línea</b> —menos de 18 jugadores reales, menos de 2 porteros o menos de 4 defensas, medios o delanteros— entra <b>El Oculto de esa posición</b>, un NPC de <b>media 75</b> con cara de «?», <b>uno por cada hueco</b> que falte. <b>Cada club tiene los suyos</b>: puede haber muchos El Oculto a la vez, sin límite. Se va solo en cuanto el club vuelve a tener <b>jugadores reales suficientes</b>. No se puede fichar, vender, ceder, renovar ni hacer capitán, y no gana premios ni sube de media.</p><p><b>Sin canteranos inventados:</b> los únicos jóvenes nuevos son los <b>hijos regen</b> de los jugadores (norma 34-36 del padre). Si falta gente, lo cubre El Oculto, no un canterano con nombre al azar. Los canteranos de relleno que ya existían en partidas anteriores se convierten en <b>El Oculto</b> de su posición y se van cuando haya reales suficientes. Los únicos canteranos son los <b>hijos de los jugadores</b>: cantera de los <b>14 a los 16 años</b>, y con <b>16 cumplidos</b> ya pueden subir al primer equipo; antes no juegan ni cubren huecos. Si el padre cambia de club, solo sus hijos canteranos (14-15) se van con él a la cantera del nuevo club; el hijo ya en el primer equipo se queda.</p>
+ <p><b>Ley Bosman (precontrato gratis):</b> desde <b>enero</b> (jornada 20), en la ficha de un jugador <b>rival en su último año</b> aparece el botón <b>«🆓 Ley Bosman»</b> (también en <b>Mercado</b>, aunque el mercado de traspasos esté cerrado). Negocias con él y su agente igual que un contrato —años, sueldo, cláusula, prima, bonus y rol— <b>sin pagar traspaso</b> a su club. Si firma, sigue jugando allí hasta final de temporada y en <b>verano llega libre</b> a tu equipo con el contrato pactado; la prima se paga al firmar. Te llega un <b>correo importante</b> al firmar y otro al llegar. Ojo: la <b>IA hace lo mismo</b> con tus jugadores en último año —te avisa con correo importante— El precontrato firmado es <b>vinculante</b>: su club ya <b>no puede renovarle</b> para anularlo; si se hace, se hace. Un cedido no puede firmar precontrato: su contrato es de su club dueño.</p><p><b>El Oculto:</b> si un club se queda <b>corto de plantilla o de una línea</b> —menos de 18 jugadores reales, menos de 2 porteros o menos de 4 defensas, medios o delanteros— entra <b>El Oculto de esa posición</b>, un NPC de <b>media 75</b> con cara de «?», <b>uno por cada hueco</b> que falte. <b>Cada club tiene los suyos</b>: puede haber muchos El Oculto a la vez, sin límite. Se va solo en cuanto el club vuelve a tener <b>jugadores reales suficientes</b>. No se puede fichar, vender, ceder, renovar ni hacer capitán, y no gana premios ni sube de media.</p><p><b>Sin canteranos inventados:</b> los únicos jóvenes nuevos son los <b>hijos regen</b> de los jugadores (norma 34-36 del padre). Si falta gente, lo cubre El Oculto, no un canterano con nombre al azar. Los canteranos de relleno que ya existían en partidas anteriores se convierten en <b>El Oculto</b> de su posición y se van cuando haya reales suficientes. Los únicos canteranos son los <b>hijos de los jugadores</b>: cantera de los <b>14 a los 16 años</b>, y con <b>16 cumplidos</b> ya pueden subir al primer equipo; antes no juegan ni cubren huecos. En <b>cesión</b> no se mueve ningún hijo: quedan en la cantera del <b>club dueño</b>, y un hijo que nazca durante la cesión entra también allí. En <b>fichaje definitivo</b> solo siguen al padre los hijos de cantera de <b>14 a 17 años</b> en el momento efectivo; desde los <b>18</b> no se mueven, ni tampoco quien ya está en el primer equipo. Pactar una opción o un precontrato Bosman no mueve a nadie hasta ejecutar la compra o llegar en verano.</p>
  <p><b>Agentes libres:</b> quien acaba contrato sin renovar ni precontrato y no encuentra club queda <b>libre</b>. En <b>Mercado → Agentes libres</b> los ves todos y puedes <b>ficharles gratis en cualquier momento</b>, con el mercado abierto o cerrado, negociando su contrato desde su ficha. La IA también ficha agentes libres. Si un agente libre se retira sin hijos, su hijo seguro entra en la cantera de su <b>último club</b>. <b>Nadie se retira joven por estar sin equipo:</b> un agente libre sigue buscando club y solo se retira a edad de retirarse (33+).</p>
  <p>El staff también negocia igual (años, sueldo, prima y bonus), tiene <b>nivel de 1 a 5 estrellas</b> con efecto real y otros clubes pueden tentarle en su último año.</p>`],
  ['leyendas','🏛️ Leyendas y staff',`<p>Un jugador se convierte en <b>leyenda de su club</b> solo con <b>5 trofeos con ese club</b>, <b>10 años en el club</b> o <b>6 años de capitán</b>. Ganar un solo trofeo no basta. Su carta dorada vive en la página del club y en la pestaña Leyendas de tu plantilla, con sus datos y enlace a su hijo regen, que sigue la dinastía con su nombre propio y el apellido familiar.</p>
@@ -28451,10 +28563,10 @@ const AYUDA_EN={
  <p>Example: <b>3 goals = 32 merits</b> (30 + 2 hat-trick) and <b>1 goal + 3 assists = 34</b>: the assist player wins, because he took part in 4 goals (minutes and result add the same for both if they play the same). To be MVP you need <b>20 minutes</b> or an exceptional cameo (2+ goals, 3+ goal involvements or 2+ penalties saved): a sub coming on in the 89th minute cannot steal the MVP from a hat-trick. Ties are broken by goal involvements, then minutes played, then lower overall.</p>
  <p>When your match ends you will see the <b>summary of what happened</b>: goals with minute and assist, cards, substitutions, injuries, the MVP with his <b>merit breakdown</b> and the <b>runner-up</b> one, plus key stats. Simulated matchday games keep the same summary in <b>League</b> (📋 button) and cup games in their round.</p>`],
   edades:['🎂 Ages, decline and retirement',`<p>At the start of the game <b>nobody is underage</b>: every player starts at <b>18</b>, and staff and presidents are <b>at least 18</b>. Coming from 0.2.6, anyone under 18 becomes 18 when you update. <b>Eternals</b> with impossible ages stay exactly as they are: they do not age or retire by age.</p><p>Everyone ages one year per season. From <b>32</b> decline arrives: <b>−1, −2, −3 and −4</b> overall per season (32, 33, 34, 35+). Awards <b>only slow it down</b>: every 3 awards in a season reduce the loss by 1, up to 2.</p><p><b>Retirement</b> is possible from 33 and <b>certain at 36</b>. Once the father turns <b>34</b>, his <b>16-year-old regen son</b> can join his academy/club each season (40% at 34, 65% at 35) and share the pitch with him; between <b>34 and 36</b> there can be <b>up to two sons</b> (the second: 25% at 35, 40% at 36). If none has been born when the father retires, <b>at least one</b> arrives <b>for certain</b> then at the owner club: see the <b>👑 Dynasties and regens</b> topic. With a full squad (30) he waits in the <b>academy</b>: the 🌱 Academy tab in Squad, promote him when there is room. Squads always stay between 18 and 30, with 2 goalkeepers and 1 captain.</p>`],
-  dinastias:['👑 Dynasties and regens',`<p>Once the father turns <b>33</b>, his <b>regen son</b> can join each season at <b>14</b> in the academy of his father's club at that moment, play the <b>U21 League</b> from 14 to 21 if he is not promoted first, and, once 16, be promoted to the first team — before 16 he does not play for the first team or cover gaps, that is The Hidden One's job — (<b>40%</b> at 34 and <b>65%</b> at 35 for the first): father and son can <b>share the pitch</b> and pull off their <b>family combination move</b> (🤝, done between them before anyone else). Between the father's <b>33 and 45</b> there can be <b>up to 4 sons</b> per character, each next one less likely than the last, <b>even retired or working as staff or president</b> at another club: the son goes to the academy of his father's club at that moment, or of his <b>last club</b> if he has none. Each brother has a <b>different given name</b>, the same family and surname, the <b>face of the generation after</b> his brother's, his line drawn with the family tendency and his inherited techniques just like the first; each card shows his <b>brother</b>, and they can also pull off the family combination move between themselves. If none has been born when the father retires, <b>at least one</b> arrives <b>for certain</b> then, aged 14 in the owner club academy; and if he retires as a <b>free agent</b>, in his <b>last club</b> academy. If one was already born, retirement itself brings no extra son, but he can keep having more until 45. He is no longer a “II”: he is born with a <b>given name + the family surname</b>, for example <b>Mateo Hiroto, son of Kira Hiroto</b>. His shirt carries his given name and the family surname is <b>never lost</b>, generation after generation.</p><p><b>Where does his name come from?</b> From the <b>country of the team his father was at when the son was born</b>, 14 years before he joins the academy at 14: if he joins when his father is 35, subtract 14 and the name comes from the country of the father's club at 21, following the <b>club history by season</b> (with no record from back then, the father's current club). Spain, Germany, France, Italy or England, following the 20 teams. His card shows <b>“Son of:”</b> and, if he has a brother, <b>“Brother of:”</b>, both clickable. The league's real brothers are linked the same way on their cards and in their pantheon: the Trungus, Murdock, Ash, Froste and Baran brothers, Victor and Vladimir Blade, and Arkew and Icer. Each country has a large name list with <b>weighted probability</b>: the most common names in that country come up more often, the rare ones less. A name is never repeated inside the same dynasty — and never within the last 6 generations — so every 6 generations you do not get the same player again and the cycle does not repeat. Shirt names are also kept unique inside the same squad whenever possible.</p><p><b>Dynasty chain:</b> his card shows “son of…”, “grandson of…”, “great-grandson of…”, “great-great-grandson of…” and so on up to the <b>founder</b>. Every name is clickable and opens that player's card or legend. The line is never lost, even if the regen changes club.</p><p><b>Boy or girl:</b> it is decided at birth, and <b>name and face always match</b>: a girl name with a girl face and a boy name with a boy face, each from his country list.</p>
+  dinastias:['👑 Dynasties and regens',`<p>Once the father turns <b>33</b>, his <b>regen son</b> can join each season at <b>14</b> in the academy of his father's <b>owner club</b> at that moment — if he is on loan, the club that loaned him out, not the destination — play the <b>U21 League</b> from 14 to 21 if he is not promoted first, and, once 16, be promoted to the first team — before 16 he does not play for the first team or cover gaps, that is The Hidden One's job — (<b>40%</b> at 34 and <b>65%</b> at 35 for the first): father and son can <b>share the pitch</b> and pull off their <b>family combination move</b> (🤝, done between them before anyone else). Between the father's <b>33 and 45</b> there can be <b>up to 4 sons</b> per character, each next one less likely than the last, <b>even retired or working as staff or president</b> at another club: the son goes to the academy of his father's <b>owner club</b> at that moment — if he is on loan, the club that loaned him out — or of his <b>last club</b> if he has none. Each brother has a <b>different given name</b>, the same family and surname, the <b>face of the generation after</b> his brother's, his line drawn with the family tendency and his inherited techniques just like the first; each card shows his <b>brother</b>, and they can also pull off the family combination move between themselves. If none has been born when the father retires, <b>at least one</b> arrives <b>for certain</b> then, aged 14 in the owner club academy; and if he retires as a <b>free agent</b>, in his <b>last club</b> academy. If one was already born, retirement itself brings no extra son, but he can keep having more until 45. He is no longer a “II”: he is born with a <b>given name + the family surname</b>, for example <b>Mateo Hiroto, son of Kira Hiroto</b>. His shirt carries his given name and the family surname is <b>never lost</b>, generation after generation.</p><p><b>Where does his name come from?</b> From the <b>country of the team his father was at when the son was born</b>, 14 years before he joins the academy at 14: if he joins when his father is 35, subtract 14 and the name comes from the country of the father's club at 21, following the <b>club history by season</b> (with no record from back then, the father's current club). Spain, Germany, France, Italy or England, following the 20 teams. His card shows <b>“Son of:”</b> and, if he has a brother, <b>“Brother of:”</b>, both clickable. The league's real brothers are linked the same way on their cards and in their pantheon: the Trungus, Murdock, Ash, Froste and Baran brothers, Victor and Vladimir Blade, and Arkew and Icer. Each country has a large name list with <b>weighted probability</b>: the most common names in that country come up more often, the rare ones less. A name is never repeated inside the same dynasty — and never within the last 6 generations — so every 6 generations you do not get the same player again and the cycle does not repeat. Shirt names are also kept unique inside the same squad whenever possible.</p><p><b>Dynasty chain:</b> his card shows “son of…”, “grandson of…”, “great-grandson of…”, “great-great-grandson of…” and so on up to the <b>founder</b>. Every name is clickable and opens that player's card or legend. The line is never lost, even if the regen changes club.</p><p><b>Boy or girl:</b> it is decided at birth, and <b>name and face always match</b>: a girl name with a girl face and a boy name with a boy face, each from his country list.</p>
  <p><b>Family face:</b> every lineage has <b>12 faces</b>: 6 boy and 6 girl (longer hair), from generation 2 to 7; after that the cycle is shuffled into a different order so the same sequence does not repeat. <b>Siblings never share a face</b>. No sticker on top: the face is their own.</p><p><b>His line</b> is drawn with the family tendency. By the father's line, the probabilities (DEL/MED/DEF/POR) are: father <b>DEL</b> 70/15/10/5; father <b>MED</b> 15/70/10/5; father <b>DEF</b> 10/15/70/5; father <b>POR</b> 5/10/15/70. They are mixed <b>50% father + 50% founder</b>: a family of forwards will keep producing forwards almost always, but now and then a midfielder, a defender or even a goalkeeper will appear.</p><p><b>His special moves:</b> he always inherits the <b>dynasty founder's main move</b>, plus the <b>two moves his father used most</b> in matches, and he brings <b>one or two brand-new moves of his own</b> for his line. His card shows where each one comes from.</p><p>Starting overall <b>between 78 for the weak ones and 84 for the very good</b>, with <b>no potential ceiling</b>: if he wins awards, his overall always rises; only the platinum gate holds him back (<b>98</b> with 3 TOTW while at 97 and <b>99</b> with 5 TOTW while at 98). The golden spark ✨ marks who may match or surpass his father: a <b>95+</b> regen can exist, but it is a generational leap, not the norm. If he sustains a high overall, his base consolidates and rises, his father's shirt number if free and his own personality. The press compares him to his father; his stats are kept separate.</p>`],
-  sub21:['🌱 U21 and U25 Leagues and Golden Boy',`<p>All 20 teams have their mirror U21 side — <b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>… — and every matchday they play their <b>league, league only</b>: no U21 cup or super cup. Academy players aged <b>14 to 21</b> who have not been promoted to the first team play here; if a U21 side is short in a line, <b>The Hidden One (75)</b> covers it and leaves on his own once there are enough academy players. The academy holds a <b>maximum of 80 academy players</b>: if it fills up, the oldest and weakest aged 19 or more makes room and becomes a free agent. Your <b>U21 coach</b> boosts your academy players by his stars.</p><p>In <b>League → U21 League</b> you can see the table, the matchday, the goalscorers and the U21 rankings, and under <b>Rankings and History → Stats → 🌱 U21 · all time</b> you have all-time U21 goals, assists, saves and clean sheets from your whole save, <b>not counting towards the All-time global</b>: the king of the U21s stays king for centuries. Whoever leaves the U21s carries his <b>retired-from-U21</b> mark. No U21 match history is kept. Each club U21 honours count <b>leagues won only</b>.</p><p><b>Overall at half rate:</b> every matchday there is a <b>U21 TOTW</b> and <b>every two TOTW he gains +1 overall</b>. The half point shows on his card and is kept between seasons. The gala has only <b>five U21 awards</b> — <b>Golden Boy</b> (best U21 player, no goalkeepers), best U21 goalkeeper, best goalscorer, best assist provider and best U21 defender — worth a <b>full +1 overall</b>. Whoever is promoted at <b>16</b> to the first team keeps earning <b>full awards</b> up there: fair for both paths.</p><p><b>Signings:</b> aged <b>14 to 18 they are untouchable</b>, nobody can sign them. At <b>19 in the U21s</b> another club can sign them by paying <b>compensation</b> (Market → Signable U21s, or from his card). At <b>22</b> he moves to the <b>U25 League</b> if not promoted, and at <b>26</b> the academy ends: he is <b>promoted to his club first team</b>, <b>signed by another club</b> for their first team, or becomes a <b>free agent</b>. If the father changes club, his academy son goes with him to the new club academy; if the son is already in the first team, he stays where he is.</p><p><b>🌿 U25 League:</b> turning 22 no longer ends the academy. Whoever has not been promoted moves to the <b>U25 League (ages 22 to 25)</b>, with its 20 mirror teams, table, goalscorers and rankings under <b>Awards → U25 League</b> and <b>Rankings → 🌿 U25 · all time</b>, not counting towards the All-time global. Every two <b>U25 TOTW</b>, +1 overall, and the gala has five awards like the U21 ones but with no Golden Boy: <b>best U25 player, goalkeeper, goalscorer, assist provider and defender</b>, also +1 whole point. U25 honours count leagues only and whoever leaves carries his <b>retired-from-U25</b> mark. At 26, yes: first team, signed by another club or free agent. The academy holds <b>80 places</b> so U21 and U25 live side by side.</p>`],
-  contratos:['🤝 Contracts and negotiation',`<p>Everyone earns a <b>real wage from the start</b>, president included. Each player card shows age, personality, agent, contract years, wage, <b>release clause</b>, award bonus and promised role. The real <b>wage bill</b> is paid every matchday and shown in Squad and Finances.</p><p>With <b>🤝 Negotiate contract</b> you bargain in rounds: years, wage, clause, signing bonus (paid now), award bonus and promised role (star, starter, rotation or prospect). His <b>agent has character</b> (tough, greedy, loyal, patient or media-savvy): he counter-offers, has a red line, and if talks break down morale drops. Promising starts and not playing him also angers him.</p><p><b>A loaned player cannot renew with the club where he is on loan.</b> His contract belongs to his <b>owner club</b>: he can only renew with them — even while playing on loan elsewhere — or stay at the loan club if the <b>purchase option is triggered</b> at the end of the loan. On his card the negotiate button is blocked with the explanation, and the AI follows the same rule: if your loaned-out player enters his final year, the press warns you to renew him yourself as owner.</p><p>A <b>free agent</b> who spends <b>4 years without a club</b> retires. In his <b>final year</b>, from January he can sign a pre-contract and leave <b>for free</b> in summer: the Hub warns you. And if someone <b>pays his clause</b>, he does not leave for sure: you get an <b>important mail</b> and can negotiate with him in the Market to keep him (wage, a higher clause and role; he decides by morale, personality, project and money). If he stays, the paid clause is returned. If you trigger a clause yourself, the selling club can do the same and keep him.</p><p><b>Bosman ruling (free pre-contract):</b> from <b>January</b> (matchday 20), the card of a <b>rival player in his final year</b> shows the <b>“🆓 Bosman ruling”</b> button (also in the <b>Market</b>, even when the transfer market is closed). You negotiate with him and his agent just like a contract — years, wage, clause, signing bonus, award bonus and role — <b>without paying his club a fee</b>. If he signs, he keeps playing there until the end of the season and joins your team <b>for free in summer</b> on the agreed contract; the signing bonus is paid when he signs. You get an <b>important mail</b> when he signs and another when he arrives. Mind you: the <b>AI does the same</b> with your final-year players — with an important mail to warn you — A signed pre-contract is <b>binding</b>: his club can <b>no longer renew him</b> to cancel it; once signed, it happens. A loaned player cannot sign a pre-contract: his contract belongs to his owner club.</p><p><b>The Hidden One:</b> if a club is left <b>short of squad or of a line</b> —fewer than 18 real players, fewer than 2 goalkeepers or fewer than 4 defenders, midfielders or forwards— <b>The Hidden One of that position</b> comes in, a <b>75-overall</b> NPC with a “?” face, <b>one for each gap</b>. <b>Every club has its own</b>: there can be many at once, with no limit. He leaves on his own once the club has <b>enough real players</b> again. He cannot be signed, sold, loaned, renewed or made captain, and he wins no awards and never rises in overall.</p><p><b>No invented academy players:</b> the only new youngsters are players' <b>regen sons</b> (the father aged 34-36 rule). If a club is short, The Hidden One covers it, not an academy player with a random name. Filler academy players already in older saves become <b>The Hidden One</b> of their position and leave once there are enough real players. The only academy players are <b>players' sons</b>: academy from <b>14 to 16</b>, and once they turn <b>16</b> they can be promoted to the first team; before that they do not play or cover gaps. If the father changes club, only his academy sons (14-15) go with him to the new club's academy; a son already in the first team stays.</p><p><b>Free agents:</b> anyone whose contract ends with no renewal or pre-contract and no club becomes a <b>free agent</b>. In <b>Market → Free agents</b> you can see them all and <b>sign them for free at any time</b>, market open or closed, by negotiating their contract from their card. The AI signs free agents too. If a free agent retires with no sons, his certain son joins his <b>last club</b> academy.</p><p>Staff negotiate the same way (years, wage, bonuses), have a <b>1-5 star level</b> with real effects and other clubs may tempt them in their final year.</p>`],
+  sub21:['🌱 U21 and U25 Leagues and Golden Boy',`<p>All 20 teams have their mirror U21 side — <b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>… — and every matchday they play their <b>league, league only</b>: no U21 cup or super cup. Academy players aged <b>14 to 21</b> who have not been promoted to the first team play here; if a U21 side is short in a line, <b>The Hidden One (75)</b> covers it and leaves on his own once there are enough academy players. The academy holds a <b>maximum of 80 academy players</b>: if it fills up, the oldest and weakest aged 19 or more makes room and becomes a free agent. Your <b>U21 coach</b> boosts your academy players by his stars.</p><p>In <b>League → U21 League</b> you can see the table, the matchday, the goalscorers and the U21 rankings, and under <b>Rankings and History → Stats → 🌱 U21 · all time</b> you have all-time U21 goals, assists, saves and clean sheets from your whole save, <b>not counting towards the All-time global</b>: the king of the U21s stays king for centuries. Whoever leaves the U21s carries his <b>retired-from-U21</b> mark. No U21 match history is kept. Each club U21 honours count <b>leagues won only</b>.</p><p><b>Overall at half rate:</b> every matchday there is a <b>U21 TOTW</b> and <b>every two TOTW he gains +1 overall</b>. The half point shows on his card and is kept between seasons. The gala has only <b>five U21 awards</b> — <b>Golden Boy</b> (best U21 player, no goalkeepers), best U21 goalkeeper, best goalscorer, best assist provider and best U21 defender — worth a <b>full +1 overall</b>. Whoever is promoted at <b>16</b> to the first team keeps earning <b>full awards</b> up there: fair for both paths.</p><p><b>Signings:</b> aged <b>14 to 18 they are untouchable</b>, nobody can sign them. At <b>19 in the U21s</b> another club can sign them by paying <b>compensation</b> (Market → Signable U21s, or from his card). At <b>22</b> he moves to the <b>U25 League</b> if not promoted, and at <b>26</b> the academy ends: he is <b>promoted to his club first team</b>, <b>signed by another club</b> for their first team, or becomes a <b>free agent</b>. On <b>loan</b> no son moves: the academy stays at the <b>owner club</b>. On a <b>permanent signing</b> only academy sons aged <b>14, 15, 16 or 17</b> follow their father; from <b>18</b> they stay, and anyone already in the first team does not move either.</p><p><b>🌿 U25 League:</b> turning 22 no longer ends the academy. Whoever has not been promoted moves to the <b>U25 League (ages 22 to 25)</b>, with its 20 mirror teams, table, goalscorers and rankings under <b>Awards → U25 League</b> and <b>Rankings → 🌿 U25 · all time</b>, not counting towards the All-time global. Every two <b>U25 TOTW</b>, +1 overall, and the gala has five awards like the U21 ones but with no Golden Boy: <b>best U25 player, goalkeeper, goalscorer, assist provider and defender</b>, also +1 whole point. U25 honours count leagues only and whoever leaves carries his <b>retired-from-U25</b> mark. At 26, yes: first team, signed by another club or free agent. The academy holds <b>80 places</b> so U21 and U25 live side by side.</p>`],
+  contratos:['🤝 Contracts and negotiation',`<p>Everyone earns a <b>real wage from the start</b>, president included. Each player card shows age, personality, agent, contract years, wage, <b>release clause</b>, award bonus and promised role. The real <b>wage bill</b> is paid every matchday and shown in Squad and Finances.</p><p>With <b>🤝 Negotiate contract</b> you bargain in rounds: years, wage, clause, signing bonus (paid now), award bonus and promised role (star, starter, rotation or prospect). His <b>agent has character</b> (tough, greedy, loyal, patient or media-savvy): he counter-offers, has a red line, and if talks break down morale drops. Promising starts and not playing him also angers him.</p><p><b>A loaned player cannot renew with the club where he is on loan.</b> His contract belongs to his <b>owner club</b>: he can only renew with them — even while playing on loan elsewhere — or stay at the loan club if the <b>purchase option is triggered</b> at the end of the loan. On his card the negotiate button is blocked with the explanation, and the AI follows the same rule: if your loaned-out player enters his final year, the press warns you to renew him yourself as owner.</p><p>A <b>free agent</b> who spends <b>4 years without a club</b> retires. In his <b>final year</b>, from January he can sign a pre-contract and leave <b>for free</b> in summer: the Hub warns you. And if someone <b>pays his clause</b>, he does not leave for sure: you get an <b>important mail</b> and can negotiate with him in the Market to keep him (wage, a higher clause and role; he decides by morale, personality, project and money). If he stays, the paid clause is returned. If you trigger a clause yourself, the selling club can do the same and keep him.</p><p><b>Bosman ruling (free pre-contract):</b> from <b>January</b> (matchday 20), the card of a <b>rival player in his final year</b> shows the <b>“🆓 Bosman ruling”</b> button (also in the <b>Market</b>, even when the transfer market is closed). You negotiate with him and his agent just like a contract — years, wage, clause, signing bonus, award bonus and role — <b>without paying his club a fee</b>. If he signs, he keeps playing there until the end of the season and joins your team <b>for free in summer</b> on the agreed contract; the signing bonus is paid when he signs. You get an <b>important mail</b> when he signs and another when he arrives. Mind you: the <b>AI does the same</b> with your final-year players — with an important mail to warn you — A signed pre-contract is <b>binding</b>: his club can <b>no longer renew him</b> to cancel it; once signed, it happens. A loaned player cannot sign a pre-contract: his contract belongs to his owner club.</p><p><b>The Hidden One:</b> if a club is left <b>short of squad or of a line</b> —fewer than 18 real players, fewer than 2 goalkeepers or fewer than 4 defenders, midfielders or forwards— <b>The Hidden One of that position</b> comes in, a <b>75-overall</b> NPC with a “?” face, <b>one for each gap</b>. <b>Every club has its own</b>: there can be many at once, with no limit. He leaves on his own once the club has <b>enough real players</b> again. He cannot be signed, sold, loaned, renewed or made captain, and he wins no awards and never rises in overall.</p><p><b>No invented academy players:</b> the only new youngsters are players' <b>regen sons</b> (the father aged 34-36 rule). If a club is short, The Hidden One covers it, not an academy player with a random name. Filler academy players already in older saves become <b>The Hidden One</b> of their position and leave once there are enough real players. The only academy players are <b>players' sons</b>: academy from <b>14 to 16</b>, and once they turn <b>16</b> they can be promoted to the first team; before that they do not play or cover gaps. On <b>loan</b> no son moves: they stay in the <b>owner club</b> academy, and a son born during the loan joins there too. On a <b>permanent signing</b> only academy sons aged <b>14 to 17</b> at the effective moment follow their father; from <b>18</b> they do not move, and neither does anyone already in the first team. Agreeing an option or a Bosman pre-contract moves nobody until the purchase is triggered or he arrives in summer.</p><p><b>Free agents:</b> anyone whose contract ends with no renewal or pre-contract and no club becomes a <b>free agent</b>. In <b>Market → Free agents</b> you can see them all and <b>sign them for free at any time</b>, market open or closed, by negotiating their contract from their card. The AI signs free agents too. If a free agent retires with no sons, his certain son joins his <b>last club</b> academy.</p><p>Staff negotiate the same way (years, wage, bonuses), have a <b>1-5 star level</b> with real effects and other clubs may tempt them in their final year.</p>`],
   leyendas:['🏛️ Legends and staff',`<p>A player becomes a <b>club legend</b> only with <b>5 trophies with that club</b>, <b>10 years at the club</b> or <b>6 years as captain</b>. Winning a single trophy is not enough. His golden card lives on the club page and the Legends tab of your squad, with his data and a link to his regen son, who continues the dynasty with his own given name and the family surname.</p><p>On retiring, a legend can <b>stay on your staff</b> (assistant, analyst, or goalkeeping coach if he was a keeper), with a level based on his final overall and leadership; otherwise he becomes <b>available to hire</b> in Squad, like free staff.</p><p>Staff have an <b>age</b> (estimated when not canon, marked on the card; nobody starts under 18) and a 1-5 level with real effects: head and assistant coach boost their line, the analyst the weak-line bonus and the goalkeeping coach the saves. A <b>disciple</b> succeeds them on retirement; <b>eternals</b> with impossible ages never age or retire by age. You can tempt another club staff from his card while the market is open. When a staff member retires, his <b>disciple</b> resembles him — he is from his dynasty — but carries <b>his own colour and detail</b>, never the exact photo under another name.</p>`],
   puestos:['🧠 New posts and staff market',`<p>From the <b>first regens</b>, every club gets eight new posts, filled mostly by <b>retired former players</b> (line coaches prefer someone who played in that line):</p>
  <p>💼 <b>Sporting director:</b> negotiates signings; clubs ask <b>2% less per star</b> of his level.<br>
@@ -28471,7 +28583,7 @@ const AYUDA_EN={
  <p>Under <b>More → Cemetery</b> every surname has its <b>pantheon</b>: tap it to enter (there is a <b>surname search</b>). Inside are the <b>branches by founder</b> — all of Bump's under Bump and all of Lump's under Lump among the Trungus; Marvin, Thomas and Tyler among the Murdocks — and <b>sub-branches</b> whenever a descendant has two sons. The <b>tree unfolds by tapping names</b>; tapping a photo opens his card. The <b>dead appear in grey</b> and the <b>living in colour</b>, with their age and club. <b>Generic invented presidents and staff do not enter</b> the Cemetery. The real families have their pantheon: <b>Ray Dark with his nephew Lucian</b>, the <b>Evans in four branches</b> (David, Mark, Harper and Canon) and the <b>Blaze in two</b> (Axel and his cousin Syon). Tapping anyone photo — presidents and goalkeeping coaches included — opens his <b>full card with the clubs where he has worked</b>.</p>
  <p><b>Important</b> matters arrive as <b>pop-up mail</b>: a window that does not close by itself or by tapping outside, only with its <b>X</b>. Deaths are not mail: they go in the news.</p>
  <p>Any retired player can <b>stay on the staff as soon as he retires</b> if wanted — you decide at your club and the AI hires too — and from <b>age 50</b> he can become <b>president</b> when there is a succession, or if you offer him your club presidency from his card.</p>`],
-  fichajes:['✍️ Signings, loans and shirt numbers',`<p>The market opens in <b>pre-season</b> and in <b>winter</b> (after matchday 19, until matchday 24). In the Market you can <b>search any player by name</b>, with team, line, overall and price filters.</p><p>On a rival player's card you get two equal buttons: <b>Sign</b> and <b>Ask for a loan</b>. A loan lasts one season, costs much less and may carry a <b>purchase option</b> and an agreement on who pays his wages. At the end of the season the loaned player returns to his club or the option is triggered. Careful: <b>a loaned player cannot renew his contract with the club where he is on loan</b>, only with his owner club, or by staying if the purchase option is triggered.</p><p>In your squad it works the same way: <b>Sell</b> and <b>Loan out</b>. Squads run from <b>18 to 30 players</b>, with at least 1 real player per line: at the maximum you cannot sign, and at 18 you cannot sell or loan anyone out, because 18 is the minimum squad. A goalkeeper can leave one real goalkeeper behind: the Hidden One covers the second spot.</p><p><b>Asking for a purchase option during a loan:</b> if you have a loan player without an option, on his card you can <b>ask his owner club for one</b> and negotiate the price (based on his value, contract, form and derbies). If you agree, it is registered and at the end of the season you can trigger the purchase at that price, like any option. The other way round too: other clubs may ask you for the option on your loaned-out players; the offer arrives in the Market and you decide.</p><p><b>Goalkeeper swaps:</b> if you would rather swap keeper for keeper than buy one, that is what the swap is for, <b>goalkeepers only</b>: your keeper for theirs, with <b>money added in favour of whoever needs it</b> based on the value difference (you can propose and they will counter). Each keeper takes his contract and wages with him, will look for his usual shirt number and both squads stay valid. No outfield swaps.</p><p><b>Shirt numbers:</b> a new arrival picks a free number from 1 to 99; if his usual number is free it is suggested, and if it is taken you can see who wears it. You can also change your squad numbers in pre-season and while the winter market is open. No two players at a club ever share a number.</p>`],
+  fichajes:['✍️ Signings, loans and shirt numbers',`<p>The market opens in <b>pre-season</b> and in <b>winter</b> (after matchday 19, until matchday 24). In the Market you can <b>search any player by name</b>, with team, line, overall and price filters.</p><p>On a rival player's card you get two equal buttons: <b>Sign</b> and <b>Ask for a loan</b>. A loan lasts one season, costs much less and may carry a <b>purchase option</b> and an agreement on who pays his wages. At the end of the season the loaned player returns to his club or the option is triggered. Careful: <b>a loaned player cannot renew his contract with the club where he is on loan</b>, only with his owner club, or by staying if the purchase option is triggered.</p><p>In your squad it works the same way: <b>Sell</b> and <b>Loan out</b>. Squads run from <b>18 to 30 players</b>, with at least 1 real player per line: at the maximum you cannot sign, and at 18 you cannot sell or loan anyone out, because 18 is the minimum squad. A goalkeeper can leave one real goalkeeper behind: the Hidden One covers the second spot.</p><p><b>Asking for a purchase option during a loan:</b> if you have a loan player without an option, on his card you can <b>ask his owner club for one</b> and negotiate the price (based on his value, contract, form and derbies). If you agree, it is registered and at the end of the season you can trigger the purchase at that price, like any option. The other way round too: other clubs may ask you for the option on your loaned-out players; the offer arrives in the Market and you decide.</p><p><b>Goalkeeper swaps:</b> if you would rather swap keeper for keeper than buy one, that is what the swap is for, <b>goalkeepers only</b>: your keeper for theirs, with <b>money added in favour of whoever needs it</b> based on the value difference (you can propose and they will counter). Each keeper takes his contract and wages with him, will look for his usual shirt number and both squads stay valid. No outfield swaps.</p><p><b>Sons and loans:</b> on loan no son moves, whatever his age. On a permanent signing only academy sons aged <b>14, 15, 16 or 17</b> follow their father; from <b>18</b> they stay and a son already in the first team does not move either. The same applies when a purchase option is triggered, on a Bosman arrival, when signing as a free agent, or when a retired father is hired as staff or president. A son signed independently from age 19 is never dragged along.</p><p><b>Shirt numbers:</b> a new arrival picks a free number from 1 to 99; if his usual number is free it is suggested, and if it is taken you can see who wears it. You can also change your squad numbers in pre-season and while the winter market is open. No two players at a club ever share a number.</p>`],
   premios:['🏆 Awards: what they are and how they are worked out',`<p>At the end of the season there is a <b>step-by-step gala</b>: opening with the League and Cup champions, then the awards <b>one by one, from smallest to biggest</b>, with their three nominees <b>hiding the figure that decides the award and in shuffled order</b>: nobody knows the winner until he is announced. On the reveal, every award states its figure in plain language and, where needed, the <b>small sum</b> underneath. The trophy lands in the winner <b>honours on his card</b> as soon as it is presented, with season and club.</p>
 <p>Under <b>Awards</b>, every award — except the Ballon d'Or, where it already reads well — shows its <b>top 3 all-time records</b> — who, in which season and with what mark; when one is beaten it drops off the list for the new one — and who has won it how many times. The <b>season-by-season</b> detail keeps only the <b>last 3</b>: earlier seasons are already counted in that history.</p>
 <p><b>The Hidden One wins no awards.</b> He is a 75-overall patch so no club plays with ten men, not a real player: he is out of every individual award, TOTW, TOTM and POYPOTM, the Team of the Season, match MVP and the rankings.</p>
@@ -28758,6 +28870,7 @@ function pedirDorsal(pid,cantidad,cesion,opcion,salario){
  const oc=dorsalOcupado(e,habitual,p.pid);
  const sugerido=oc?dorsalLibre(e,habitual,p.pid):habitual;
  modal(`<h2>🔢 Dorsal para ${esc(p.n)}</h2>
+ ${cesion?textoHijosCesionHTML(G,p,G.equipos[p.equipo]):textoHijosFichajeHTML(G,p,p.cedidoDe!=null?G.equipos[p.cedidoDe]:G.equipos[p.equipo],e)}
  ${oc?`<div class="aviso">⚠️ Su dorsal de siempre, el <b>${habitual}</b>, lo lleva <b>${esc(oc.n)}</b> en tu equipo. Elige otro dorsal libre para cerrar ${cesion?'la cesión':'el fichaje'}.</div>`
      :`<p class="mut">Su dorsal de siempre, el <b>${habitual}</b> ⭐, está libre. Tócalo para cerrar ${cesion?'la cesión':'el fichaje'} con él, o elige otro.</p>`}
  ${htmlDorsales(e,sugerido,p.pid,'elegirDorsalFichaje')}
@@ -28831,6 +28944,7 @@ function empezarNuevaTemporada(){
  <p class="mut">Estos cedidos tienen opción de compra. Si no la ejecutas, vuelven a su club.</p>
  ${mios.map(p=>`<div class="card"><b>${esc(p.n)}</b> (${p.media}) · cedido por el ${esc(G.equipos[p.cedidoDe].short)}<br>
  <span class="mut">${p.st.pj} partidos · ${p.st.gol} goles · ${p.st.pts} pts esta temporada</span>
+ ${textoHijosFichajeHTML(G,p,G.equipos[p.cedidoDe],G.equipos[G.miEquipo])}
  <div class="row"><button class="btn small" onclick="decidirOpcion(${p.pid},true,this)">Comprar por ${p.cesion.opcion} M</button>
  <button class="btn small sec" onclick="decidirOpcion(${p.pid},false,this)">Que vuelva</button></div></div>`).join('')}
  <button class="btn" onclick="cerrarNuevaTemporada()">▶ Empezar la temporada ${anoTemporada(G.temporada+1)}</button>`);
@@ -28915,6 +29029,7 @@ function verJugador(pid){
  if(G.miEquipo>=0&&!esMio&&p.agenteLibre&&!p.retirado){
   acciones=`<h3>🆓 ${L('Agente libre: fichaje gratis','Free agent: free signing')} ${btnAyuda('contratos')}</h3>
   <p class="mut">${L('Sin club y sin traspaso: negocia su contrato y es tuyo ya, con el mercado abierto o cerrado.','No club and no fee: negotiate his contract and he is yours now, market open or closed.')} ${L('Plantilla','Squad')}: ${G.equipos[G.miEquipo].jugadores.length}/${topePlantilla(G)}</p>
+  ${textoHijosFichajeHTML(G,p,ultimoClubDe(G,p),G.equipos[G.miEquipo])}
   <button class="btn" onclick="abrirNegociacionLibre(${p.pid})">🆓 ${L('Fichar gratis','Sign for free')}</button>`;
  }
  if(G.miEquipo>=0&&!esMio&&!p.agenteLibre&&!p.retirado&&!p.esOculto&&enCantera(G,p)){
@@ -28938,6 +29053,8 @@ function verJugador(pid){
    const bloqueo=bloqueoMovimiento(G,p);
    acciones=`<h3>Fichar o pedir cesión ${btnAyuda('fichajes')}</h3>
    <p class="mut">Valor estimado: ${valorJugador(p)} M · Tu presupuesto: ${fmtM(G.equipos[G.miEquipo].presupuesto)} M · Plantilla: ${G.equipos[G.miEquipo].jugadores.length}/${topePlantilla(G)}</p>
+    ${textoHijosFichajeHTML(G,p,p.cedidoDe!=null?G.equipos[p.cedidoDe]:e,miClub)}
+    ${textoHijosCesionHTML(G,p,p.cedidoDe!=null?G.equipos[p.cedidoDe]:e)}
    ${bloqueo?`<div class="aviso">🚫 ${esc(bloqueo)}</div>`:`
    <div class="row">
     <button class="btn" onclick="panelFichar(${p.pid})">✍️ Fichar</button>
@@ -28950,7 +29067,7 @@ function verJugador(pid){
  }
  if(p.retirado&&!p.fallecido&&G.miEquipo>=0){
   const yaStaff=estaEnStaffActivo(G,p.pid);
-  acciones=`<h3>🧠 ${L('Su futuro tras la retirada','His future after retirement')}</h3>`+
+  acciones=`<h3>🧠 ${L('Su futuro tras la retirada','His future after retirement')}</h3>${textoHijosFichajeHTML(G,p,clubAnteriorPadreStaff(G,p,null,G.equipos[G.miEquipo]),G.equipos[G.miEquipo])}`+
    (yaStaff?`<p class="mut">${L('Ya forma parte de un staff o preside un club.','He is already on a staff or presiding a club.')}</p>`:
    `<div class="row">${rolesContratables(G).filter(r=>r!=='entrenador').map(r=>`<button class="btn small" onclick="ofrecerStaffRetirado(${p.pid},'${r}')">${L('Ofrecerle ser','Offer him as')} ${rolNom(r).toLowerCase()}</button>`).join('')}</div>`+
    (p.edad>=50?`<button class="btn" onclick="ofrecerPresidenciaRetirado(${p.pid})">👔 ${L('Ofrecerle la presidencia de tu club','Offer him your club presidency')} (${p.edad} ${L('años','years old')})</button>`
@@ -28965,6 +29082,8 @@ function verJugador(pid){
   if(G.mercadoAbierto){
    const bloqueo=bloqueoMovimiento(G,p);
    acciones=`<h3>Vender o ceder ${btnAyuda('fichajes')}</h3>
+    ${textoHijosFichajeHTML(G,p,e,null)}
+    ${textoHijosCesionHTML(G,p,e)}
    ${bloqueo?`<div class="aviso">🚫 ${esc(bloqueo)}</div>`:`
    <div class="row">
     <button class="btn" onclick="venderDirecto(${p.pid})">💸 Vender (${valorJugador(p)} M)</button>
@@ -29028,6 +29147,8 @@ function panelPedirOpcion(pid){
  const el=$('panelOpcion')||$('panelMercado');if(!el)return;
  el.innerHTML=`<div class="card"><h3>🤝 Pedir opción de compra por ${esc(p.n)}</h3>
  <p class="mut">Está cedido en tu equipo sin opción. Negocia con el ${esc(dueno.short)}: si pactáis precio, podrás ejecutar la compra al final de la temporada por esa cantidad, como cualquier opción. El precio que acepten depende de su valor (${v} M), su contrato (${p.contrato} año${p.contrato===1?'':'s'}), su rendimiento y si es un derbi.</p>
+ <div class="aviso">👑 ${L('Pactar la opción no mueve hijos: solo al ejecutar la compra seguirán los de cantera de 14-17 años del club dueño, con la edad de ese momento.','Agreeing the option moves no sons: only when the purchase is triggered will the owner club academy sons aged 14-17 follow, at their age then.')}</div>
+ ${textoHijosFichajeHTML(G,p,dueno,G.equipos[G.miEquipo])}
  <div class="row">
   <button class="btn small sec" onclick="ofrecerOpcion(${pid},${Math.max(1,Math.round(v*.9))})">Ofrecer ${Math.max(1,Math.round(v*.9))} M</button>
   <button class="btn small" onclick="ofrecerOpcion(${pid},${v})">Ofrecer ${v} M</button>
@@ -29054,6 +29175,7 @@ function panelTruequePorteros(pid){
  el.innerHTML=`<div class="card"><h3>🧤 Trueque de porteros por ${esc(suyo.n)}</h3>
  <p class="mut">Portero por portero, solo porteros. Cada uno se lleva su contrato y su sueldo a su nuevo club y buscará su dorsal habitual. Si hay diferencia de valor, se añade dinero a favor de quien lo necesite. Tu presupuesto: ${fmtM(e.presupuesto)} M.</p>
  <p class="mut"><b>Su portero:</b> ${esc(suyo.n)} · media ${suyo.media} · valor ${valorJugador(suyo)} M · contrato ${suyo.contrato} año${suyo.contrato===1?'':'s'}${suyo.cap?' · capitán':''}</p>
+ ${textoHijosFichajeHTML(G,suyo,G.equipos[suyo.equipo],e)}
  <label class="mut">El portero que ofreces</label>
  <select id="truequeMio" onchange="truequeSel.mio=parseInt(this.value);actualizarTrueque()">
  ${mios.map(p=>`<option value="${p.pid}">${esc(p.n)} · media ${p.media} · valor ${valorJugador(p)} M · contrato ${p.contrato} año${p.contrato===1?'':'s'}${p.cap?' · capitán':''}</option>`).join('')}
@@ -29067,7 +29189,7 @@ function actualizarTrueque(){
  const suyo=jugadorPorId(G,truequeSel.suyo),mio=jugadorPorId(G,truequeSel.mio);
  if(!suyo||!mio){el.innerHTML='<p class="mut">No tienes porteros propios para ofrecer.</p>';return}
  const sugerido=Math.round(valorJugador(suyo)*1.12-valorJugador(mio));
- el.innerHTML=`<label class="mut">Dinero que añades tú (negativo = te añaden ellos)</label>
+ el.innerHTML=textoHijosFichajeHTML(G,mio,e,G.equipos[suyo.equipo])+`<label class="mut">Dinero que añades tú (negativo = te añaden ellos)</label>
  <div class="row"><input type="number" id="truequeCantidad" value="${sugerido}" style="flex:1">
  <button class="btn small" onclick="ofrecerTrueque()">Proponer trueque</button></div>
  <p class="mut">${sugerido>0?'Según los valores, tocaría que añadieras unos '+sugerido+' M.':sugerido<0?'Según los valores, tocaría que te añadieran unos '+(-sugerido)+' M.':'Según los valores, sale a pelo, sin dinero.'} Puedes proponer menos y negociar: te harán contraoferta si está cerca.</p>`;
@@ -29087,6 +29209,7 @@ function panelFichar(pid){
   ?`<div class="aviso">🧤 El ${esc(vendedor.short)} solo tiene 1 portero real y no puede venderte ese: tiene que quedar al menos 1 real por línea. La vía es el <b>trueque de porteros</b>: tu portero por el suyo, con dinero añadido según la diferencia de valor.</div>`:'';
  $('panelMercado').innerHTML=`<div class="card"><h3>✍️ Fichar a ${esc(p.n)}</h3>
  ${avisoPor}
+ ${textoHijosFichajeHTML(G,p,p.cedidoDe!=null?G.equipos[p.cedidoDe]:vendedor,G.equipos[G.miEquipo])}
  <p class="mut">Elige la oferta. Después elegirás su dorsal antes de cerrar.</p>
  <div class="row">
  <button class="btn small sec" onclick="pedirDorsal(${pid},${Math.max(1,Math.round(v*.9))},false)">Ofrecer ${Math.max(1,Math.round(v*.9))} M</button>
@@ -29101,6 +29224,8 @@ function panelCesion(pid){
  const fee=Math.max(1,Math.round(v*.15));
  $('panelMercado').innerHTML=`<div class="card"><h3>🔁 Pedir la cesión de ${esc(p.n)}</h3>
  <p class="mut">Cesión por una temporada. Al acabar vuelve a su club, salvo que ejecutes la opción de compra.</p>
+ ${textoHijosCesionHTML(G,p,G.equipos[p.equipo])}
+ <div class="aviso">👑 ${L('Pactar la opción no mueve hijos: solo si se ejecuta la compra seguirán los de cantera de 14-17 años, con la edad de ese momento.','Agreeing the option moves no sons: only if the purchase is triggered will academy sons aged 14-17 follow, at their age then.')}</div>
  <label class="mut">Opción de compra al final de la cesión</label>
  <select id="cesionOpcion">
   <option value="0">Sin opción de compra</option>
@@ -29123,6 +29248,8 @@ function panelCeder(pid){
   .sort((a,b)=>a.jugadores.filter(q=>q.l===p.l).length-b.jugadores.filter(q=>q.l===p.l).length).slice(0,8);
  $('panelMercado').innerHTML=`<div class="card"><h3>🔁 Ceder a ${esc(p.n)}</h3>
  <p class="mut">Elige destino. La cesión dura una temporada y luego vuelve a tu equipo, salvo opción de compra.</p>
+ ${textoHijosCesionHTML(G,p,G.equipos[G.miEquipo])}
+ <div class="aviso">👑 ${L('Pactar la opción no mueve hijos: solo si el otro club ejecuta la compra seguirán los de cantera de 14-17 años, con la edad de ese momento.','Agreeing the option moves no sons: only if the other club triggers the purchase will academy sons aged 14-17 follow, at their age then.')}</div>
  <label class="mut">Opción de compra para el club que lo recibe</label>
  <select id="cederOpcion">
   <option value="0" selected>Sin opción de compra</option>
@@ -29149,7 +29276,7 @@ function cederDirecto(pid,destinoId,fee){
  ingreso(G,destino,'cesiones',-fee);ingreso(G,e,'cesiones',fee);
  moverJugador(G,p,destino,fee,true,{opcion:opcion,salario:salario});
  cerrarModal();guardar();render();
- modal(`<h2>🔁 Cesión cerrada</h2><p>${esc(p.n)} se va cedido al ${esc(destino.short)} por ${fee} M con el dorsal ${p.d}.${opcion?' Opción de compra de '+opcion+' M al final de la temporada.':' Volverá a tu equipo al acabar la temporada.'}</p>`);
+ modal(`<h2>🔁 Cesión cerrada</h2><p>${esc(p.n)} se va cedido al ${esc(destino.short)} por ${fee} M con el dorsal ${p.d}.${opcion?' Opción de compra de '+opcion+' M al final de la temporada.':' Volverá a tu equipo al acabar la temporada.'}</p>${textoHijosCesionHTML(G,p,e)}`);
 }
 function venderDirecto(pid){
  const p=jugadorPorId(G,pid);const e=G.equipos[G.miEquipo];
@@ -29158,10 +29285,11 @@ function venderDirecto(pid){
  const interesados=G.equipos.filter(x=>x.id!==G.miEquipo&&x.presupuesto>=valorJugador(p)&&!plantillaValida(x,p,null));
  if(!interesados.length){aviso('Nadie puede pagar ahora mismo por '+p.n+' o no tienen sitio en su plantilla (máximo '+topePlantilla(G)+').');return}
  const comprador=pick(interesados);const precio=Math.round(valorJugador(p)*(0.95+rnd()*.25));
+ const avisoHijosVenta=textoHijosFichajeHTML(G,p,e,comprador);
  ingreso(G,comprador,'fichajes',-precio);ingreso(G,e,'ventas',precio);
  moverJugador(G,p,comprador,precio,false);
  cerrarModal();guardar();render();
- modal(`<h2>💸 Vendido</h2><p>${esc(p.n)} se va al ${esc(comprador.short)} por ${precio} M con el dorsal ${p.d}.</p>`);
+ modal(`<h2>💸 Vendido</h2><p>${esc(p.n)} se va al ${esc(comprador.short)} por ${precio} M con el dorsal ${p.d}.</p>${avisoHijosVenta}`);
 }
 function fichaStaffCompletaHTML(s,e,estado){
  inicializarStaff026(s,e||G.equipos[0]);
@@ -30430,6 +30558,8 @@ function staffDesdeLeyenda(G,p,club,rol){
  return s;
 }
 function contratarStaffEnClub(G,club,nuevo){
+ const padreStaff=nuevo.exJugadorPid!=null?jugadorPorId(G,nuevo.exJugadorPid):null;
+ const origenPadreStaff=padreStaff?clubAnteriorPadreStaff(G,padreStaff,nuevo,club):null;
  const idx=club.staff.findIndex(s=>s.r===nuevo.r);
  let saliente=null;
  if(idx>=0){saliente=club.staff[idx];club.staff[idx]=nuevo}else club.staff.push(nuevo);
@@ -30442,6 +30572,7 @@ function contratarStaffEnClub(G,club,nuevo){
  registrarCargo(G,personaDeStaff(G,nuevo),nuevo.r,club.id);
  if(nuevo.exJugadorPid!=null){const pp=jugadorPorId(G,nuevo.exJugadorPid);
   if(pp){pp.cargos=personaDeStaff(G,nuevo).cargos;nuevo.cargos=pp.cargos}}
+ if(padreStaff)moverHijosPadreStaff(G,padreStaff,club,nuevo,origenPadreStaff);
  return saliente;
 }
 /* Regen desde los 34 del padre (0.2.9): el hijo entra con 16 en la
@@ -30473,6 +30604,10 @@ function probNacimientoRegen(p){
 /* Club del padre en ese momento: donde juega, donde ejerce de
    staff/presidente, o su último club si no tiene. */
 function clubDelPadre(G,padre){
+ // Si el padre está cedido, el hijo nace en la cantera del club dueño,
+ // nunca en la del club destino de la cesión.
+ if(!padre.retirado&&!padre.agenteLibre&&padre.cedidoDe!=null&&G.equipos[padre.cedidoDe])
+  return G.equipos[padre.cedidoDe];
  if(!padre.retirado&&!padre.agenteLibre&&padre.equipo!=null&&G.equipos[padre.equipo])
   return G.equipos[padre.equipo];
  const en=estaEnStaff(G,padre.pid);
@@ -30509,6 +30644,7 @@ function nacimientoRegenTemprano(G,padre){
 }
 function retirarJugador(G,p){
  const propietario=p.cedidoDe!=null?G.equipos[p.cedidoDe]:G.equipos[p.equipo];
+ if(propietario)p.ultimoClub=propietario.id;
  const club=G.equipos[p.equipo];
  // cerrar capitanías
  [club,propietario].forEach(e=>{
@@ -30899,7 +31035,8 @@ function ultimoClubDe(G,p){
 }
 function liberarJugador(G,p){
  const origen=G.equipos[p.equipo];
- if(origen)p.ultimoClub=origen.id;
+ const dueno=p.cedidoDe!=null?G.equipos[p.cedidoDe]:origen;
+ if(dueno)p.ultimoClub=dueno.id;
  if(!G.agentesLibres)G.agentesLibres=[];
  const eraCargo=origen&&origen.capitan===p.pid, eraVice=origen&&origen.vicecapitan===p.pid;
  if(origen){
@@ -30916,7 +31053,7 @@ function liberarJugador(G,p){
  sincronizarCapitanes(G);
  prensa026(G,'🆓 '+p.n+' queda como agente libre: puede fichar gratis por cualquier club.',
   '🆓 '+p.n+' becomes a free agent: he can sign for any club for free.');
- if(origen&&origen.id===G.miEquipo)correoImportante(G,'🆓 '+p.n+' queda libre',
+ if(dueno&&dueno.id===G.miEquipo)correoImportante(G,'🆓 '+p.n+' queda libre',
   p.n+' ha acabado su contrato sin renovar y queda como agente libre. Está en Mercado → Agentes libres: cualquier club puede ficharle gratis, también tú si cambias de idea.',
   '🆓 '+p.n+' becomes a free agent',
   p.n+' has reached the end of his contract without renewing and is now a free agent. He is in Market → Free agents: any club can sign him for free, including you if you change your mind.');
@@ -30933,7 +31070,7 @@ function negociarAgenteLibre(G,dest,p,oferta,ronda){
   const deNombre=G.equipos[p.equipo]?G.equipos[p.equipo].short:'—';
   G.agentesLibres=(G.agentesLibres||[]).filter(x=>x!==p);
   p.agenteLibre=false;p.temporadasLibre=0;
-  dest.jugadores.push(p);p.equipo=dest.id;p.ultimoClub=dest.id;p.cedidoDe=null;p.cesion=null;moverHijosCanteraConPadre(G,p,dest);
+  const clubAnteriorLibre=ultimoClubDe(G,p);dest.jugadores.push(p);p.equipo=dest.id;p.ultimoClub=dest.id;p.cedidoDe=null;p.cesion=null;moverHijosCanteraConPadre(G,p,dest,clubAnteriorLibre);
   p.d=dorsalLibre(dest,p.dHab||p.d,p.pid);
   asegurarCapitania(G,dest,{excluirPid:p.pid});asegurarPorterosOculto(G,dest);autoOnce(G,dest);sincronizarCapitanes(G);
   aplicarContrato(G,dest,p,oferta,false);
@@ -31222,9 +31359,11 @@ function discipuloStaff(G,s,club){
  if(ROLES_NUEVOS.includes(s.r)){
   const candidato=candidatoPuestoNuevo(G,club,s.r,new Set());
   if(candidato){
+   const origenPadreDisc=clubAnteriorPadreStaff(G,candidato,null,club);
    const nuevo=staffDesdeLeyenda(G,candidato,club,s.r);
    G.staffLibres=(G.staffLibres||[]).filter(x=>x.exJugadorPid!==candidato.pid);
    candidato.funcionRetirada=null;
+   moverHijosPadreStaff(G,candidato,club,nuevo,origenPadreDisc);
    return nuevo;
   }
  }
@@ -31242,6 +31381,7 @@ function relevoPresidente(G,e,motivo){
  // 0.3.1: un retirado de 50+ puede ser presidente si encaja
  const candidato=candidatoPresidenteRetirado(G,e);
  if(candidato&&rnd()<.6){
+  const origenPadrePres=clubAnteriorPadreStaff(G,candidato,null,e);
   const nuevo=presidenteDesdeRetirado(G,candidato,e);
   if(motivo==='fallecimiento'&&pres.exJugadorPid==null){
    pres.fallecido=true;pres.edadFallecimiento=Math.min(105,pres.edad||105);
@@ -31249,6 +31389,7 @@ function relevoPresidente(G,e,motivo){
   }else if(motivo!=='fallecimiento')registrarRetiradoStaff(G,pres,e.id);
   const idx0=e.staff.findIndex(s=>s.r==='presidente');
   e.staff[idx0]=nuevo;e.confianza=65;
+  moverHijosPadreStaff(G,candidato,e,nuevo,origenPadrePres);
   prensa026(G,'👔 Relevo en la presidencia del '+e.short+': '+pres.n+' deja el cargo ('+motivo+') y llega '+nombreCompleto(candidato)+', ex-jugador de '+candidato.edad+' años'+(candidato.esLeyenda?' y leyenda del club':'')+', de carácter '+L(PRES_NOM[nuevo.caracter][0],PRES_NOM[nuevo.caracter][1]).toLowerCase()+'.',
    '👔 Change of president at '+e.short+': '+pres.n+' steps down ('+motivo+') and '+nombreCompleto(candidato)+', a '+candidato.edad+'-year-old former player'+(candidato.esLeyenda?' and club legend':'')+', takes over.');
   if(e.id===G.miEquipo)correoImportante(G,'👔 Nuevo presidente en tu club',
@@ -31729,12 +31870,13 @@ function migrar039(G){
   if(G.ultimoTOTW&&G.ultimoTOTW.once)for(const l in G.ultimoTOTW.once)
    G.ultimoTOTW.once[l]=(G.ultimoTOTW.once[l]||[]).filter(pid=>!relleno.has(pid));
  }
- // hijos 14-15 en cantera: con su padre, en la cantera de su club
+ // hijos 14-17 en cantera: con su padre, en la cantera de su club dueño (nunca destino de cesión)
  G.equipos.forEach(e=>{(e.cantera||[]).slice().forEach(h=>{
-  if(!h.esRegen||h.edad>=16||h.padrePid==null)return;
+  if(!h.esRegen||h.edad>=18||h.padrePid==null)return;
   const padre=jugadorPorId(G,h.padrePid);
-  if(padre&&!padre.retirado&&padre.equipo!=null&&padre.equipo!==e.id)
-   moverHijosCanteraConPadre(G,padre,G.equipos[padre.equipo]);
+  const clubPadre=padre?clubDelPadre(G,padre):null;
+  if(padre&&!padre.retirado&&clubPadre&&clubPadre.id!==e.id)
+   moverHijosCanteraConPadre(G,padre,clubPadre,e);
  })});
  G.equipos.forEach(e=>{
   e.jugadores.filter(x=>x.esOculto).forEach(x=>{x.media=75;x.base=75;x.edad=25;x.contrato=99;x.cap=false;x.vice=false;x.face=CARA_OCULTO;
@@ -32817,10 +32959,12 @@ function ofrecerPresidenciaRetirado(pid){
  p.funcionRetirada=null;
  const pres=presidenteDe(e);
  if(pres&&pres.eterno){aviso(L('Tu presidente es eterno: no hay relevo posible.','Your president is eternal: no succession is possible.'));return}
+ const origenPadrePres=clubAnteriorPadreStaff(G,p,null,e);
  const nuevo=presidenteDesdeRetirado(G,p,e);
  if(pres)registrarRetiradoStaff(G,pres,e.id);
  e.staff[e.staff.findIndex(s=>s.r==='presidente')]=nuevo;
  e.confianza=65;
+ moverHijosPadreStaff(G,p,e,nuevo,origenPadrePres);
  prensa026(G,'👔 '+nombreCompleto(p)+', ex-jugador de '+p.edad+' años, es el nuevo presidente del '+e.short+'.',
   '👔 '+nombreCompleto(p)+', a '+p.edad+'-year-old former player, is the new president of '+e.short+'.');
  guardar();render();
@@ -32990,6 +33134,7 @@ function modalNegociacion(sujeto,esStaff,club,msg){
  const deseado=esStaff?sueldoDeseadoStaff(sujeto):sueldoDeseadoJugador(sujeto);
  const oferta=NEG.contra||{anos:Math.max(2,sujeto.contrato||2),sueldo:cd.sueldo||deseado,clausula:esStaff?0:clausulaDe(sujeto),prima:0,bonus:cd.bonus||0,rol:cd.rolPrometido||(esStaff?sujeto.r:'rotacion')};
  modal('<h2>'+(NEG&&NEG.tipo==='precontrato'?'🆓 '+L('Ley Bosman con','Bosman ruling with'):NEG&&NEG.tipo==='libre'?'🆓 '+L('Fichar gratis a','Sign for free:'):'🤝 '+L('Negociar contrato de','Negotiate contract:'))+' '+esc(sujeto.n)+' '+btnAyuda('contratos')+'</h2>'  +(NEG&&NEG.tipo==='precontrato'?'<p class="mut">'+L('Sin traspaso: sigue en su club hasta verano y entonces llega libre con este contrato. La prima se paga al firmar.','No fee: he stays at his club until summer and then arrives for free on this contract. The signing bonus is paid when he signs.')+'</p>':NEG&&NEG.tipo==='libre'?'<p class="mut">'+L('Agente libre: sin traspaso, firma y juega ya con tu equipo.','Free agent: no fee, he signs and plays for your team straight away.')+'</p>':'')
+  +(NEG&&NEG.tipo==='precontrato'?'<div class="aviso">👑 '+L('Firmar el precontrato no mueve hijos: al llegar en verano seguirán solo los de cantera de 14-17 años, con la edad de la llegada.','Signing the pre-contract moves no sons: on arrival in summer only academy sons aged 14-17 will follow, at their age on arrival.')+'</div>'+textoHijosFichajeHTML(G,sujeto,G.equipos[sujeto.equipo],club):NEG&&NEG.tipo==='libre'?textoHijosFichajeHTML(G,sujeto,ultimoClubDe(G,sujeto),club):'')
   +'<p class="mut">'+L('Ronda','Round')+' '+NEG.ronda+' · '+(esStaff?rolNom(sujeto.r)+' · '+L('nivel','level')+' '+estrellasNivel(sujeto.nivel||3):sujeto.l+' · '+L('media','overall')+' '+sujeto.media+' · '+sujeto.edad+' '+L('años','years old')+' · '+L('agente','agent')+' '+L(AGENTE_NOM[agenteDe(sujeto).caracter][0],AGENTE_NOM[agenteDe(sujeto).caracter][1]))
   +(!esStaff&&sujeto.cedidoDe!=null?'<br>🔁 '+L('Está cedido en el '+G.equipos[sujeto.equipo].short+': renueva contigo, su club dueño. El club donde está cedido no puede renovarle.','He is on loan at '+G.equipos[sujeto.equipo].short+': he renews with you, his owner club. The loan club cannot renew him.'):'')
   +'<br>'+L('Contrato actual','Current contract')+': '+sujeto.contrato+' '+L('temporada(s)','season(s)')+' · '+fmtSueldo(esStaff?salarioStaff(sujeto):salarioJugador(sujeto))

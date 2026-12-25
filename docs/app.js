@@ -22512,9 +22512,9 @@ const TECNICAS={
  "nota": "Revisión equipo a equipo 2026-12-22 + barrida en videojuegos: repertorio real de cada jugador (anime/videojuegos), mínimo 4, principal recomendada. fuente asignada = asignada marcada (Destin). Compañero de combinada solo interno, no visible en ficha."
 };
 'use strict';
-/* Inazumismo, Batuki League 0.5.5 */
-const VERSION='0.5.5';
-const VERSION_CODE=61;
+/* Inazumismo, Batuki League 0.5.6 */
+const VERSION='0.5.6';
+const VERSION_CODE=62;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -22584,6 +22584,7 @@ const ROLES_STAFF_ORDEN=['presidente','director','entrenador','segundo','tercero
 const ROL_LINEA_PREP={prepDef:'DEF',prepMed:'MED',prepDel:'DEL'};
 const ROL_ICO={entrenador:'🧠',presidente:'👔',segundo:'🤝',analista:'🔎',preparador:'🧤',director:'💼',tercero:'🎓',prepDef:'🛡️',prepMed:'🎩',prepDel:'⚽',medico:'🩺',abogado:'⚖️',entSub21:'🌱',entSub25:'🌿',jefeCantera:'🌳',prepFisico:'🏃',psicologo:'🧩',agente:'🕴️'};
 const DIARIO=[
+ ['0.5.6','¡One-club men, vestuario vivo e instalaciones de verdad! Si un jugador jugó toda su vida futbolística en el mismo club, es one-club man: una cesión con partidos oficiales en otro club rompe la marca, pero estar cedido sin jugar no. Solo sus hijos directos entran a los 14 años en la cantera de ese club, aunque el padre trabaje después de staff, presidente, agente o médico en otro sitio; un nieto solo entra así si su propio padre también es one-club man, y un precontrato firmado con otro club manda y no se teletransporta a nadie. Al actualizar, los hijos directos de 14 a 17 años que estén en una cantera ajena sin precontrato ni fichaje independiente vuelven a la cantera one-club de su padre. La ficha del padre lo dice claro y la del hijo explica por qué está ahí; en Leyendas de cada club salen sus one-club men con años, partidos, títulos e hijos que entraron. Llega el vestuario vivo: líderes, cracks, canteranos, veteranos y rebeldes, orgullo de cantera, armonía y moral visibles; vender al capitán o a un crack enfada al grupo, sentar al crack sano le baja la moral y subir canteranos llena de orgullo, también en la IA. Instalaciones claras en Finanzas: cantera, gimnasio, clínica y estadio, niveles 1 a 3, coste y mantenimiento a la vista; la cantera ayuda al Sub21 y al Sub25, el gimnasio quita cansancio, la clínica acorta lesiones y el estadio da más taquilla, sin regalar media a nadie, y la IA también mejora las suyas. Agencias de un vistazo: quién la lleva, clientes estrella y clubes que la quieren o la odian. Rankings ordenados: Sub21 temporada y siempre lado a lado, Sub25 temporada y siempre lado a lado y Global histórico abajo del todo. Y arreglado el botón de Agencias en Más, que enseñaba código en vez de su nombre, con auditoría de textos visibles en español e inglés. Tu partida se conserva y migra sola.'],
  ['0.5.5','¡Agencias, directiva viva y cesiones con minutos! Llega el sistema de agencias: pantalla propia con cada agencia, su estilo —leal, familiar, tiburón, mercenaria, de cantera o rebelde—, su reputación, quién la fundó, quién la lleva y todos sus clientes por club y cantera. Los retirados pueden entrar en una agencia o fundar la suya según su personalidad: un capitán leyenda leal tira a agencia leal, el familiar a la dinástica, el mercenario a la mercenaria y un rebelde jamás trabajará en una agencia leal. Nadie es agente y staff o presidente a la vez. Tu ficha dice quién te representa y la agencia se nota de verdad al renovar, fichar, irse por la Ley Bosman, pagar la cláusula, firmar un precontrato de cantera o ceder con minutos, con su comisión a la vista antes de firmar. La directiva cobra vida: objetivo de temporada, confianza visible, reunión para pedir dinero, pedir tiempo o prometer un título o un canterano, y consecuencias si la promesa se rompe: menos presupuesto, menos paciencia, veto a fichajes caros y ultimátum con avisos, sin despido injusto. Las cesiones pactan minutos: eliges cuántos partidos debe jugar el cedido, se sigue en su ficha y si el destino no cumple puedes recuperarlo en invierno; su agencia y la directiva reaccionan, y la IA también lo usa. Tres puestos nuevos en los 20 clubes: jefe de cantera (crecimiento Sub21 y Sub25 y aviso de cracks de 14 y 15 años), preparador físico (menos cansancio y recaídas) y psicólogo (moral estable, menos enfados de contrato y mejor vínculo con los padres), con su sitio en el mercado de staff, Retirados y el Cementerio. En Rankings, nueva estadística Goles + Asistencias en temporada, campeonatos e histórico, también Sub21 y Sub25 sin contar para el Global. Desde la ficha de un canterano puedes ascenderlo al primer equipo. Y los filtros de media ya llegan hasta 98+, combinables con posición y edad. Además, ruptura negociada de precontrato juvenil: un rival puede intentar llevarse a un chico blindado de 14 a 17 años en mercado pagando a su club el doble de todo lo gastado en él —prima y sueldos juveniles ya pagados— más un pago negociado a la familia, con la cuenta visible antes; no todos aceptan, si el club incumplió el plan la compensación baja, si el precontrato era gratis hay un mínimo según edad y media, y la IA también puede intentarlo contra ti con aviso para aceptar, contraofertar, mejorar su plan o rechazar. Tu partida se conserva y migra sola.'],
  ['0.5.4','¡Liga Sub25 y medias que aguantan! Al cumplir 22 ya no se acaba la cantera: quien no ha subido al primer equipo pasa a la Liga Sub25 (22 a 25 años), con sus 20 equipos espejo, clasificación, goleadores, TOTW Sub25 (cada dos, +1 de media) y cinco premios de gala como los del Sub21 pero sin Golden Boy: mejor jugador Sub25, mejor portero, goleador, asistidor y defensa Sub25, también +1 entero. A los 26 sí: primer equipo, fichado o agente libre. La cantera tiene el doble de sitio: 80 canteranos, y cada club estrena entrenador Sub25. Nadie se retira joven por estar sin equipo: un agente libre sigue buscando club y solo se retira a edad de retirarse; y a quienes ya se retiraron jóvenes en tu partida se les devuelve al fútbol. La media se mantiene entera hasta 93 incluido: si acabas la temporada en 93 o menos, empiezas la siguiente igual; el recorte solo toca lo que pase de 93. Y en cada camada de regens, el 5% nace crack sí o sí, entre 87 y 90 de media inicial, repartidos entre clubes. Y cada club estrena entrenador Sub25, como el del Sub21: boost a tu Sub25 según sus estrellas, con su sitio en el mercado de staff, en Retirados y en el Cementerio. Tu partida se conserva y migra sola. Y para no perderte entre tantos canteranos: puedes filtrar la cantera por posición, media y edad, y filtrar por edad el primer equipo y los rankings de la Liga Sub21 y la Liga Sub25.'],
  ['0.5.3',"¡Caras nuevas para todas las dinastías! Los 400 linajes estrenan sus 12 caras —6 de chico y 6 de chica— revisadas equipo por equipo: parecido con el fundador, mechas y marcas heredadas, chicas femeninas y chicos masculinos, camiseta blanca genérica y cada cara centrada en su tarjeta, sin etiquetas. El nombre y la cara cuadran siempre: nombre de chica con cara de chica y nombre de chico con cara de chico. Y los nombres quedan como en el anime en España: Yuh y Fumh, nada de Yuuchi ni Fumiita, y así con todos los corregidos en camiseta y ficha, también en tu partida guardada y en los hijos ya nacidos, con su apellido familiar al día. Las fotos de los fundadores son las de las plantillas originales, cuadradas y centradas. Y el buscador de Retirados encuentra también a quien ahora es presidente o staff, con su cargo y club actuales y su ficha completa. Tu partida se conserva y migra sola."],
@@ -22668,8 +22669,8 @@ function ingreso(G,e,concepto,cantidad){
 
 /* ===== Economía viva 0.2.5: sueldos, estadio, viajes, patrocinador,
    entradas, tienda, instalaciones, seguro, cláusula y deuda ===== */
-function ecoDefecto(){return {precio:'normal',patrocinador:null,patroTipo:null,secundarios:[],patroTemporada:0,inst:{estadio:1,cantera:1,medico:1},deuda:0,seguro:false}}
-function asegurarEco(e){if(!e.eco)e.eco=ecoDefecto();if(!e.eco.inst)e.eco.inst={estadio:1,cantera:1,medico:1};if(!e.eco.secundarios)e.eco.secundarios=[];return e.eco}
+function ecoDefecto(){return {precio:'normal',patrocinador:null,patroTipo:null,secundarios:[],patroTemporada:0,inst:{estadio:1,cantera:1,gimnasio:1,clinica:1,medico:1},deuda:0,seguro:false}}
+function asegurarEco(e){if(!e.eco)e.eco=ecoDefecto();if(!e.eco.inst)e.eco.inst={estadio:1,cantera:1,gimnasio:1,clinica:1,medico:1};if(!e.eco.secundarios)e.eco.secundarios=[];asegurarInstalaciones056(e);return e.eco}
 function edadDe(p){return p.edad!=null?p.edad:18}
 function contratoDe(p){return p.contrato!=null?p.contrato:2}
 function salarioJugador(p){ // M por semana, real y nunca 0
@@ -22810,7 +22811,7 @@ function gastosJornada(G,partidos){
   if(costePre>0){sueldos+=costePre;if(!e.fin)e.fin=finVacias();
    e.fin.precontratos=Math.round(((e.fin.precontratos||0)-costePre)*1000)/1000}
   ingreso(G,e,'sueldos',-sueldos);
-  const mant=.04*(eco.inst.estadio+eco.inst.cantera+eco.inst.medico);
+  const mant=mantenimientoInstalaciones(e);
   ingreso(G,e,'instalaciones',-mant);
   if(eco.seguro)ingreso(G,e,'seguro',-.09);
   if(!eco.patrocinador&&e.id!==G.miEquipo){const of=ofertasPatrocinador(G,e)[e.id%3];eco.patrocinador=of.marca;eco.patroTipo=of.tipo;
@@ -23407,7 +23408,7 @@ function palmaresHTML(quien){
    reescribe la historia si la cesión ya terminó. Idempotente. */
 function evidenciaFichajeIndependienteHijo(h,clubId){
  return (h.eventos||[]).some(ev=>ev&&ev.a===clubId&&
-  ['venta','opcion','libre','trueque'].includes(ev.tipo));
+  ['venta','opcion','libre','trueque','rupturaPrecontrato'].includes(ev.tipo));
 }
 function migrar056(G){
  if(!G||G.version056)return G;
@@ -23530,11 +23531,12 @@ function asegurarDatos(G){
  asegurarSexoCarasRegen(G); // 0.5.2: chico/chica y hermanos sin repetir cara
  asegurarPuestosNuevos(G); // 0.5.2: puestos nuevos si ya hay regens
  migrar058(G); // 0.5.5: agencias, directiva viva, cesiones con minutos y 3 puestos en los 20 clubes
+ migrar059(G); // 0.5.6: one-club men, vestuario e instalaciones
  asegurarTopeCantera(G); // 0.5.4: cantera máximo 80
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
  enlazarCargos(G);
- G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;G.version058=true;G.version=VERSION;
+ G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;G.version058=true;G.version059=true;G.version=VERSION;
  return G;
 }
 function crearPartida(miEquipo){
@@ -23554,8 +23556,8 @@ function crearPartida(miEquipo){
   asegurarCapitania(G,e,{temporada:1})});
  sincronizarCapitanes(G);
  G.copa=crearCopa(G);
- G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;G.version058=true;
- inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);migrar058(G);promesasDirectivaIA(G);
+ G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;G.version058=true;G.version059=true;
+ inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);migrar058(G);migrar059(G);promesasDirectivaIA(G);
  return G;
 }
 function mediaEquipo(e){return e.jugadores.reduce((s,p)=>s+p.media,0)/Math.max(1,e.jugadores.length)}
@@ -23673,6 +23675,7 @@ function fuerzaLinea(G,e,onceP,linea,extra){
  // 0.5.2: preparador de cada línea refuerza la suya
  const rolPrep={DEF:'prepDef',MED:'prepMed',DEL:'prepDel'}[linea];
  if(rolPrep&&nivelRol(e,rolPrep))v+=.08*nivelRol(e,rolPrep);
+ v+=clamp((((e.vestuario&&e.vestuario.armonia!=null)?e.vestuario.armonia:60)-60)*.012,-.35,.35); // armonía cacheada: no recalcular en cada jugada
  return v;
 }
 function entrenoIA(G,e){
@@ -24404,16 +24407,17 @@ function aplicarPartido(G,P,factor){
     if(p.l==='POR')st.enc+=reg.encMientras;
     if(!reg.titular)st.supl+=Math.round(reg.ptsPartido*factor);
    }
-   p._ptsJornada=reg.ptsPartido;p._mvpJornada=(P.mvp===p);p._golJornada=reg.gol;p._asiJornada=reg.asi;
+   registrarPartidoOficial056(p,L.e.id);
+    p._ptsJornada=reg.ptsPartido;p._mvpJornada=(P.mvp===p);p._golJornada=reg.gol;p._asiJornada=reg.asi;
    if(P.derbi){if(!p.derbiSt)p.derbiSt={pj:0,gol:0,asi:0,pts:0};p.derbiSt.pj++;p.derbiSt.gol+=reg.gol;p.derbiSt.asi+=reg.asi;p.derbiSt.pts+=reg.ptsPartido}
    p._jugoJornada=true;p._equipoGano=L.goles>R.goles;
    // forma, moral, cansancio
    p.forma=clamp(p.forma*.55+clamp(reg.ptsPartido,-4,14)*.16,-3,3);
    const nivelPsi=nivelRol(L.e,'psicologo');const deltaMoral=(L.goles>R.goles?4:L.goles<R.goles?-4:1)+(reg.gol*2);p.moral=clamp(p.moral+(deltaMoral<0?deltaMoral*(1-Math.max(0,nivelPsi-3)*.18):deltaMoral)+(nivelPsi?(nivelPsi-3)*.35:0),5,100);
-   const nivelFis=nivelRol(L.e,'prepFisico');p.cansancio=clamp(p.cansancio+(reg.minutos||0)*.55*(1-(nivelFis?(nivelFis-3)*.07:0))*(1+(L.tactica.presion||0)*.16+(L.tactica.ritmo||0)*.13+(L.tactica.lineaDef||0)*.05)-38-(nivelFis?(nivelFis-3)*2:0),0,100);
+   const nivelFis=nivelRol(L.e,'prepFisico');const nivelGim=nivelInstalacion(L.e,'gimnasio');p.cansancio=clamp(p.cansancio+(reg.minutos||0)*.55*(1-(nivelGim-1)*.08)*(1-(nivelFis?(nivelFis-3)*.07:0))*(1+(L.tactica.presion||0)*.16+(L.tactica.ritmo||0)*.13+(L.tactica.lineaDef||0)*.05)-38-(nivelFis?(nivelFis-3)*2:0),0,100);
   }
   // los que no jugaron descansan y pierden un poco de moral
-  for(const p of L.e.jugadores)if(!L.reg[p.pid]){const cant=asegurarEco(L.e).inst.cantera;const nf=nivelRol(L.e,'prepFisico');const np=nivelRol(L.e,'psicologo');p.cansancio=clamp(p.cansancio-(42+(cant-1)*7+(nf?(nf-3)*3:0)),0,100);p.moral=clamp(p.moral-Math.max(.2,(1.2-(cant-1)*.35-(np?(np-3)*.25:0))),5,100);p.forma*=.8}
+  for(const p of L.e.jugadores)if(!L.reg[p.pid]){const cant=nivelInstalacion(L.e,'cantera');const gim=nivelInstalacion(L.e,'gimnasio');const nf=nivelRol(L.e,'prepFisico');const np=nivelRol(L.e,'psicologo');p.cansancio=clamp(p.cansancio-(42+(cant-1)*7+(gim-1)*6+(nf?(nf-3)*3:0)),0,100);p.moral=clamp(p.moral-Math.max(.2,(1.2-(cant-1)*.35-(np?(np-3)*.25:0))),5,100);p.forma*=.8}
   // química: líneas que repiten
   for(const linea of ['DEF','MED','DEL']){
    const ids=L.enCampo.concat(L.salieron).filter(p=>p.l===linea).map(p=>p.pid);
@@ -24470,6 +24474,7 @@ function procesarJornada(G,partidos){
  // partidos: array de P ya simulados de esta jornada
  const jornada=G.jornada;
  partidos.forEach(P=>aplicarPartido(G,P,1));
+ actualizarVestuarioJornada(G,partidos);
  impugnarRojas(G); // 0.5.2: el abogado impugna las rojas de la jornada
  // economía de la jornada: taquilla
  G.ultimoIngreso={jornada:jornada,lineas:[]};
@@ -25359,16 +25364,17 @@ function impugnarRojas(G){
 }
 /* Médico: con 4-5 estrellas la lesión dura una jornada menos. */
 function duracionLesion(e,base){
- let d=base-(asegurarEco(e).inst.medico>=3?1:0);
+ const clinica=nivelInstalacion(e,'clinica');
+ let d=base-(clinica>=3?1:(clinica===2&&base>=3?1:0));
  if(nivelRol(e,'medico')>=4)d-=1;
  if(nivelRol(e,'prepFisico')>=5)d-=1; // 0.5.5: vuelta cuidada, menos recaída
  return Math.max(1,d);
 }
 /* Entrenador Sub21: boost según estrellas (3★ neutro). */
-function boostSub21(e){return (nivelRol(e,'entSub21')-3)*.4+(nivelRol(e,'jefeCantera')? (nivelRol(e,'jefeCantera')-3)*.25:0)}
+function boostSub21(e){return (nivelRol(e,'entSub21')-3)*.4+(nivelRol(e,'jefeCantera')? (nivelRol(e,'jefeCantera')-3)*.25:0)+(nivelInstalacion(e,'cantera')-1)*.18}
 /* Entrenador Sub25 (0.5.4): mismo boost para la Liga Sub25
    y su TOTW, según estrellas (3★ neutro). */
-function boostSub25(e){return (nivelRol(e,'entSub25')-3)*.4+(nivelRol(e,'jefeCantera')? (nivelRol(e,'jefeCantera')-3)*.25:0)}
+function boostSub25(e){return (nivelRol(e,'entSub25')-3)*.4+(nivelRol(e,'jefeCantera')? (nivelRol(e,'jefeCantera')-3)*.25:0)+(nivelInstalacion(e,'cantera')-1)*.18}
 function rolesContratables(G){
  const base=['entrenador','segundo','analista','preparador'];
  return puestosNuevosActivos(G)?base.concat(ROLES_NUEVOS):base.concat(ROLES_055);
@@ -25413,8 +25419,11 @@ function hijosDePadreObjetos(G,padre){
 function resumenHijosPadre(G,padre,origen){
  const hijos=hijosDePadreObjetos(G,padre);
  const enCanteraOrigen=hijos.filter(h=>origen&&h.equipo===origen.id&&enCantera(G,h));
+ const oc=(padre&&padre.retirado&&typeof infoOneClub==='function')?infoOneClub(G,padre):null;
  return {
-  siguen:enCanteraOrigen.filter(h=>h.edad>=14&&h.edad<=17&&!precontratoCanteraActivo(h,origen.id)),
+  oneClub:oc?hijos.filter(h=>h.edad>=14&&h.edad<=17&&enCantera(G,h)&&!precontratoCanteraActivo(h)):[],
+  oneClubInfo:oc,
+  siguen:oc?[]:enCanteraOrigen.filter(h=>h.edad>=14&&h.edad<=17&&!precontratoCanteraActivo(h,origen.id)),
   protegidos:enCanteraOrigen.filter(h=>precontratoCanteraActivo(h,origen.id)),
   quedan18:enCanteraOrigen.filter(h=>h.edad>=18),
   primerEquipo:hijos.filter(h=>origen&&h.equipo===origen.id&&origen.jugadores.some(x=>x.pid===h.pid)),
@@ -25425,11 +25434,16 @@ function listaHijosTxt(hijos){return hijos.map(h=>(h.full||h.n)+' ('+h.edad+')')
 function textoHijosFichajeHTML(G,padre,origen,destino){
  if(!padre||!origen)return '';
  const r=resumenHijosPadre(G,padre,origen);
- if(!r.siguen.length&&!(r.protegidos&&r.protegidos.length)&&!r.quedan18.length&&!r.primerEquipo.length)return '';
+ if(!r.siguen.length&&!(r.oneClub&&r.oneClub.length)&&!(r.protegidos&&r.protegidos.length)&&!r.quedan18.length&&!r.primerEquipo.length)return '';
  const partesEs=[],partesEn=[];
  if(r.siguen.length){
   partesEs.push('le seguirán a la cantera '+(destino?'del '+destino.short:'del club comprador')+': <b>'+esc(listaHijosTxt(r.siguen))+'</b> (14-17 años)');
   partesEn.push('will follow him to '+(destino?'the '+destino.short+' academy':'the buying club academy')+': <b>'+esc(listaHijosTxt(r.siguen))+'</b> (aged 14-17)');
+ }
+ if(r.oneClub&&r.oneClub.length&&r.oneClubInfo){
+  const casa=G.equipos[r.oneClubInfo.club];
+  partesEs.push('🏠 one-club man del '+casa.short+': sus hijos directos de 14-17 no siguen a su padre staff/presidente/agente; su cantera es la del '+casa.short+': <b>'+esc(listaHijosTxt(r.oneClub))+'</b>');
+  partesEn.push('🏠 one-club man of '+casa.short+': his direct children aged 14-17 do not follow their staff/president/agent father; their academy is '+casa.short+': <b>'+esc(listaHijosTxt(r.oneClub))+'</b>');
  }
  if(r.protegidos&&r.protegidos.length){
   partesEs.push('📝 se quedan en el '+origen.short+' hasta los 18 por precontrato de cantera, aunque su padre se vaya: <b>'+esc(listaHijosTxt(r.protegidos))+'</b>');
@@ -25455,7 +25469,12 @@ function textoHijosCesionHTML(G,padre,dueno){
   'No son moves on loan: his academy stays at the owner club, '+dueno.short+'.'+(lista?' Sons in that academy:'+lista+'.':'')+protEn)+'</div>';
 }
 function moverHijosCanteraConPadre(G,padre,destino,origen){
- if(!padre||!destino||(origen&&origen.id===destino.id))return [];
+ if(!padre||!destino)return [];
+ if(padre.retirado&&typeof infoOneClub==='function'){
+  const oc=infoOneClub(G,padre);
+  if(oc)return devolverHijosOneClub(G,padre);
+ }
+ if(origen&&origen.id===destino.id)return [];
  const hijos=hijosDePadreObjetos(G,padre).filter(h=>
   h.edad>=14&&h.edad<=17&&enCantera(G,h)&&(!origen||h.equipo===origen.id)&&
   !precontratoCanteraActivo(h,origen?origen.id:h.equipo));
@@ -25488,6 +25507,7 @@ function clubAnteriorPadreStaff(G,padre,nuevo,destino){
 }
 function moverHijosPadreStaff(G,padre,destino,nuevo,origen){
  if(!padre||!destino)return [];
+ if(typeof infoOneClub==='function'&&infoOneClub(G,padre))return devolverHijosOneClub(G,padre);
  const de=origen||clubAnteriorPadreStaff(G,padre,nuevo,destino);
  if(!de||de.id===destino.id)return [];
  return moverHijosCanteraConPadre(G,padre,destino,de);
@@ -25702,6 +25722,7 @@ function puedeReintentarPrecontrato(G,club,h){
    'The father already turned it down in this window. You cannot keep insisting every week: wait for the next window or for his bond with the club to improve.')};
 }
 function registrarPromocionPrecontrato(G,h,club){
+ if(h&&club&&typeof orgulloPromocionCantera==='function')orgulloPromocionCantera(G,club,h);
  if(!h||!precontratoCanteraActivo(h,club?club.id:null))return;
  h.precontratoCantera.cumplido=true;
  h.precontratoCantera.temporadaPromocion=G?G.temporada:null;
@@ -26405,6 +26426,7 @@ function moverJugador(G,p,destino,precio,cesion,opts){
  const eraVice=origen.vicecapitan===p.pid;
  const esRetorno=!cesion&&p.cedidoDe===destino.id;
  const duenoAnterior=p.cedidoDe!=null?G.equipos[p.cedidoDe]:origen;
+ const eraCrackVestuario=p.media>=90||origen.jugadores.filter(x=>!x.esOculto).slice().sort((a,b)=>b.media-a.media).slice(0,2).some(x=>x.pid===p.pid);
  origen.jugadores=origen.jugadores.filter(x=>x!==p);
  destino.jugadores.push(p);
  if(cesion){
@@ -26448,6 +26470,8 @@ function moverJugador(G,p,destino,precio,cesion,opts){
   if(cesion)p.eventos.push({temporada:G.temporada,tipo:'cesion',de:origen.id,a:destino.id,precio:precio,opcion:opts.opcion||null});
   else if(precio>0)p.eventos.push({temporada:G.temporada,tipo:opts.opcionEjecutada?'opcion':'venta',de:(duenoAnterior?duenoAnterior.id:origen.id),a:destino.id,precio:precio});
  }
+ if(!cesion&&!esRetorno&&typeof enfadoVentaVestuario==='function')
+  enfadoVentaVestuario(G,origen,p,{capitan:eraCargo,crack:eraCrackVestuario});
  p.ultimoMov=ventanaMercado(G);
  G.traspasos.unshift({temporada:G.temporada,jornada:G.jornada,jugador:p.n,de:origen.short,a:destino.short,precio:precio,cesion:!!cesion});
 }
@@ -27268,7 +27292,7 @@ function nuevaTemporada(G,decisiones){
  (G.agentesLibres||[]).forEach(p=>{p.sub21St=statsVacias();if(!p.sub21Hist)p.sub21Hist=statsVacias();
   p.sub25St=statsVacias();if(!p.sub25Hist)p.sub25Hist=statsVacias()});
  podarGuardado(G);archivarDifuntos(G);
- asegurarPuestosNuevos(G);asegurarPuestos055(G);asegurarTopeCantera(G);
+ asegurarPuestosNuevos(G);asegurarPuestos055(G);mejorarInstalacionesIA(G);reiniciarVestuariosTemporada(G);devolverHijosOneClub(G);asegurarTopeCantera(G);
  cicloAgenciasAnual(G);promesasDirectivaIA(G);
  repararPlantillas(G);
  G.equipos.forEach(e=>asegurarCapitania(G,e,{}));sincronizarCapitanes(G);
@@ -28277,6 +28301,7 @@ function vistaPlantilla(){
  }else{
   html+=`${puedeDorsales?'<div class="row"><button class="btn sec" onclick="verCambiarDorsales()">🔢 '+L('Cambiar dorsales','Change numbers')+'</button><button class="btn sec" onclick="verCapitania()">🧢 '+L('Capitanía','Captaincy')+'</button></div>':''}
   ${capitaniaPlantillaHTML(e)}
+  ${vestuarioHTML(e)}
   <div class="row">
    <input type="text" id="buscaPlantilla" placeholder="🔎 ${L('Buscar por nombre…','Search by name…')}" oninput="filtrarPlantilla()">
    <select id="ordenPlantilla" onchange="ordenPlantilla=this.value;filtrarPlantilla()" style="flex:0 0 38%">
@@ -28758,9 +28783,13 @@ function vistaRankings(){
   }
  }else{
   const stats=[['gol','⚽ Goles'],['asi','🎯 Asistencias'],['golasi','⚽+🎯 Goles + Asistencias'],['par','🧤 Paradas'],['tarjetas','🟨 Tarjetas'],['pv','🧱 Porterías a cero'],['pts','⭐ Puntos']];
-  const ambitos=[['temporada','Esta temporada'],['liga','Liga · siempre'],['copa','Copa · siempre'],['supercopa','Supercopa · siempre'],['global','🌍 Global histórico'],['sub21Temporada','🌱 Sub21 · esta temporada'],['sub21','🌱 Sub21 · siempre'],['sub25Temporada','🌿 Sub25 · temporada'],['sub25','🌿 Sub25 · siempre']];
+  const ambitos=[['temporada','Esta temporada'],['liga','Liga · siempre'],['copa','Copa · siempre'],['supercopa','Supercopa · siempre'],['sub21Temporada','🌱 Sub21 · temporada'],['sub21','🌱 Sub21 · siempre'],['sub25Temporada','🌿 Sub25 · temporada'],['sub25','🌿 Sub25 · siempre'],['global','🌍 Global histórico']];
+  const btnAmbito=([id,txt],ancho)=>`<button class="btn small ${rankAmbito===id?'':'sec'}" style="flex:1 1 ${ancho||'45%'}" onclick="rankAmbito='${id}';render()">${txt}</button>`;
   html+=`<div class="row" style="flex-wrap:wrap">${stats.map(([id,txt])=>`<button class="btn small ${rankStat===id?'':'sec'}" style="flex:1 1 30%" onclick="rankStat='${id}';render()">${txt}</button>`).join('')}</div>
-  <div class="row" style="flex-wrap:wrap">${ambitos.map(([id,txt])=>`<button class="btn small ${rankAmbito===id?'':'sec'}" style="flex:1 1 30%" onclick="rankAmbito='${id}';render()">${txt}</button>`).join('')}</div>`;
+  <div class="row" style="flex-wrap:wrap">${ambitos.slice(0,4).map(x=>btnAmbito(x)).join('')}</div>
+  <div class="row">${btnAmbito(ambitos[4])}${btnAmbito(ambitos[5])}</div>
+  <div class="row">${btnAmbito(ambitos[6])}${btnAmbito(ambitos[7])}</div>
+  <div class="row">${btnAmbito(ambitos[8],'100%')}</div>`;
   const esSub21=rankAmbito==='sub21'||rankAmbito==='sub21Temporada'||rankAmbito==='sub25'||rankAmbito==='sub25Temporada';
   const todos=[];G.equipos.forEach(e=>{e.jugadores.forEach(p=>{if(!p.esOculto)todos.push(p)});
    if(esSub21)(e.cantera||[]).forEach(p=>{if(!p.esOculto)todos.push(p)})}); // 0.4.0 sin El Oculto
@@ -29613,7 +29642,7 @@ function vistaAyuda(){
   <button class="btn sec" onclick="irAyuda(null)">← ${L('Volver a la ayuda','Back to help')}</button>${btnVolver()}`;}
  }
  return `${btnVolver()}<h2>❓ ${L('Ayuda','Help')}</h2><p class="mut">${L('Toca un tema y te lo explicamos claro y corto.','Tap a topic and we explain it clearly and briefly.')}</p>`+
-  AYUDA.map(([id,titulo])=>`<button class="btn sec ayuda-tema" onclick="irAyuda('${id}')">${titulo}</button>`).join('');
+  AYUDA.map(([id,titulo])=>`<button class="btn sec ayuda-tema" onclick="irAyuda('${id}')">${IDIOMA==='en'&&AYUDA_EN[id]?AYUDA_EN[id][0]:titulo}</button>`).join('');
 }
 const CONSEJOS=[
  'Guarda tu XI inicial en Tácticas: se usa por defecto cada jornada y te avisa si un titular falta.',
@@ -29691,6 +29720,8 @@ function vistaClub(){
  <div class="mut">Palmarés en esta partida: 🏆 Liga ×${liga} · Copa ×${copa} · Supercopa ×${sup}</div>
  ${capitaniaPlantillaHTML(e)}
  ${directivaHTML(e)}
+ ${vestuarioHTML(e)}
+ ${instalacionesHTML(e,false)}
  ${proximo?`<div class="mut">Próximo partido (jornada ${G.jornada}): ${clubLink(proximo.h)} contra ${clubLink(proximo.a)}${proximo.derbi?' · '+esc(proximo.derbi):''}</div>`:''}
  </div>`;
  if(ultimos.length)html+=`<h3>Últimos resultados</h3><div class="card">${ultimos.map(r=>
@@ -29711,11 +29742,15 @@ function elegirSecundario(id){const e=G.equipos[G.miEquipo];const eco=asegurarEc
 function elegirPrecio(pr){const e=G.equipos[G.miEquipo];asegurarEco(e).precio=pr;guardar();render()}
 function alternarSeguro(){const e=G.equipos[G.miEquipo];const eco=asegurarEco(e);eco.seguro=!eco.seguro;guardar();render()}
 function mejorarInstalacion(clave){
- const e=G.equipos[G.miEquipo];const eco=asegurarEco(e);const nivel=eco.inst[clave];
- if(nivel>=3){aviso('Esa instalación ya está al máximo (nivel 3).');return}
+ const e=G.equipos[G.miEquipo];const eco=asegurarEco(e);
+ if(clave==='medico')clave='clinica';
+ const nivel=nivelInstalacion(e,clave);
+ if(nivel>=3){aviso(L('Esa instalación ya está al máximo (nivel 3).','That facility is already at maximum (level 3).'));return}
  const coste=costeMejora(nivel);
- if(e.presupuesto<coste){aviso('No hay presupuesto suficiente: la mejora cuesta '+coste+' M y tienes '+fmtM(e.presupuesto)+' M.');return}
- ingreso(G,e,'instalaciones',-coste);eco.inst[clave]=nivel+1;guardar();render();
+ if(e.presupuesto<coste){aviso(L('No hay presupuesto suficiente: la mejora cuesta '+coste+' M y tienes '+fmtM(e.presupuesto)+' M.','Not enough budget: the upgrade costs '+coste+' M and you have '+fmtM(e.presupuesto)+' M.'));return}
+ ingreso(G,e,'instalaciones',-coste);eco.inst[clave]=nivel+1;
+ if(clave==='clinica')eco.inst.medico=nivel+1;
+ guardar();render();
 }
 function vistaFinanzas(){
  const e=G.equipos[G.miEquipo>=0?G.miEquipo:0];
@@ -29743,9 +29778,7 @@ function vistaFinanzas(){
   html+=`<h3>🎟 Precio de entradas</h3><div class="card">
   <div class="row">${[['barata','Baratas','taquilla −20%, afición sube'],['normal','Normales','equilibrio'],['cara','Caras','taquilla +30%, afición baja']].map(([id,nom,desc])=>
    `<button class="btn small ${eco.precio===id?'':'sec'}" onclick="elegirPrecio('${id}')">${nom}<br><span class="mut" style="font-size:12px">${desc}</span></button>`).join('')}</div></div>
-  <h3>🏗 Instalaciones</h3><div class="card">${[['estadio','🏟 Estadio','más taquilla en casa'],['cantera','🌱 Cantera','los suplentes recuperan cansancio y moral'],['medico','🩺 Centro médico','lesiones más cortas en el nivel 3']].map(([clave,nom,desc])=>{
-   const nivel=eco.inst[clave];
-   return `<div class="row" style="align-items:center"><span><b>${nom}</b> · nivel ${nivel}/3<br><span class="mut" style="font-size:13px">${desc} · mantenimiento semanal</span></span>${nivel<3?`<button class="btn small" style="flex:0 0 auto" onclick="mejorarInstalacion('${clave}')">Mejorar (${costeMejora(nivel)} M)</button>`:'<span class="pill grn">Máximo</span>'}</div>`}).join('')}
+  ${instalacionesHTML(e,true)}<div class="card">
   <div class="row" style="align-items:center;margin-top:8px"><span><b>🩺 Seguro de lesiones</b><br><span class="mut" style="font-size:13px">0,1 M por jornada; cubre la mitad del sueldo de los lesionados</span></span>
   <button class="btn small ${eco.seguro?'':'sec'}" style="flex:0 0 auto" onclick="alternarSeguro()">${eco.seguro?'Activado':'Apagado'}</button></div></div>`;
  }
@@ -29789,13 +29822,13 @@ function aplicarCodigoCanteraUI(){
   +L('Simular 10 temporadas seguidas','Simulate 10 seasons in a row')+'</button>');
 }
 function vistaMas(){
- return `<h2>Más</h2>
+ return `<h2>${L('Más','More')}</h2>
  <button class="btn" onclick="ir('rankings')">📜 Rankings e Historial</button>
- <button class="btn" onclick="ir('agencias')">🕴️ '+L('Agencias','Agencies')+'</button>
+ <button class="btn" onclick="ir('agencias')">🕴️ ${L('Agencias','Agencies')}</button>
  <button class="btn" onclick="ir('retirados')">👋 Retirados</button>
  <button class="btn" onclick="ir('cementerio')">🪦 Cementerio</button>
  <button class="btn" onclick="ir('finanzas')">💰 Finanzas</button>
- <button class="btn sec" onclick="irAyuda(null)">❓ Ayuda</button>
+ <button class="btn sec" onclick="irAyuda(null)">❓ ${L('Ayuda','Help')}</button>
  <button class="btn sec" onclick="verDiario()">🗞 Diario de actualizaciones (v${VERSION})</button>
  <div class="card"><h3>Ajustes</h3>
  <div class="row"><span>Idioma / Language</span><span><button class="btn small ${IDIOMA==='es'?'':'sec'}" onclick="cambiarIdioma('es')">Español</button> <button class="btn small ${IDIOMA==='en'?'':'sec'}" onclick="cambiarIdioma('en')">English</button></span></div>
@@ -30097,7 +30130,7 @@ function verJugador(pid){
  <p>Media <b class="gold" style="font-size:22px">${p.media}</b> <span class="mut">(base ${p.base})</span><br>
  <span class="pill">${RAREZA_EST[rar]} ${RAREZA_NOM[rar]}</span>${insigniaPrecontratoHTML(p)}</p>
  <p class="mut">Forma ${p.forma>=0?'+':''}${p.forma.toFixed(1)} · Moral ${Math.round(p.moral)} · Cansancio ${Math.round(p.cansancio)}${p.apodo?' · '+L('Apodo:','Nickname:')+apodoHTML(p).replace(' · ',' '):''}</p>
- ${agenciaHTMLJugador(p)}${cesionMinutosHTML(p)}${contratoJugadorHTML(p)}${dinastiaHTML(p)}
+ ${agenciaHTMLJugador(p)}${oneClubHTMLJugador(p)}${cesionMinutosHTML(p)}${contratoJugadorHTML(p)}${dinastiaHTML(p)}
  ${p.esOculto?`<div class="aviso">👤 ${L('NPC temporal de media 75 ('+p.l+'). Se irá solo cuando el club tenga jugadores reales suficientes. No se puede fichar, vender, ceder, renovar ni hacer capitán.','Temporary 75-overall NPC ('+p.l+'). He will leave on his own once the club has enough real players. He cannot be signed, sold, loaned, renewed or made captain.')}</div>`:''}
  ${esMio&&!p.retirado&&p.cedidoDe==null&&!p.esOculto&&p.preacuerdo==null?`<button class="btn" onclick="abrirNegociacionJugador(${p.pid})">🤝 Negociar contrato</button>`:''}
  ${esMio&&!p.retirado&&p.preacuerdo!=null?`<div class="aviso">🆓 ${L('Ley Bosman ya firmada con el ','Bosman ruling already signed with ')}${esc(G.equipos[p.preacuerdo].short)}${L(': el precontrato es vinculante y ya no puedes renovarle para anularlo. Se irá libre en verano.',': the pre-contract is binding and you can no longer renew him to cancel it. He will leave for free in summer.')}</div><button class="btn" disabled>🤝 ${L('Negociar contrato (Ley Bosman firmada)','Negotiate contract (Bosman ruling signed)')}</button>`:''}
@@ -30374,6 +30407,7 @@ function rechazarOfertaStaff(i){
  modal('<h2>🧠 Se queda</h2><p>'+esc(o.nombre)+' se queda: le mejoras el sueldo un 15% y su contrato queda en al menos 2 temporadas.</p>');
 }
 const DIARIO_EN={
+'0.5.6':'One-club men, a living dressing room and real facilities! If a player played his whole footballing life for the same club, he is a one-club man: a loan with official matches elsewhere breaks it, but being loaned without playing does not. Only his direct children join that club academy at 14, even if their father later works as staff, president, agent or doctor somewhere else; a grandchild only joins this way if his own father is also a one-club man, and a signed pre-contract with another club wins, so nobody is teleported. On updating, direct children aged 14 to 17 in another academy with no pre-contract or independent signing return to their father one-club academy. The father card says it clearly and the child card explains why he is there; each club Legends section lists its one-club men with years, matches, titles and children who joined. The living dressing room arrives: leaders, stars, academy players, veterans and rebels, academy pride, visible harmony and morale; selling the captain or a star angers the group, benching a fit star lowers his morale and promoting academy players fills the room with pride, AI included. Clear facilities in Finances: academy, gym, clinic and stadium, levels 1 to 3, cost and upkeep in plain sight; the academy helps the U21s and U25s, the gym cuts tiredness, the clinic shortens injuries and the stadium brings more gate money, without gifting anyone overall, and the AI improves its own too. Agencies at a glance: who runs it, star clients and clubs that love or hate it. Rankings reordered: U21 season and all-time side by side, U25 season and all-time side by side and All-time global right at the bottom. And the Agencies button in More is fixed, it showed code instead of its name, with an audit of visible texts in Spanish and English. Your save is kept and migrates on its own.',
 '0.5.5':'Agencies, a living board and loans with minutes! The agency system arrives: its own screen with every agency, its style —loyal, family, shark, mercenary, academy or rebel—, its reputation, who founded it, who runs it and all its clients by club and academy. Retired players can join an agency or found their own according to their personality: a loyal legend captain leans to a loyal agency, the family man to the dynastic one, the mercenary to the mercenary one, and a rebel will never work in a loyal agency. Nobody is an agent and staff or president at the same time. Your card says who represents you, and the agency truly matters when renewing, signing, leaving on a Bosman, paying a release clause, signing an academy pre-contract or loaning with minutes, with its commission shown before you sign. The board comes alive: a season target, visible trust, a meeting to ask for money, ask for time or promise a trophy or an academy promotion, and consequences if the promise is broken: less budget, less patience, a veto on expensive signings and an ultimatum with warnings, with no unfair sacking. Loans agree minutes: you choose how many matches the loanee must play, it is tracked on his card, and if the destination does not deliver you can recall him in winter; his agency and the board react, and the AI uses it too. Three new posts at all 20 clubs: academy director (U21 and U25 growth and warnings about 14- and 15-year-old stars), fitness coach (less tiredness and fewer relapses) and psychologist (stable morale, fewer contract rows and a better bond with parents), with their place in the staff market, Retired and the Cemetery. In Rankings, a new Goals + Assists stat for the season, championships and all time, including U21 and U25 without counting towards the Global. You can promote an academy player from his own card. And overall filters now reach 98+, combinable with position and age. Plus the negotiated youth pre-contract break: a rival can try to take a locked-down 14 to 17 year old in a window by paying his club double everything spent on him —bonus and youth wages already paid— plus a negotiated family payment, with the full bill shown first; not everyone accepts, if the club broke the plan compensation drops, if the pre-contract was free there is a minimum by age and overall, and the AI can also try it against you with a warning to accept, counter, improve his plan or refuse. Your save is kept and migrates on its own.',
 '0.5.4':'U25 League and overalls that hold! Turning 22 no longer ends the academy: whoever has not been promoted moves to the U25 League (ages 22 to 25), with its 20 mirror teams, table, goalscorers, U25 TOTW (every two, +1 overall) and five gala awards like the U21 ones but with no Golden Boy: best U25 player, goalkeeper, goalscorer, assist provider and defender, also +1 whole point. At 26, yes: first team, signed by another club or free agent. The academy holds twice as many: 80 academy players, and every club gets a U25 coach. Nobody retires young for being without a club: a free agent keeps looking and only retires at retirement age; and anyone who already retired young in your save is brought back into football. Your overall is kept in full up to and including 93: finish the season at 93 or below and you start the next one the same; the cut only touches whatever is above 93. And in every regen crop, 5% are born stars no matter what, starting between 87 and 90 overall, spread across clubs. And every club gets a U25 coach, like the U21 one: a boost to your U25s by his stars, with his place in the staff market, in Retired and in the Cemetery. Your save is kept and migrates on its own. And so you do not get lost among so many academy players: you can filter the academy by position, overall and age, and filter the first team and the U21 and U25 league rankings by age.',
 '0.5.3':"New faces for every dynasty! All 400 lineages get their 12 faces —6 boy and 6 girl— checked team by team: likeness to the founder, inherited streaks and marks, feminine girls and masculine boys, a plain white shirt and every face centred on its card, with no labels. Name and face always match: a girl's name with a girl's face and a boy's name with a boy's face. And names now follow the anime as shown in Spain: Yuh and Fumh, no Yuuchi or Fumiita, and likewise every corrected shirt and profile name, including in your saved game and in children already born, with their family surname brought up to date. Founder photos are the original squad-sheet ones, square and centred. And the Retired search also finds anyone now working as president or staff, with their current role and club and their full card. Your save is kept and migrates on its own.",
@@ -31447,7 +31481,7 @@ function vistaAgencias(){
    +' · '+(ag.agentes||[]).length+' '+L('agentes','agents')
    +(dirige?' · '+L('la lleva ','run by ')+esc(nombreCompleto(dirige)):'')
    +(relMia!=null?' · '+L('con tu club: ','with your club: ')+relacionAgenciaTxt(relMia):'')
-   +'</div></div><b class="gold">›</b></div>';
+   +'</div>'+agenciaResumenHTML(ag,false)+'</div><b class="gold">›</b></div>';
  }).join('')+'</div>';
  // buscador de clientes con filtros
  html+='<h3>🔎 '+L('Buscar clientes','Search clients')+'</h3><div class="card">'
@@ -31501,7 +31535,7 @@ function verAgencia(id){
   +' '+L('Comisión típica: ','Typical commission: ')+Math.round(AGENCIA_TIPOS[ag.tipo].comision*100)+'%.</p>'
   +'<p>'+L('Fundador: ','Founder: ')+(fundador?'<span class="club-link" onclick="verJugador('+fundador.pid+')"><b>'+esc(nombreCompleto(fundador))+'</b></span>':esc(ag.fundadorNombre||'—'))
   +'<br>'+L('La lleva ahora: ','Run now by: ')+(dirige?'<span class="club-link" onclick="verJugador('+dirige.pid+')"><b>'+esc(nombreCompleto(dirige))+'</b></span>':L('dirección profesional (aún sin ex-jugador al frente)','professional management (no former player in charge yet)'))
-  +'</p>';
+  +'</p>'+agenciaResumenHTML(ag,true);
  html+='<h3>🕴️ '+L('Agentes que trabajan aquí','Agents working here')+' ('+agentes.length+')</h3><div class="card">'
   +(agentes.length?agentes.map(p=>'<div class="lista-fila" onclick="verJugador('+p.pid+')"><img src="'+p.face+'"><div style="flex:1"><b>'
    +esc(nombreCompleto(p))+'</b><div class="mut">'+p.edad+' '+L('años','y.o.')
@@ -32409,6 +32443,12 @@ function probNacimientoRegen(p){
 /* Club del padre en ese momento: donde juega, donde ejerce de
    staff/presidente, o su último club si no tiene. */
 function clubDelPadre(G,padre){
+ // One-club man retirado: sus hijos directos nacen/entran en la
+ // cantera de su club de siempre, trabaje donde trabaje ahora.
+ if(padre&&(padre.retirado||padre.fallecido)&&typeof infoOneClub==='function'){
+  const oc=infoOneClub(G,padre);
+  if(oc&&G.equipos[oc.club])return G.equipos[oc.club];
+ }
  // Si el padre está cedido, el hijo nace en la cantera del club dueño,
  // nunca en la del club destino de la cesión.
  if(!padre.retirado&&!padre.agenteLibre&&padre.cedidoDe!=null&&G.equipos[padre.cedidoDe])
@@ -32424,6 +32464,11 @@ function incorporarRegen(G,padre,club){
  // equipo solo con 16 cumplidos (promoverCanterano/repararPlantilla)
  if(G.siguientePid==null)G.siguientePid=500000;
  const regen=crearRegen(G,padre,club);
+ if(typeof infoOneClub==='function'){
+  const oc=infoOneClub(G,padre);
+  if(oc&&oc.club===club.id){regen.oneClubClub=club.id;
+   regen.eventos.push({temporada:G.temporada,tipo:'oneClub',de:club.id,a:club.id});}
+ }
  if(!club.cantera)club.cantera=[];
  hacerHuecoCantera(G,club); // máximo 80: hace sitio el mayor flojo
  club.cantera.push(regen);
@@ -32470,8 +32515,9 @@ function retirarJugador(G,p){
   prensa026(G,'👋 '+nombreCompleto(p)+' se retira a los '+p.edad+' años en el '+propietario.short+(leyenda?' como leyenda del club':'')+'. '+(hijosDe(p).length>1?'Sus hijos '+hijosTxt+' ya siguen la dinastía':'Su hijo '+hijosTxt+' ya sigue la dinastía')+': coincidieron en activo y ahora recogen el testigo.',
    '👋 '+nombreCompleto(p)+' retires at '+p.edad+' with '+propietario.short+(leyenda?' as a club legend':'')+'. '+(hijosDe(p).length>1?'His sons '+hijosTxt+' already carry the dynasty on':'His son '+hijosTxt+' already carries the dynasty on')+': they overlapped as players and now they take over.');
  }else{
-  const r=incorporarRegen(G,p,propietario);regen=r.regen;destino=r.destino;
-  prensa026(G,'👋 '+nombreCompleto(p)+' se retira a los '+p.edad+' años en el '+propietario.short+(leyenda?' como leyenda del club':'')+'. '+(regen.sexo==='chica'?'Su hija ':'Su hijo ')+regen.full+' ('+regen.edad+' años, media '+regen.media+', '+regen.l+') '+(destino==='cantera'?'entra en la cantera':'entra en la cantera')+' con 14 años: con 16 cumplidos podrá subir al primer equipo.',
+  const clubHijo=clubDelPadre(G,p)||propietario;
+  const r=incorporarRegen(G,p,clubHijo);regen=r.regen;destino=r.destino;
+  prensa026(G,'👋 '+nombreCompleto(p)+' se retira a los '+p.edad+' años en el '+propietario.short+(leyenda?' como leyenda del club':'')+'. '+(regen.sexo==='chica'?'Su hija ':'Su hijo ')+regen.full+' ('+regen.edad+' años, media '+regen.media+', '+regen.l+') entra en la cantera del '+(clubDelPadre(G,p)||propietario).short+' con 14 años: con 16 cumplidos podrá subir al primer equipo.',
    '👋 '+nombreCompleto(p)+' retires at '+p.edad+' with '+propietario.short+(leyenda?' as a club legend':'')+'. '+(regen.sexo==='chica'?'His daughter ':'His son ')+regen.full+' ('+regen.edad+', overall '+regen.media+', '+regen.l+') '+(destino==='cantera'?'joins the academy':'joins the academy')+' aged 14: once he turns 16 he can be promoted to the first team.');
  }
  if(leyenda&&regen)leyenda.hijoPid=regen.pid;
@@ -33478,12 +33524,12 @@ function envejecerRetirados(G){
    // si no tuvo hijos, surge seguro uno en la cantera de su
    // último club, igual que al retirarse en un club.
    if(!hijosDe(p).length){
-    const club=ultimoClubDe(G,p);
+    const club=clubDelPadre(G,p)||ultimoClubDe(G,p);
     if(club){
      p.ultimoClub=club.id;
      const r=incorporarRegen(G,p,club);
-     prensa026(G,'👋 '+nombreCompleto(p)+' se retira a los '+p.edad+' años como agente libre. '+(r.regen.sexo==='chica'?'Su hija ':'Su hijo ')+r.regen.full+' ('+r.regen.edad+' años, media '+r.regen.media+', '+r.regen.l+') entra en la cantera de su último club, el '+club.short+', con 14 años: con 16 cumplidos podrá subir al primer equipo.',
-      '👋 '+nombreCompleto(p)+' retires aged '+p.edad+' as a free agent. '+(r.regen.sexo==='chica'?'His daughter ':'His son ')+r.regen.full+' ('+r.regen.edad+', overall '+r.regen.media+', '+r.regen.l+') joins the academy of his last club, '+club.short+', aged 14: once he turns 16 he can be promoted to the first team.');
+     prensa026(G,'👋 '+nombreCompleto(p)+' se retira a los '+p.edad+' años como agente libre. '+(r.regen.sexo==='chica'?'Su hija ':'Su hijo ')+r.regen.full+' ('+r.regen.edad+' años, media '+r.regen.media+', '+r.regen.l+') entra en la cantera del '+club.short+', con 14 años: con 16 cumplidos podrá subir al primer equipo.',
+      '👋 '+nombreCompleto(p)+' retires aged '+p.edad+' as a free agent. '+(r.regen.sexo==='chica'?'His daughter ':'His son ')+r.regen.full+' ('+r.regen.edad+', overall '+r.regen.media+', '+r.regen.l+') joins the academy of '+club.short+', aged 14: once he turns 16 he can be promoted to the first team.');
     }
    }
   }else if(rnd()<probNacimientoRegen(p)){
@@ -35050,7 +35096,7 @@ function leyendasClubHTML(e){
  const leyendas=e.leyendas||[];
  const enActivo=e.jugadores.filter(p=>esLeyendaDe(G,p,e.id).leyenda);
  let h='<h3>🏛️ '+L('Leyendas del','Legends of')+' '+esc(e.short)+' '+btnAyuda('leyendas')+'</h3>';
- if(!leyendas.length&&!enActivo.length)return h+'<div class="card"><p class="mut">'+L('Aún no hay leyendas: se gana con 5 trofeos con el club, 10 años en el club o 6 años de capitán.','No legends yet: it takes 5 trophies with the club, 10 years at the club or 6 years as captain.')+'</p></div>';
+ if(!leyendas.length&&!enActivo.length)h+='<div class="card"><p class="mut">'+L('Aún no hay leyendas: se gana con 5 trofeos con el club, 10 años en el club o 6 años de capitán.','No legends yet: it takes 5 trophies with the club, 10 years at the club or 6 years as captain.')+'</p></div>';
  if(leyendas.length)h+='<div class="grid">'+leyendas.map(l=>{
    const hijo=l.hijoPid!=null?jugadorPorId(G,l.hijoPid):null;
    return '<div class="ficha especial leyenda" onclick="verJugador('+l.pid+')">'
@@ -35061,6 +35107,7 @@ function leyendasClubHTML(e){
     +(hijo?'<br>👑 '+L('Hijo','Son')+': <span class="club-link" onclick="event.stopPropagation();verJugador('+hijo.pid+')">'+esc(hijo.full||hijo.n)+'</span>':'')
     +'</div></div></div>'}).join('')+'</div>';
  if(enActivo.length)h+='<p class="mut">'+L('Leyenda(s) en activo','Active legend(s)')+': '+enActivo.map(p=>'<span class="club-link" onclick="verJugador('+p.pid+')">'+esc(nombreLista(p))+'</span>').join(' · ')+'</p>';
+ h+=oneClubMenClubHTML(e);
  return h;
 }
 function canteraHTML(e){
@@ -35424,4 +35471,529 @@ function tocarCartaCampo(pid){
  _seleccionCampo=null;
  if(!r.ok)aviso(r.msg);
  render();
+}
+
+/* ===== 0.5.6: one-club men, vestuario vivo, instalaciones
+   claras y agencias de un vistazo. ===== */
+
+/* --- Instalaciones: cantera / gimnasio / clínica / estadio.
+   La clave interna vieja «medico» se conserva sincronizada
+   con «clinica» para no romper partidas guardadas. --- */
+const INSTALACIONES_056=[
+ ['cantera','🌱','Cantera','Academy'],
+ ['gimnasio','🏋️','Gimnasio','Gym'],
+ ['clinica','🩺','Clínica','Clinic'],
+ ['estadio','🏟️','Estadio','Stadium']];
+function asegurarInstalaciones056(e){
+ if(!e)return null;
+ if(!e.eco)e.eco={precio:'normal',patrocinador:null,patroTipo:null,secundarios:[],patroTemporada:0,inst:{},deuda:0,seguro:false};
+ if(!e.eco.inst)e.eco.inst={};
+ const inst=e.eco.inst;
+ if(inst.clinica==null&&inst.medico!=null)inst.clinica=inst.medico;
+ if(inst.medico==null&&inst.clinica!=null)inst.medico=inst.clinica;
+ ['estadio','cantera','gimnasio','clinica','medico'].forEach(k=>{
+  inst[k]=clamp(Math.round(inst[k]==null?1:inst[k]),1,3)});
+ inst.medico=inst.clinica;
+ return inst;
+}
+function nivelInstalacion(e,clave){
+ if(clave==='medico')clave='clinica';
+ const inst=asegurarInstalaciones056(e);
+ return inst?clamp(inst[clave]==null?1:inst[clave],1,3):1;
+}
+function mantenimientoInstalaciones(e){
+ return Math.round(.04*(nivelInstalacion(e,'cantera')+nivelInstalacion(e,'gimnasio')+
+  nivelInstalacion(e,'clinica')+nivelInstalacion(e,'estadio'))*100)/100;
+}
+function efectoInstalacionTxt(clave,nivel){
+ nivel=clamp(nivel||1,1,3);
+ if(clave==='cantera')return L(
+  'Sub21 y Sub25 con boost +'+((nivel-1)*.18).toFixed(2).replace('.',',')+'; suplentes recuperan mejor cansancio y moral. No regala media.',
+  'U21 and U25 boost +'+((nivel-1)*.18).toFixed(2)+'; bench players recover tiredness and morale better. It gifts no overall.');
+ if(clave==='gimnasio')return L(
+  'El cansancio de partido baja un '+((nivel-1)*8)+'% y los que no juegan recuperan más. No regala media.',
+  'Match tiredness drops by '+((nivel-1)*8)+'% and non-players recover more. It gifts no overall.');
+ if(clave==='clinica')return nivel>=3?L(
+  'Las lesiones duran 1 jornada menos (mínimo 1), además del médico y el preparador físico.',
+  'Injuries last 1 matchday less (minimum 1), on top of the doctor and fitness coach.')
+  :nivel===2?L(
+  'Las lesiones de 3 o más jornadas duran 1 menos; en nivel 3, todas duran 1 menos.',
+  'Injuries of 3 or more matchdays last 1 less; at level 3, all last 1 less.')
+  :L('Sin recorte propio todavía: en nivel 2 acorta lesiones largas y en nivel 3 todas.',
+     'No cut of its own yet: level 2 shortens long injuries and level 3 shortens all.');
+ return L(
+  'Taquilla en casa +'+((nivel-1)*9)+'% por nivel sobre el 1; también pagas más gasto de estadio en casa.',
+  'Home gate +'+((nivel-1)*9)+'% per level above 1; home stadium costs also rise.');
+}
+function instalacionesHTML(e,editable){
+ asegurarInstalaciones056(e);
+ const puede=editable&&G&&G.miEquipo===e.id;
+ let h='<h3>🏗️ '+L('Instalaciones','Facilities')+' '+btnAyuda('instalaciones')+'</h3><div class="card">'
+  +'<p class="mut">'+L('Niveles 1 a 3. Mantenimiento total: ','Levels 1 to 3. Total upkeep: ')
+  +'<b>'+fmtM(mantenimientoInstalaciones(e))+' M</b> '+L('por jornada. Mejorar cuesta 8 M al nivel 2 y 15 M al nivel 3; cada nivel suma 0,04 M de mantenimiento por jornada.',
+   'per matchday. Upgrading costs 8 M to level 2 and 15 M to level 3; each level adds 0.04 M upkeep per matchday.')+'</p>';
+ h+=INSTALACIONES_056.map(([clave,ico,es,en])=>{
+  const nivel=nivelInstalacion(e,clave);
+  const coste=nivel<3?costeMejora(nivel):null;
+  return '<div class="row" style="align-items:center"><span><b>'+ico+' '+L(es,en)+'</b> · '
+   +L('nivel','level')+' <b>'+nivel+'/3</b> '+'★'.repeat(nivel)+'☆'.repeat(3-nivel)
+   +'<br><span class="mut" style="font-size:13px">'+efectoInstalacionTxt(clave,nivel)
+   +(nivel<3?'<br>'+L('Siguiente nivel: ','Next level: ')+efectoInstalacionTxt(clave,nivel+1):'')
+   +'</span></span>'
+   +(puede?(nivel<3?'<button class="btn small" style="flex:0 0 auto" onclick="mejorarInstalacion(\''+clave+'\')">'
+      +L('Mejorar','Upgrade')+' ('+coste+' M)</button>'
+      :'<span class="pill grn">'+L('Máximo','Maximum')+'</span>'):'')
+   +'</div>'}).join('');
+ return h+'</div>';
+}
+function mejorarInstalacionesIA(G){
+ if(!G||!G.equipos)return [];
+ const hechas=[];
+ G.equipos.forEach(e=>{
+  asegurarInstalaciones056(e);
+  if(e.id===G.miEquipo)return;
+  const niveles=INSTALACIONES_056.map(([clave])=>({clave:clave,nivel:nivelInstalacion(e,clave)}))
+   .filter(x=>x.nivel<3);
+  if(!niveles.length)return;
+  // La IA mejora si tiene caja de sobra; prioridad: lo más flojo,
+  // y si la cantera está llena o hay lesionados, eso primero.
+  const lesionados=e.jugadores.filter(p=>p.lesion>0).length;
+  const canteranos=(e.cantera||[]).length;
+  const peso=x=>x.nivel*10
+   -(x.clave==='clinica'&&lesionados>=3?4:0)
+   -(x.clave==='cantera'&&canteranos>=45?4:0)
+   -(x.clave==='estadio'&&e.aficion>=70?3:0)
+   -(x.clave==='gimnasio'&&e.jugadores.some(p=>p.cansancio>=75)?3:0);
+  niveles.sort((a,b)=>peso(a)-peso(b));
+  const elegida=niveles[0],coste=costeMejora(elegida.nivel);
+  const colchon=28+elegida.nivel*10;
+  if(e.presupuesto<coste+colchon)return;
+  if(rnd()>.72)return; // no todas el mismo verano
+  ingreso(G,e,'instalaciones',-coste);
+  e.eco.inst[elegida.clave]=elegida.nivel+1;
+  if(elegida.clave==='clinica')e.eco.inst.medico=elegida.nivel+1;
+  hechas.push({equipo:e.id,clave:elegida.clave,nivel:elegida.nivel+1,coste:coste});
+  const def=INSTALACIONES_056.find(x=>x[0]===elegida.clave);
+  prensa026(G,'🏗️ El '+e.short+' mejora su '+def[2].toLowerCase()+' al nivel '+(elegida.nivel+1)+' por '+coste+' M.',
+   '🏗️ '+e.short+' upgrades its '+def[3].toLowerCase()+' to level '+(elegida.nivel+1)+' for '+coste+' M.');
+ });
+ return hechas;
+}
+
+/* --- Vestuario vivo --- */
+function asegurarVestuario(e){
+ if(!e)return {armonia:60,orgulloCantera:50,tension:0,ultimoEvento:null};
+ if(!e.vestuario)e.vestuario={armonia:60,orgulloCantera:50,tension:0,ultimoEvento:null};
+ const v=e.vestuario;
+ if(v.armonia==null)v.armonia=60;
+ if(v.orgulloCantera==null)v.orgulloCantera=50;
+ if(v.tension==null)v.tension=0;
+ v.armonia=clamp(v.armonia,0,100);v.orgulloCantera=clamp(v.orgulloCantera,0,100);
+ v.tension=clamp(v.tension,0,60);
+ return v;
+}
+function esCanteranoPropio(G,e,p){
+ if(!p||!p.esRegen)return false;
+ if(p.padreClub===e.id||p.oneClubClub===e.id)return true;
+ return (p.eventos||[]).some(ev=>ev&&ev.tipo==='cantera'&&ev.a===e.id);
+}
+function gruposVestuario(G,e){
+ const ps=(e.jugadores||[]).filter(p=>!p.esOculto);
+ const porMedia=ps.slice().sort((a,b)=>b.media-a.media);
+ const lideres=ps.slice().sort((a,b)=>liderazgo(b,e)-liderazgo(a,e)).slice(0,4);
+ return {
+  lideres:lideres,
+  cracks:porMedia.filter(p=>p.media>=90||porMedia.slice(0,2).includes(p)),
+  canteranos:ps.filter(p=>esCanteranoPropio(G,e,p)),
+  veteranos:ps.filter(p=>p.edad>=30),
+  jovenes:ps.filter(p=>p.edad<=21),
+  rebeldes:ps.filter(p=>p.personalidad==='rebelde'||p.personalidad==='ambicioso'),
+  moralMedia:ps.length?ps.reduce((s,p)=>s+(p.moral==null?60:p.moral),0)/ps.length:60,
+  total:ps.length};
+}
+function armoniaVestuario(e){
+ if(!e||!e.jugadores)return 60;
+ const v=asegurarVestuario(e);
+ const g=gruposVestuario(G,e);
+ const cap=e.jugadores.find(p=>p.pid===e.capitan&&p.cedidoDe==null)
+  ||e.jugadores.find(p=>p.pid===e.vicecapitan&&p.cedidoDe==null);
+ let armonia=42+(g.moralMedia-60)*.55+(v.orgulloCantera-50)*.18-v.tension*.45;
+ if(cap)armonia+=(cap.moral-60)*.18;
+ if(g.canteranos.length>=4)armonia+=3;
+ if(g.rebeldes.length>=6)armonia-=3;
+ v.armonia=clamp(Math.round(armonia),0,100);
+ return v.armonia;
+}
+function etiquetaArmonia(v){
+ return v>=78?L('🔥 Vestuario unido','🔥 United dressing room')
+  :v>=64?L('🙂 Buen ambiente','🙂 Good atmosphere')
+  :v>=50?L('😐 Ambiente normal','😐 Normal atmosphere')
+  :v>=36?L('😠 Ambiente tenso','😠 Tense atmosphere')
+  :L('💥 Vestuario roto','💥 Broken dressing room');
+}
+function nombresGrupo(ps,max){
+ return ps.slice(0,max||4).map(p=>esc(nombreLista(p))+' ('+p.media+')').join(' · ')||'—';
+}
+function vestuarioHTML(e){
+ const v=asegurarVestuario(e),g=gruposVestuario(G,e),armonia=armoniaVestuario(e);
+ let h='<div class="card"><h3 style="margin-top:0">👥 '+L('Vestuario vivo','Living dressing room')
+  +' '+btnAyuda('vestuario')+'</h3>'
+  +'<div class="row"><span><b>'+etiquetaArmonia(armonia)+'</b> · '+L('armonía','harmony')
+  +' <b>'+armonia+'/100</b></span><span>'+L('moral media','average morale')
+  +' <b>'+Math.round(g.moralMedia)+'</b></span></div>'
+  +'<div class="row"><span>🌱 '+L('Orgullo de cantera','Academy pride')
+  +' <b>'+Math.round(v.orgulloCantera)+'/100</b></span><span>'
+  +(v.tension>2?'😠 '+L('tensión','tension')+' <b>'+Math.round(v.tension)+'</b>'
+    :'🙂 '+L('sin tensión','no tension'))+'</span></div>'
+  +'<p class="mut">🧢 '+L('Líderes: ','Leaders: ')+nombresGrupo(g.lideres)
+  +'<br>⭐ '+L('Cracks: ','Stars: ')+nombresGrupo(g.cracks)
+  +'<br>🌱 '+L('Canteranos en el primer equipo: ','Academy players in the first team: ')
+  +'<b>'+g.canteranos.length+'</b>'+(g.canteranos.length?' · '+nombresGrupo(g.canteranos):'')
+  +'<br>🧓 '+L('Veteranos: ','Veterans: ')+g.veteranos.length
+  +' · 🐣 '+L('Jóvenes: ','Youngsters: ')+g.jovenes.length
+  +' · 🔥 '+L('Rebeldes/ambiciosos: ','Rebels/ambitious: ')+g.rebeldes.length+'</p>';
+ if(v.ultimoEvento&&v.ultimoEvento.temporada===G.temporada)
+  h+='<p class="mut">'+esc(IDIOMA==='en'?v.ultimoEvento.en:v.ultimoEvento.es)+'</p>';
+ h+='<p class="mut">'+L(
+  'La armonía empuja un poco en el campo. Vender al capitán o a un crack enfada al grupo; sentar a un crack sano le baja la moral; subir canteranos llena de orgullo.',
+  'Harmony pushes a little on the pitch. Selling the captain or a star angers the group; benching a fit star lowers his morale; promoting academy players fills the room with pride.')
+  +'</p></div>';
+ return h;
+}
+function registrarEventoVestuario(G,e,es,en){
+ const v=asegurarVestuario(e);
+ v.ultimoEvento={temporada:G.temporada,jornada:G.jornada,es:es,en:en};
+}
+function orgulloPromocionCantera(G,e,h){
+ if(!G||!e||!h)return;
+ const v=asegurarVestuario(e);
+ v.orgulloCantera=clamp(v.orgulloCantera+6,0,100);
+ v.tension=clamp(v.tension-2,0,60);
+ (e.jugadores||[]).forEach(p=>{if(!p.esOculto&&p.pid!==h.pid)
+  p.moral=clamp((p.moral==null?60:p.moral)+(esCanteranoPropio(G,e,p)?2:1),5,100)});
+ registrarEventoVestuario(G,e,
+  '🌱 Orgullo de cantera: '+nombreCompleto(h)+' sube al primer equipo y el vestuario lo celebra.',
+  '🌱 Academy pride: '+nombreCompleto(h)+' is promoted to the first team and the dressing room celebrates it.');
+}
+function enfadoVentaVestuario(G,origen,p,opts){
+ if(!G||!origen||!p)return null;
+ opts=opts||{};
+ const esLeyenda=typeof esLeyendaDe==='function'&&esLeyendaDe(G,p,origen.id).leyenda;
+ const oc=typeof infoOneClub==='function'?infoOneClub(G,p):null;
+ const esOneClub=!!(oc&&oc.club===origen.id);
+ if(!opts.capitan&&!opts.crack&&!esLeyenda&&!esOneClub)return null;
+ const v=asegurarVestuario(origen);
+ const golpe=opts.capitan?14:opts.crack?10:8;
+ v.tension=clamp(v.tension+golpe,0,60);
+ if(esOneClub||esCanteranoPropio(G,origen,p))
+  v.orgulloCantera=clamp(v.orgulloCantera-7,0,100);
+ (origen.jugadores||[]).forEach(x=>{
+  if(x.esOculto)return;
+  const extra=(x.personalidad==='rebelde'||x.personalidad==='ambicioso')?2:0;
+  x.moral=clamp((x.moral==null?60:x.moral)-(opts.capitan?6:4)-extra,5,100)});
+ const motivoEs=opts.capitan?'el capitán':opts.crack?'un crack':esOneClub?'un one-club man':'una leyenda';
+ const motivoEn=opts.capitan?'the captain':opts.crack?'a star':esOneClub?'a one-club man':'a legend';
+ registrarEventoVestuario(G,origen,
+  '😠 Enfado en el vestuario del '+origen.short+': se ha vendido a '+motivoEs+', '+nombreCompleto(p)+'. La moral del grupo baja.',
+  '😠 Dressing-room anger at '+origen.short+': '+motivoEn+', '+nombreCompleto(p)+', has been sold. Group morale drops.');
+ prensa026(G,'😠 Vestuario tocado en el '+origen.short+': la venta de '+nombreCompleto(p)+' ('+motivoEs+') enfada al grupo.',
+  '😠 Dressing room hurt at '+origen.short+': selling '+nombreCompleto(p)+' ('+motivoEn+') angers the group.');
+ return v;
+}
+function actualizarVestuarioJornada(G,partidos){
+ if(!G||!partidos)return;
+ const clubes=new Set();
+ partidos.forEach(P=>{[P.H,P.A].forEach(Lado=>{
+  const e=Lado.e;clubes.add(e.id);
+  const v=asegurarVestuario(e);
+  const g=gruposVestuario(G,e);
+  // Crack sano sentado: no jugó o jugó muy poco.
+  g.cracks.forEach(p=>{
+   if(p.lesion>0||p.sancion>0||p.cedidoDe!=null)return;
+   const reg=Lado.reg[p.pid];
+   const minutos=reg?(reg.minutos||0):0;
+   if(minutos<15){
+    p.moral=clamp((p.moral==null?60:p.moral)-(minutos===0?5:3),5,100);
+    v.tension=clamp(v.tension+3,0,60);
+    registrarEventoVestuario(G,e,
+     '⭐ '+nombreCompleto(p)+' es crack y se quedó '+(minutos===0?'sin jugar':'casi sin jugar')+': su moral baja y hay tensión.',
+     '⭐ '+nombreCompleto(p)+' is a star and '+(minutos===0?'did not play':'barely played')+': his morale drops and there is tension.');
+   }else if(minutos>=60){
+    p.moral=clamp((p.moral==null?60:p.moral)+1,5,100);
+   }
+  });
+  // Canterano que juega: orgullo.
+  const canteranosJugaron=g.canteranos.filter(p=>{
+   const reg=Lado.reg[p.pid];return reg&&(reg.minutos||0)>=30});
+  if(canteranosJugaron.length){
+   v.orgulloCantera=clamp(v.orgulloCantera+Math.min(3,canteranosJugaron.length),0,100);
+   canteranosJugaron.forEach(p=>p.moral=clamp((p.moral==null?60:p.moral)+1,5,100));
+  }
+  // La tensión se enfría sola si no pasa nada más.
+  v.tension=clamp(v.tension-1,0,60);
+  armoniaVestuario(e);
+ })});
+}
+function reiniciarVestuariosTemporada(G){
+ if(!G||!G.equipos)return;
+ G.equipos.forEach(e=>{
+  const v=asegurarVestuario(e);
+  v.tension=clamp(v.tension*.35,0,60);
+  v.orgulloCantera=clamp(50+(v.orgulloCantera-50)*.6,0,100);
+  v.ultimoEvento=null;
+  armoniaVestuario(e);
+ });
+}
+
+/* --- One-club man --- */
+function pjCompeticion(comp){
+ if(!comp)return 0;
+ if(Array.isArray(comp))return comp.reduce((s,x)=>s+pjCompeticion(x),0);
+ if(comp.liga||comp.copa||comp.supercopa)
+  return (comp.liga&&comp.liga.pj||0)+(comp.copa&&comp.copa.pj||0)+(comp.supercopa&&comp.supercopa.pj||0);
+ return comp.pj||0;
+}
+function clubesOficialesJugados(G,p){
+ const mapa={};
+ const suma=(club,pj)=>{if(club!=null&&pj>0)mapa[club]=(mapa[club]||0)+pj};
+ if(p.clubesJugadosOficial&&typeof p.clubesJugadosOficial==='object'&&Object.keys(p.clubesJugadosOficial).length){
+  // Registro oficial ya construido (migración desde hist + partidos
+  // nuevos): no volver a sumar hist o se duplican los partidos.
+  Object.keys(p.clubesJugadosOficial).forEach(k=>suma(parseInt(k,10),p.clubesJugadosOficial[k]||0));
+  if(!p.retirado&&!p.fallecido&&p.equipo!=null&&p.st&&p.st.pj>0&&p._oficialTemporada!==G.temporada)
+   suma(p.equipo,pjCompeticion(p.comp)||p.st.pj||0);
+ }else{
+  (p.hist||[]).forEach(h=>{if(h&&h.equipo!=null)suma(h.equipo,pjCompeticion(h.comp))});
+  if(!p.retirado&&!p.fallecido&&p.equipo!=null&&p.st&&p.st.pj>0)
+   suma(p.equipo,pjCompeticion(p.comp)||p.st.pj||0);
+ }
+ return mapa;
+}
+function registrarPartidoOficial056(p,clubId){
+ if(!p||p.esOculto||clubId==null)return;
+ if(!p.clubesJugadosOficial)p.clubesJugadosOficial={};
+ p.clubesJugadosOficial[clubId]=(p.clubesJugadosOficial[clubId]||0)+1;
+ if(typeof G!=='undefined'&&G)p._oficialTemporada=G.temporada;
+}
+function infoOneClub(G,p){
+ if(!G||!p||p.esOculto)return null;
+ const mapa=clubesOficialesJugados(G,p);
+ const clubes=Object.keys(mapa).map(k=>parseInt(k,10)).filter(k=>G.equipos[k]);
+ let club=null,partidos=0;
+ if(clubes.length===1){club=clubes[0];partidos=mapa[club]||0}
+ else if(clubes.length>1)return null;
+ else{
+  // Sin partidos oficiales registrados: solo se infiere en un
+  // retirado con un único club claro en su historial/cargos de
+  // jugador. Staff/presidente/agente/médico no cuentan.
+  if(!p.retirado&&!p.fallecido)return null;
+  const histClubes=new Set((p.hist||[]).map(h=>h&&h.equipo).filter(x=>x!=null));
+  if(histClubes.size===1)club=[...histClubes][0];
+  else if(histClubes.size===0){
+   if(p.leyendaClub!=null)club=p.leyendaClub;
+   else if(p.ultimoClub!=null)club=p.ultimoClub;
+   else if(!p.esRegen)club=clubOrigenPid(p);
+   else if(p.padreClub!=null)club=p.padreClub;
+  }
+  if(club==null||!G.equipos[club])return null;
+  // Si consta que jugó en otro sitio por eventos de cesión con
+  // partidos no lo sabemos aquí; los partidos oficiales mandan.
+  partidos=partidosCarrera(p);
+ }
+ const temporadasSet=new Set((p.hist||[]).filter(h=>h&&h.equipo===club).map(h=>h.temporada));
+ if(!p.retirado&&!p.fallecido&&p.equipo===club)temporadasSet.add(G.temporada);
+ const titulos=(p.titulos||[]).filter(t=>t.club===club&&t.tipo!=='ligaSub21'&&t.tipo!=='ligaSub25').length;
+ return {club:club,partidos:partidos||partidosCarrera(p),
+  temporadas:Math.max(temporadasSet.size,partidos>0?1:0),titulos:titulos,
+  definitivo:!!(p.retirado||p.fallecido)};
+}
+function hijosEntradosOneClub(G,padre,clubId){
+ return hijosDePadreObjetos(G,padre).filter(h=>
+  h.oneClubClub===clubId||h.padreClub===clubId||
+  (h.eventos||[]).some(ev=>ev&&ev.a===clubId&&(ev.tipo==='cantera'||ev.tipo==='oneClub')));
+}
+function oneClubHTMLJugador(p){
+ if(!G||!p||p.esOculto)return '';
+ let h='';
+ const oc=infoOneClub(G,p);
+ if(oc&&(oc.definitivo||oc.temporadas>=3||oc.partidos>=30)){
+  const casa=G.equipos[oc.club];
+  h+='<p><span class="pill">🏠 One-club man: '+esc(casa.short)+'</span> '
+   +'<span class="mut">'+L('Sus hijos directos irán a su cantera.','His direct children will join his academy.')
+   +' '+oc.temporadas+' '+L('temporadas','seasons')+' · '+oc.partidos+' '+L('partidos oficiales','official matches')
+   +' · 🏆×'+oc.titulos+'</span> '+btnAyuda('oneClub')+'</p>';
+ }
+ if(p.esRegen&&p.padrePid!=null){
+  const padre=jugadorPorId(G,p.padrePid);
+  const ocPadre=padre?infoOneClub(G,padre):null;
+  if(ocPadre){
+   const casa=G.equipos[ocPadre.club];
+   const protegido=precontratoCanteraActivo(p);
+   h+='<p class="mut">🏠 '+L(
+    'Hijo directo de un one-club man del '+casa.short+': su cantera es la del '+casa.short+', aunque su padre trabaje en otro club.',
+    'Direct child of a '+casa.short+' one-club man: his academy is '+casa.short+', even if his father works at another club.')
+    +(protegido?' 📝 '+L('Tiene precontrato firmado: ese precontrato manda y no se le teletransporta.',
+      'He has a signed pre-contract: that pre-contract wins and he is not teleported.'):'')
+    +' '+btnAyuda('oneClub')+'</p>';
+  }
+ }
+ return h;
+}
+function devolverHijosOneClub(G,padreConcreto){
+ if(!G||!G.equipos)return [];
+ const movidos=[];
+ // Solo padres con hijos directos 14-17 en alguna cantera: en una
+ // partida de décadas no se recorre a todos los retirados.
+ const porPadre=new Map();
+ G.equipos.forEach(e=>{
+  (e.cantera||[]).forEach(h=>{
+   if(!h.esRegen||h.edad<14||h.edad>17||h.padrePid==null)return;
+   if(padreConcreto&&h.padrePid!==padreConcreto.pid)return;
+   if(!porPadre.has(h.padrePid))porPadre.set(h.padrePid,[]);
+   porPadre.get(h.padrePid).push(h);
+  });
+ });
+ porPadre.forEach((candidatos,padrePid)=>{
+  const padre=padreConcreto&&padreConcreto.pid===padrePid?padreConcreto:jugadorPorId(G,padrePid);
+  if(!padre)return;
+  const oc=infoOneClub(G,padre);
+  if(!oc)return;
+  if(!padre.retirado&&!padre.fallecido&&padre.equipo!==oc.club&&padre.cedidoDe!==oc.club)return;
+  const casa=G.equipos[oc.club];
+  if(!casa)return;
+  if(!casa.cantera)casa.cantera=[];
+  const hijos=candidatos.filter(h=>
+   h.equipo!==oc.club&&!precontratoCanteraActivo(h)&&
+   !evidenciaFichajeIndependienteHijo(h,h.equipo));
+  if(!hijos.length)return;
+  hacerHuecoCantera(G,casa,hijos.filter(h=>!casa.cantera.some(x=>x.pid===h.pid)).length);
+  hijos.forEach(h=>{
+   const deId=h.equipo;
+   G.equipos.forEach(e=>{if(e.cantera)e.cantera=e.cantera.filter(x=>x.pid!==h.pid)});
+   h.equipo=oc.club;h.padreClub=oc.club;h.ultimoClub=oc.club;h.oneClubClub=oc.club;
+   if(!casa.cantera.some(x=>x.pid===h.pid))casa.cantera.push(h);
+   if(!h.eventos)h.eventos=[];
+   h.eventos.push({temporada:G.temporada,tipo:'oneClub',de:deId,a:oc.club});
+   movidos.push(h);
+  });
+  if(G.prensa)prensa026(G,'🏠 '+listaHijosTxt(hijos)+' '+(hijos.length===1?'vuelve':'vuelven')
+   +' a la cantera del '+casa.short+': '+(hijos.length===1?'es hijo directo':'son hijos directos')
+   +' de '+nombreCompleto(padre)+', one-club man del '+casa.short+'.',
+   '🏠 '+listaHijosTxt(hijos)+' '+(hijos.length===1?'returns':'return')
+   +' to the '+casa.short+' academy: direct '+(hijos.length===1?'child':'children')
+   +' of '+nombreCompleto(padre)+', a '+casa.short+' one-club man.');
+ });
+ return movidos;
+}
+function oneClubMenClubHTML(e){
+ const todos=[],vistos=new Set();
+ const mete=p=>{if(p&&p.pid!=null&&!vistos.has(p.pid)){vistos.add(p.pid);todos.push(p)}};
+ G.equipos.forEach(x=>{x.jugadores.forEach(mete);(x.cantera||[]).forEach(mete)});
+ (G.retirados||[]).forEach(mete);(G.agentesLibres||[]).forEach(mete);
+ const lista=todos.filter(p=>p.equipo===e.id||p.ultimoClub===e.id||p.leyendaClub===e.id||
+   (p.clubesJugadosOficial&&p.clubesJugadosOficial[e.id]>0)||
+   (p.hist||[]).some(h=>h&&h.equipo===e.id))
+  .map(p=>({p:p,oc:infoOneClub(G,p)}))
+  .filter(x=>x.oc&&x.oc.club===e.id&&(x.oc.definitivo||x.oc.temporadas>=3||x.oc.partidos>=30))
+  .sort((a,b)=>(b.oc.definitivo-a.oc.definitivo)||b.oc.partidos-a.oc.partidos||b.p.media-a.p.media)
+  .slice(0,24);
+ let h='<h3>🏠 '+L('One-club men del','One-club men of')+' '+esc(e.short)+' '+btnAyuda('oneClub')+'</h3>';
+ if(!lista.length)return h+'<div class="card"><p class="mut">'+L(
+  'Aún no hay one-club men claros aquí: toda la vida futbolística en este club, sin partidos oficiales en otro.',
+  'No clear one-club men here yet: a whole footballing life at this club, with no official matches elsewhere.')+'</p></div>';
+ h+='<div class="card">'+lista.map(({p,oc})=>{
+  const hijos=hijosEntradosOneClub(G,p,e.id);
+  return '<div class="lista-fila" onclick="verJugador('+p.pid+')"><img src="'+p.face+'">'
+   +'<div style="flex:1"><b>'+esc(nombreLista(p))+'</b>'
+   +(oc.definitivo?'':' <span class="pill">'+L('en activo','still playing')+'</span>')
+   +'<div class="mut">'+oc.temporadas+' '+L('años/temporadas','years/seasons')
+   +' · '+oc.partidos+' '+L('partidos','matches')+' · 🏆×'+oc.titulos
+   +' · 👑 '+hijos.length+' '+L('hijo(s) entraron en su cantera','child(ren) joined his academy')
+   +(hijos.length?': '+hijos.map(x=>esc(nombreLista(x))).join(' · '):'')
+   +'</div></div></div>'}).join('')+'</div>';
+ return h;
+}
+
+/* --- Agencias de un vistazo --- */
+function clubesRelacionAgencia(ag){
+ const filas=G.equipos.map(e=>({e:e,rel:relacionAgenciaClub(ag,e.id)}));
+ return {
+  quieren:filas.filter(x=>x.rel>=18).sort((a,b)=>b.rel-a.rel).slice(0,4),
+  odian:filas.filter(x=>x.rel<=-18).sort((a,b)=>a.rel-b.rel).slice(0,4),
+  mejor:filas.slice().sort((a,b)=>b.rel-a.rel)[0],
+  peor:filas.slice().sort((a,b)=>a.rel-b.rel)[0]};
+}
+function agenciaResumenHTML(ag,detalle){
+ if(!ag)return '';
+ const clientes=clientesAgencia(G,ag).slice().sort((a,b)=>b.media-a.media);
+ const estrellas=clientes.slice(0,detalle?3:2);
+ const dirige=ag.dirigePid!=null?jugadorPorId(G,ag.dirigePid):null;
+ const rel=clubesRelacionAgencia(ag);
+ const listaClubes=filas=>filas.length?filas.map(x=>esc(x.e.short)).join(' · '):'—';
+ let h='<div class="mut" style="margin-top:3px">🕴️ '+L('La lleva: ','Run by: ')
+  +'<b>'+(dirige?esc(nombreCompleto(dirige)):L('dirección profesional','professional management'))+'</b>'
+  +' · '+L('comisión','commission')+' '+Math.round((AGENCIA_TIPOS[ag.tipo].comision||0)*100)+'%'
+  +'<br>⭐ '+L('Clientes estrella: ','Star clients: ')
+  +(estrellas.length?estrellas.map(p=>esc(nombreLista(p))+' ('+p.media+', '+esc(p.agenteLibre?L('libre','free'):G.equipos[p.equipo].short)+')').join(' · '):'—')
+  +'<br>💚 '+L('Clubes que la quieren: ','Clubs that love it: ')+listaClubes(rel.quieren)
+  +' · 💔 '+L('Clubes que la odian: ','Clubs that hate it: ')+listaClubes(rel.odian);
+ if(detalle&&!rel.quieren.length&&rel.mejor)
+  h+='<br><span class="mut">'+L('Aún ningún club la quiere de verdad; la relación menos mala es con el ','No club truly loves it yet; the least bad relationship is with ')
+   +esc(rel.mejor.e.short)+' ('+relacionAgenciaTxt(rel.mejor.rel)+').</span>';
+ if(detalle&&!rel.odian.length&&rel.peor)
+  h+='<br><span class="mut">'+L('Ningún club la odia todavía; la relación más fría es con el ','No club hates it yet; the coldest relationship is with ')
+   +esc(rel.peor.e.short)+' ('+relacionAgenciaTxt(rel.peor.rel)+').</span>';
+ return h+'</div>';
+}
+
+/* --- Migración 0.5.6 --- */
+function migrar059(G){
+ if(!G||!G.equipos)return G;
+ G.equipos.forEach(e=>{
+  asegurarInstalaciones056(e);
+  asegurarVestuario(e);
+  const mete=p=>{
+   if(!p||p.esOculto)return;
+   if(!p.clubesJugadosOficial){
+    const mapa={};
+    (p.hist||[]).forEach(h=>{if(h&&h.equipo!=null){
+     const pj=pjCompeticion(h.comp);if(pj>0)mapa[h.equipo]=(mapa[h.equipo]||0)+pj}});
+    if(Object.keys(mapa).length)p.clubesJugadosOficial=mapa;
+   }
+  };
+  e.jugadores.forEach(mete);(e.cantera||[]).forEach(mete);
+ });
+ (G.retirados||[]).forEach(p=>{
+  if(p&&!p.esOculto&&!p.clubesJugadosOficial){
+   const mapa={};
+   (p.hist||[]).forEach(h=>{if(h&&h.equipo!=null){
+    const pj=pjCompeticion(h.comp);if(pj>0)mapa[h.equipo]=(mapa[h.equipo]||0)+pj}});
+   if(Object.keys(mapa).length)p.clubesJugadosOficial=mapa;
+  }
+ });
+ // La vuelta one-club se aplica siempre al cargar (idempotente):
+ // así también se arregla una partida ya migrada si un hijo
+ // directo quedó en cantera ajena por una ruta vieja.
+ devolverHijosOneClub(G);
+ G.version059=true;
+ return G;
+}
+
+/* --- Ayuda 0.5.6 --- */
+if(typeof AYUDA!=='undefined'&&!AYUDA.some(x=>x[0]==='oneClub')){
+ AYUDA.push(
+  ['oneClub','🏠 One-club men e hijos directos',
+   '<p>Un <b>one-club man</b> jugó toda su vida futbolística en el mismo club. Una <b>cesión con partidos oficiales</b> en otro club rompe la marca; estar cedido <b>sin jugar</b> no la rompe. Trabajar después de staff, presidente, agente o médico en otro sitio tampoco.</p><p>Solo sus <b>hijos directos</b> entran a los 14 años en la cantera de ese club y no siguen al padre si este trabaja en otro club. Un nieto solo entra así si su propio padre también es one-club man.</p><p>Un <b>precontrato firmado</b> con otro club manda: no se teletransporta a nadie. Tampoco vuelve quien fue fichado independientemente.</p><p>En <b>Leyendas</b> de cada club ves sus one-club men con años, partidos, títulos e hijos que entraron en su cantera.</p>'],
+  ['vestuario','👥 Vestuario vivo',
+   '<p>En tu plantilla y en la página del club ves el <b>vestuario</b>: líderes, cracks, canteranos, veteranos, jóvenes y rebeldes/ambiciosos, con <b>armonía</b>, moral media, orgullo de cantera y tensión.</p><p>La armonía empuja un poco en el campo, sin regalar partidos. <b>Vender al capitán o a un crack</b> enfada al grupo y baja su moral. <b>Sentar a un crack sano</b> le baja la moral y crea tensión. <b>Subir canteranos</b> y que jueguen llena el vestuario de orgullo. La IA vive lo mismo en sus clubes.</p>'],
+  ['instalaciones','🏗️ Instalaciones',
+   '<p>En <b>Finanzas</b> están las cuatro instalaciones, niveles <b>1 a 3</b>, con coste y mantenimiento por jornada a la vista. Mejorar al nivel 2 cuesta <b>8 M</b> y al nivel 3 <b>15 M</b>; cada nivel suma <b>0,04 M</b> de mantenimiento por jornada.</p><p>🌱 <b>Cantera:</b> boost al Sub21 y al Sub25 y mejor recuperación de suplentes. 🏋️ <b>Gimnasio:</b> menos cansancio de partido y mejor recuperación. 🩺 <b>Clínica:</b> lesiones más cortas. 🏟️ <b>Estadio:</b> más taquilla en casa.</p><p>Ninguna instalación regala media: la media sigue subiendo solo con premios. La IA también mejora las suyas si tiene caja.</p>']);
+}
+if(typeof AYUDA_EN!=='undefined'){
+ AYUDA_EN.oneClub=['🏠 One-club men and direct children',
+  '<p>A <b>one-club man</b> played his whole footballing life for the same club. A <b>loan with official matches</b> elsewhere breaks it; being loaned <b>without playing</b> does not. Working later as staff, president, agent or doctor somewhere else does not break it either.</p><p>Only his <b>direct children</b> join that club academy at 14 and do not follow their father if he works at another club. A grandchild only joins this way if his own father is also a one-club man.</p><p>A <b>signed pre-contract</b> with another club wins: nobody is teleported. A child signed independently does not return either.</p><p>Each club <b>Legends</b> section lists its one-club men with years, matches, titles and children who joined his academy.</p>'];
+ AYUDA_EN.vestuario=['👥 Living dressing room',
+  '<p>Your squad and club page show the <b>dressing room</b>: leaders, stars, academy players, veterans, youngsters and rebels/ambitious players, with <b>harmony</b>, average morale, academy pride and tension.</p><p>Harmony pushes a little on the pitch, without gifting matches. <b>Selling the captain or a star</b> angers the group and lowers morale. <b>Benching a fit star</b> lowers his morale and creates tension. <b>Promoting academy players</b> and playing them fills the room with pride. The AI lives the same at its clubs.</p>'];
+ AYUDA_EN.instalaciones=['🏗️ Facilities',
+  '<p><b>Finances</b> holds the four facilities, levels <b>1 to 3</b>, with cost and upkeep per matchday in plain sight. Upgrading to level 2 costs <b>8 M</b> and to level 3 <b>15 M</b>; each level adds <b>0.04 M</b> upkeep per matchday.</p><p>🌱 <b>Academy:</b> U21 and U25 boost and better bench recovery. 🏋️ <b>Gym:</b> less match tiredness and better recovery. 🩺 <b>Clinic:</b> shorter injuries. 🏟️ <b>Stadium:</b> more home gate money.</p><p>No facility gifts overall: overall still rises only through awards. The AI also improves its own if it has the cash.</p>'];
 }

@@ -2,21 +2,24 @@ name: temp-web-batuki
 on:
   push:
     paths:
-      - 'web-batuki.zip'
+      - '.github/workflows/temp-web-batuki.yml'
 permissions:
   contents: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Descomprimir web en docs
         run: |
           set -eux
-          unzip -l web-batuki.zip | head -n 100
+          curl -fL -o /tmp/web-batuki.zip https://github.com/MalakarvosDarkSong/inazumismo-batuki-league/releases/download/v0.6.0/web-batuki.zip
+          unzip -l /tmp/web-batuki.zip | head -n 100
           rm -rf /tmp/web /tmp/keep
           mkdir -p /tmp/web /tmp/keep
-          unzip -q -o web-batuki.zip -d /tmp/web
+          unzip -q -o /tmp/web-batuki.zip -d /tmp/web
           rm -rf /tmp/web/__MACOSX
           SRC=/tmp/web
           if [ -f /tmp/web/docs/index.html ]; then
@@ -44,3 +47,5 @@ jobs:
           git status --short
           git commit -m 'Web 0.6.0' || echo 'Sin cambios'
           git push
+          id=$(gh api repos/${{ github.repository }}/releases/tags/v0.6.0 --jq '.assets[] | select(.name=="web-batuki.zip") | .id')
+          if [ -n "$id" ]; then gh api -X DELETE repos/${{ github.repository }}/releases/assets/$id; fi

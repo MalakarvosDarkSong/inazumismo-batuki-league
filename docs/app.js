@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.6.0 */
 const VERSION='0.6.0';
-const VERSION_CODE=65;
+const VERSION_CODE=68;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -23390,16 +23390,28 @@ function reconstruirPalmares(G){
   if(premios>(p.premiosInd||0))p.premiosInd=premios;
  });
 }
+/* code66: todos los tipos que registrarTitulo/reconstruirPalmares
+   pueden crear tienen nombre ES/EN; un tipo desconocido de una
+   partida vieja sale como «Título», nunca null/undefined. */
+const TIPOS_TITULO=['liga','copa','supercopa','ligaSub21','ligaSub25','copaJuvenil'];
+function nombreTipoTitulo(t){
+ return t==='liga'?L('Liga Batuki','Batuki League')
+  :t==='copa'?L('Copa Batuki','Batuki Cup')
+  :t==='supercopa'?L('Supercopa','Super Cup')
+  :t==='ligaSub21'?L('Liga Sub21','U21 League')
+  :t==='ligaSub25'?L('Liga Sub25','U25 League')
+  :t==='copaJuvenil'?L('Copa Juvenil','Youth Cup')
+  :L('Título','Title');
+}
 function palmaresHTML(quien){
  const lista=(quien.palmares||[]).slice().sort((a,b)=>b.temporada-a.temporada);
  if(!lista.length)return '';
- const nomTipo=t=>t==='liga'?L('Liga Batuki','Batuki League'):t==='copa'?L('Copa Batuki','Batuki Cup'):t==='supercopa'?L('Supercopa','Super Cup'):t==='ligaSub21'?L('Liga Sub21','U21 League'):null;
  const cuenta=t=>lista.filter(x=>x.tipo===t).length;
- const resumen=['liga','copa','supercopa','ligaSub21'].filter(t=>cuenta(t))
-  .map(t=>'🏆 '+nomTipo(t)+' ×'+cuenta(t)).concat(cuenta('premio')?['⭐ '+L('Premios de gala','Gala awards')+' ×'+cuenta('premio')]:[]).join(' · ');
+ const resumen=TIPOS_TITULO.filter(t=>cuenta(t))
+  .map(t=>'🏆 '+nombreTipoTitulo(t)+' ×'+cuenta(t)).concat(cuenta('premio')?['⭐ '+L('Premios de gala','Gala awards')+' ×'+cuenta('premio')]:[]).join(' · ');
  return '<h3>🏆 '+L('Palmarés','Honours')+'</h3><div class="card"><p><b>'+resumen+'</b></p>'+
   lista.map(x=>'<div style="padding:4px 0;border-bottom:1px solid #26262f">'+
-   (x.tipo==='premio'?'⭐ <b>'+esc(IDIOMA==='en'?(x.nombreEn||x.nombre):x.nombre)+'</b>':'🏆 <b>'+esc(nomTipo(x.tipo))+'</b>')+
+   (x.tipo==='premio'?'⭐ <b>'+esc((IDIOMA==='en'?(x.nombreEn||x.nombre):x.nombre)||L('Premio de gala','Gala award'))+'</b>':'🏆 <b>'+esc(nombreTipoTitulo(x.tipo))+'</b>')+
    ' <span class="mut">'+anoTemporada(x.temporada)+(x.club!=null&&G.equipos[x.club]?' · '+esc(G.equipos[x.club].short):'')+
    (x.cifra?' · '+esc(x.cifra):'')+'</span></div>').join('')+'</div>';
 }
@@ -23538,6 +23550,8 @@ function asegurarDatos(G){
  migrar060(G); // 0.6.0: agencias vivas, economía, copa juvenil, museo y cantera 120
  migrarCasa064(G);cicloCasa064(G);
  migrarRenovacionCantera065(G); // code65: último año cantera = negociará, nadie libre
+ migrar067(G); // code67: periódico de agencia de la temporada
+ migrar068(G); // code68: historial/movimientos/periódico solo 3 temporadas
  asegurarTopeCantera(G); // 0.6.0: cantera máximo 120
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
@@ -23563,7 +23577,7 @@ function crearPartida(miEquipo){
  sincronizarCapitanes(G);
  G.copa=crearCopa(G);
  G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;G.version058=true;G.version059=true;G.version060=true;
- inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);migrar058(G);migrar059(G);migrar060(G);promesasDirectivaIA(G);
+ inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);migrar058(G);migrar059(G);migrar060(G);migrar067(G);migrar068(G);promesasDirectivaIA(G);
  return G;
 }
 function mediaEquipo(e){return e.jugadores.reduce((s,p)=>s+p.media,0)/Math.max(1,e.jugadores.length)}
@@ -24559,6 +24573,7 @@ function procesarJornada(G,partidos){
  comprobarLogros(G);
  let resumenMes=null;
  if(esFinDeMes(jornada)){resumenMes=procesarMes(G);avisarOjeadores060(G);guerraAgencias060(G,{max:2})}
+ revisarPeriodicoAgencia067(G); // code67: titulares importantes, sin ruido
  G.jornada++;
  if(G.jornada===20)abrirMercadoInvierno(G);
  if(G.jornada>38)finTemporada(G);
@@ -27485,7 +27500,9 @@ function nuevaTemporada(G,decisiones){
   if(vetoPrevio&&e.confianza<45)e.directiva.vetoLimite=vetoPrevio;
   e.quimica={DEF:0,MED:0,DEL:0};autoOnce(G,e);
  });
- G.temporada++;G.jornada=1;G.fase='pre';G.mercadoAbierto=true;G.ofertas=[];G.gala=null;G.ultimoIngreso=null;
+ archivarPeriodicoAgencia067(G,G.temporada+1); // code67: archivo del periódico
+ G.temporada++;podarAgencias068(G); // code68: solo últimas 3 temporadas
+ G.jornada=1;G.fase='pre';G.mercadoAbierto=true;G.ofertas=[];G.gala=null;G.ultimoIngreso=null;
  // 0.3.2: TOTW/TOTM/POYPOTM y meses se reinician cada temporada;
  // el Álbum también, conservando solo las fichas de platino
  G.ultimoTOTW=null;G.ultimoMes=null;G.mesesHistorial=[];reiniciarAlbum(G);
@@ -27497,7 +27514,7 @@ function nuevaTemporada(G,decisiones){
   p.sub25St=statsVacias();if(!p.sub25Hist)p.sub25Hist=statsVacias()});
  podarGuardado(G);archivarDifuntos(G);
  asegurarPuestosNuevos(G);asegurarPuestos055(G);mejorarInstalacionesIA(G);reiniciarVestuariosTemporada(G);devolverHijosOneClub(G);asegurarTopeCantera(G);
- cicloAgenciasAnual(G);cicloAgenciasVivas060(G);cicloCasa064(G);economiaTemporada060(G);iniciarCopaJuvenil060(G);torneoCanterasPretemporada060(G);promesasDirectivaIA(G);
+ cicloAgenciasAnual(G);cicloAgenciasVivas060(G);cicloCasa064(G);revisarPeriodicoAgencia067(G);economiaTemporada060(G);iniciarCopaJuvenil060(G);torneoCanterasPretemporada060(G);promesasDirectivaIA(G);
  repararPlantillas(G);
  G.equipos.forEach(e=>asegurarCapitania(G,e,{}));sincronizarCapitanes(G);
  G.calendario=crearCalendario(G.equipos);G.copa=crearCopa(G); // calendario normal cada temporada
@@ -31415,7 +31432,7 @@ function registrarMovAgencia(G,ag,txtEs,txtEn){
  if(!ag)return;
  if(!ag.movs)ag.movs=[];
  ag.movs.unshift({temporada:G.temporada,es:txtEs,en:txtEn||txtEs});
- ag.movs=ag.movs.slice(0,12); // historial acotado: guardado compacto
+ ag.movs=ag.movs.filter(m=>m&&m.temporada>=G.temporada-2).slice(0,12); // code68: solo 3 temporadas
 }
 function sincronizarAgenteLegacy(G,p){
  const ag=agenciaDeJugador(G,p);
@@ -31627,6 +31644,10 @@ function evaluarPromesasAgencia065(G,opts){
    registrarEventoAgencia060(G,ag,
     nombreCompleto(p)+' está a disgusto: su agencia no cumplió lo prometido.',
     nombreCompleto(p)+' is unhappy: his agency did not deliver what it promised.');
+   if(ag.tipo==='tiburon'&&(p.equipo===G.miEquipo||p.media>=90))
+    titularAgencia067(G,'promesaRota','promesaRota'+ag.id+'-'+p.pid,
+     '🦈 Promesa rota: '+ag.nombre+' no cumplió lo prometido a un cliente importante'+(G.equipos[clubId]?' del '+G.equipos[clubId].short:'')+'.',
+     '🦈 Broken promise: '+ag.nombre+' did not deliver what it promised an important client'+(G.equipos[clubId]?' at '+G.equipos[clubId].short:'')+'.',8);
    if(p.equipo===G.miEquipo||p.media>=90)
     noticia060(G,'🕴️ '+nombreCompleto(p)+' está a disgusto con '+ag.nombre+': la promesa no se cumplió y su moral cae.',
      '🕴️ '+nombreCompleto(p)+' is unhappy with '+ag.nombre+': the promise was not kept and his morale drops.',
@@ -31874,7 +31895,7 @@ function asegurarAgencias(G){
   if(!ag.agentes)ag.agentes=[];
   if(!ag.rel)ag.rel={};
   if(!ag.movs)ag.movs=[];
-  ag.movs=ag.movs.slice(0,12);
+  ag.movs=ag.movs.filter(m=>m&&m.temporada>=(G.temporada||1)-2).slice(0,12); // code68
  });
  return G;
 }
@@ -31981,6 +32002,13 @@ function entrarEnAgencia(G,p,opts){
    rel:{},movs:[],fundada:G.temporada,activa:true};
   G.agencias.push(ag);
   registrarMovAgencia(G,ag,nombreCompleto(p)+' funda la agencia.',nombreCompleto(p)+' founds the agency.');
+  if(p.esLeyenda||p.media>=90||score>=85)
+   titularAgencia067(G,'fundacion','fundacion'+ag.id,
+    '🕴️ '+nombreCompleto(p)+' funda una agencia nueva: '+ag.nombre+' ('+agenciaTipoNom(ag.tipo).toLowerCase()+').',
+    '🕴️ '+nombreCompleto(p)+' founds a new agency: '+ag.nombre+'.',8);
+  registrarHitoAgencia067(G,ag,'fundada','fundada',
+   'Fundada en '+anoTemporada(G.temporada)+' por '+nombreCompleto(p)+'.',
+   'Founded in '+anoTemporada(G.temporada)+' by '+nombreCompleto(p)+'.');
   prensa026(G,'🕴️ '+nombreCompleto(p)+' funda su agencia: '+ag.nombre+' ('+agenciaTipoNom(ag.tipo).toLowerCase()+').',
    '🕴️ '+nombreCompleto(p)+' founds his agency: '+ag.nombre+'.');
  }else{
@@ -32032,6 +32060,12 @@ function sucesionAgencia(G,ag,saliente){
   ag.dirigePid=candidatos[0].pid;
   registrarMovAgencia(G,ag,nombreCompleto(candidatos[0])+' pasa a dirigir la agencia.',
    nombreCompleto(candidatos[0])+' takes over running the agency.');
+  titularAgencia067(G,'sucesion','sucesion'+ag.id+'-'+candidatos[0].pid,
+   '🕴️ '+ag.nombre+' se queda sin director y '+nombreCompleto(candidatos[0])+' hereda la agencia.',
+   '🕴️ '+ag.nombre+' loses its boss and '+nombreCompleto(candidatos[0])+' inherits the agency.',8);
+  registrarHitoAgencia067(G,ag,'heredada','heredada-'+candidatos[0].pid+'-'+G.temporada,
+   'Heredada en '+anoTemporada(G.temporada)+' por '+nombreCompleto(candidatos[0])+'.',
+   'Inherited in '+anoTemporada(G.temporada)+' by '+nombreCompleto(candidatos[0])+'.');
   prensa026(G,'🕴️ '+nombreCompleto(candidatos[0])+' pasa a dirigir '+ag.nombre+'.',
    '🕴️ '+nombreCompleto(candidatos[0])+' takes over running '+ag.nombre+'.');
   return;
@@ -32043,6 +32077,12 @@ function sucesionAgencia(G,ag,saliente){
   const clientes=clientesAgencia(G,ag);
   clientes.forEach(c=>{c.agenciaId=null;asignarAgenciaJugador(G,c,{cambiar:true})});
   registrarMovAgencia(G,ag,'La agencia cierra: sus clientes eligen otra.','The agency closes: its clients choose another.');
+  titularAgencia067(G,'cierre','cierre'+ag.id,
+   '🕴️ '+ag.nombre+' se queda sin director ni heredero y cierra.',
+   '🕴️ '+ag.nombre+' is left without a boss or heir and closes.',9);
+  registrarHitoAgencia067(G,ag,'cierre','cierre-'+G.temporada,
+   'Cerrada en '+anoTemporada(G.temporada)+' sin director ni heredero.',
+   'Closed in '+anoTemporada(G.temporada)+' with no boss or heir.');
   prensa026(G,'🕴️ Cierra '+ag.nombre+': sin agentes al frente, sus '+clientes.length+' clientes eligen otra agencia.',
    '🕴️ '+ag.nombre+' closes: with no agents in charge, its '+clientes.length+' clients choose another agency.');
  }else ag.dirigePid=null;
@@ -32084,13 +32124,333 @@ function cicloAgenciasAnual(G){
   sucesionAgencia(G,ag,null);
  });
 }
-function vistaAgencias(){
+
+/* ===== code67: Periódico de agencia =====
+   Titulares importantes de la temporada, persistentes: no
+   movimientos de jugadores de un sitio a otro. Ocupación del
+   tope, relaciones con clubes, fusiones y cosecha propia.
+   Al cambiar de temporada se archivan los más importantes. */
+function asegurarPeriodicoAgencia067(G){
+ if(!G)return null;
+ if(!G.periodicoAgencia067)G.periodicoAgencia067={temporada:G.temporada||1,
+  titulares:[],archivo:[],marcas:{},record93:null,fotoMercado:null};
+ const per=G.periodicoAgencia067;
+ if(!Array.isArray(per.titulares))per.titulares=[];
+ if(!Array.isArray(per.archivo))per.archivo=[];
+ if(!per.marcas)per.marcas={};
+ if(per.temporada==null)per.temporada=G.temporada||1;
+ if(per.temporada<(G.temporada||1))archivarPeriodicoAgencia067(G,G.temporada);
+ podarPeriodicoAgencia068(G);
+ return per;
+}
+function archivarPeriodicoAgencia067(G,nuevaTemporada){
+ const per=G&&G.periodicoAgencia067;if(!per)return null;
+ if(!Array.isArray(per.titulares))per.titulares=[];
+ if(!Array.isArray(per.archivo))per.archivo=[];
+ if(per.titulares.length&&!per.archivo.some(a=>a.temporada===per.temporada)){
+  const top=per.titulares.slice()
+   .sort((a,b)=>(b.imp||0)-(a.imp||0)||(a.jornada||0)-(b.jornada||0)).slice(0,15)
+   .sort((a,b)=>(a.jornada||0)-(b.jornada||0));
+  per.archivo.unshift({temporada:per.temporada,titulares:top});
+  per.archivo=per.archivo.filter(a=>a&&a.temporada>=(nuevaTemporada!=null?nuevaTemporada:G.temporada)-2).slice(0,2); // code68: actual+2=3
+ }
+ per.titulares=[];per.marcas={};per.fotoMercado=null;
+ per.temporada=nuevaTemporada!=null?nuevaTemporada:(G.temporada||1);
+ return per;
+}
+function titularAgencia067(G,tipo,clave,es,en,imp){
+ if(!G||!clave)return false;
+ const per=asegurarPeriodicoAgencia067(G);
+ if(per.marcas[clave])return false;
+ per.marcas[clave]=1;
+ per.titulares.push({temporada:G.temporada,jornada:G.jornada||1,tipo:tipo,
+  clave:clave,es:es,en:en||es,imp:imp||5});
+ if(per.titulares.length>80){
+  per.titulares.sort((a,b)=>(b.imp||0)-(a.imp||0));
+  per.titulares=per.titulares.slice(0,80)
+   .sort((a,b)=>(a.jornada||0)-(b.jornada||0));
+ }
+ return true;
+}
+function revisarPeriodicoAgencia067(G,opts){
+ opts=opts||{};
+ if(!G||!G.equipos)return [];
  asegurarAgencias(G);
+ const per=asegurarPeriodicoAgencia067(G),antes=per.titulares.length;
+ const ctx=ctxAgencias065(G),mapa=ctx.mapa;
+ const activas=G.agencias.filter(a=>a.activa!==false);
+ // ocupación del tope: 50/75/100%, una vez por umbral y temporada
+ activas.forEach(ag=>{
+  const n=ctx.conteo.get(ag.id)||0;
+  const pct=ctx.tope?Math.round(n/ctx.tope*100):0;
+  const umbral=pct>=100?100:pct>=75?75:pct>=50?50:0;
+  if(umbral)titularAgencia067(G,'ocupacion',
+    'ocup'+ag.id+'-'+umbral,
+    '📰 '+ag.nombre+' está al '+umbral+'% de su tope de clientes ('+n+' de '+ctx.tope+').',
+    '📰 '+ag.nombre+' is at '+umbral+'% of its client cap ('+n+' of '+ctx.tope+').',
+    umbral===100?9:umbral===75?7:5);
+  if(umbral===100)registrarHitoAgencia067(G,ag,'ocupacion100','ocup100-'+G.temporada,
+   'Al 100% de su tope de clientes en '+anoTemporada(G.temporada)+' ('+n+' de '+ctx.tope+').',
+   'At 100% of its client cap in '+anoTemporada(G.temporada)+' ('+n+' of '+ctx.tope+').');
+  // relación fenomenal / mala con un club
+  G.equipos.forEach(e=>{
+   const rel=relacionAgenciaClub(ag,e.id);
+   if(rel>=35)titularAgencia067(G,'relacion','relBien'+ag.id+'-'+e.id,
+    '💚 '+ag.nombre+' se lleva fenomenal con el '+e.short+': confianza total entre agencia y club.',
+    '💚 '+ag.nombre+' gets on brilliantly with '+e.short+': total trust between agency and club.',6);
+   if(rel>=35)registrarHitoAgencia067(G,ag,'relacion','relBien-'+e.id+'-'+G.temporada,
+    'Relación fenomenal con el '+e.short+' en '+anoTemporada(G.temporada)+'.',
+    'Brilliant relationship with '+e.short+' in '+anoTemporada(G.temporada)+'.');
+   if(rel<=-35)titularAgencia067(G,'relacion','relMal'+ag.id+'-'+e.id,
+    '💔 '+ag.nombre+' se lleva mal con el '+e.short+': la relación agencia-club está rota.',
+    '💔 '+ag.nombre+' is on bad terms with '+e.short+': the agency-club relationship is broken.',6);
+   if(rel<=-35)registrarHitoAgencia067(G,ag,'relacion','relMal-'+e.id+'-'+G.temporada,
+    'Odio mutuo con el '+e.short+' en '+anoTemporada(G.temporada)+'.',
+    'Mutual hatred with '+e.short+' in '+anoTemporada(G.temporada)+'.');
+  });
+  // querida / vetada por varios clubes
+  const rels=G.equipos.map(e=>relacionAgenciaClub(ag,e.id));
+  const quieren=rels.filter(v=>v>=18).length,odian=rels.filter(v=>v<=-18).length;
+  if(quieren>=4)titularAgencia067(G,'querida','querida'+ag.id,
+   '💚 '+ag.nombre+' es querida por '+quieren+' clubes de la liga.',
+   '💚 '+ag.nombre+' is loved by '+quieren+' clubs in the league.',6);
+  if(odian>=4)titularAgencia067(G,'vetada','vetada'+ag.id,
+   '🚫 '+ag.nombre+' está vetada en la práctica por '+odian+' clubes: casi nadie quiere tratar con ella.',
+   '🚫 '+ag.nombre+' is effectively vetoed by '+odian+' clubs: almost nobody wants to deal with it.',7);
+  // peligro de quiebra antes de caer
+  const clientes=mapa.get(ag.id)||[];
+  const salud=ag.salud==null?agenciaSalud060(G,ag,clientes):ag.salud;
+  if(!ag.casaDinastia&&salud<32&&clientes.length<35)
+   titularAgencia067(G,'peligro','peligro'+ag.id,
+    '⚠️ '+ag.nombre+' está en peligro de quiebra: salud '+Math.round(salud)+'/100 y solo '+clientes.length+' clientes.',
+    '⚠️ '+ag.nombre+' is in danger of bankruptcy: health '+Math.round(salud)+'/100 and only '+clientes.length+' clients.',8);
+ });
+ // récord de cracks 93+ en una agencia (primera vez: base sin ruido)
+ let mejor93=null;
+ activas.forEach(ag=>{
+  const n=(mapa.get(ag.id)||[]).filter(p=>p.media>=93).length;
+  if(!mejor93||n>mejor93.n)mejor93={ag:ag,n:n};
+ });
+ if(mejor93&&mejor93.n>=3){
+  if(!per.record93)per.record93={n:mejor93.n,agId:mejor93.ag.id,temporada:G.temporada};
+  else if(mejor93.n>per.record93.n){
+   titularAgencia067(G,'record93','record93-'+mejor93.ag.id+'-'+mejor93.n,
+    '⭐ Récord de cracks: '+mejor93.ag.nombre+' reúne '+mejor93.n+' clientes de 93 o más de media.',
+    '⭐ Star record: '+mejor93.ag.nombre+' holds '+mejor93.n+' clients rated 93 or higher.',8);
+   per.record93={n:mejor93.n,agId:mejor93.ag.id,temporada:G.temporada};
+   registrarHitoAgencia067(G,mejor93.ag,'record93','record93-'+mejor93.n,
+    'Récord de cracks en '+anoTemporada(G.temporada)+': '+mejor93.n+' clientes de 93 o más.',
+    'Star record in '+anoTemporada(G.temporada)+': '+mejor93.n+' clients rated 93 or higher.');
+  }
+ }
+ activas.forEach(ag=>{
+  if((ag.rep||0)>=90&&(ag.repMax067==null||ag.rep>ag.repMax067)){
+   ag.repMax067=ag.rep;
+   registrarHitoAgencia067(G,ag,'prestigio','prestigioMax-'+ag.rep,
+    'Prestigio máximo en '+anoTemporada(G.temporada)+': '+(ag.rep||50)+' de reputación.',
+    'Peak prestige in '+anoTemporada(G.temporada)+': '+(ag.rep||50)+' reputation.');
+   titularAgencia067(G,'prestigioMax','prestigioMax'+ag.id+'-'+ag.rep,
+    '🏆 '+ag.nombre+' toca su prestigio máximo: '+(ag.rep||50)+' de reputación.',
+    '🏆 '+ag.nombre+' hits peak prestige: '+(ag.rep||50)+' reputation.',8);
+  }
+ });
+ // guerra fría: dos agencias con mucha presencia en el mismo club
+ let frias=per.titulares.filter(t=>t.tipo==='guerraFria').length;
+ G.equipos.forEach(e=>{
+  if(frias>=3)return;
+  const presencia=activas.map(ag=>({ag:ag,
+   n:(mapa.get(ag.id)||[]).filter(p=>p.equipo===e.id&&!enCantera(G,p)).length}))
+   .filter(x=>x.n>=5).sort((a,b)=>b.n-a.n);
+  if(presencia.length>=2){
+   const a=presencia[0],b=presencia[1];
+   if(titularAgencia067(G,'guerraFria',
+     'fria'+Math.min(a.ag.id,b.ag.id)+'-'+Math.max(a.ag.id,b.ag.id)+'-'+e.id,
+     '🧊 Guerra fría por el '+e.short+': '+a.ag.nombre+' ('+a.n+' clientes) y '
+      +b.ag.nombre+' ('+b.n+') se disputan el vestuario.',
+     '🧊 Cold war over '+e.short+': '+a.ag.nombre+' ('+a.n+' clients) and '
+      +b.ag.nombre+' ('+b.n+') fight for the dressing room.',6))frias++;
+  }
+ });
+ // familiar supera en prestigio a la mejor tiburón
+ const fam=activas.filter(a=>a.tipo==='familiar').sort((a,b)=>(b.rep||0)-(a.rep||0))[0];
+ const tib=activas.filter(a=>a.tipo==='tiburon').sort((a,b)=>(b.rep||0)-(a.rep||0))[0];
+ if(fam&&tib&&(fam.rep||0)>(tib.rep||0))
+  titularAgencia067(G,'prestigio','famSuperaTib'+fam.id+'-'+tib.id,
+   '🏆 La familiar '+fam.nombre+' ('+(fam.rep||50)+' de reputación) supera en prestigio a la tiburón '
+    +tib.nombre+' ('+(tib.rep||50)+').',
+   '🏆 Family agency '+fam.nombre+' ('+(fam.rep||50)+' reputation) outranks shark agency '
+    +tib.nombre+' ('+(tib.rep||50)+') in prestige.',7);
+ // cierre de mercado: foto al abrir, balance al cerrar
+ const ventana=G.temporada+'-'+((G.jornada||1)>=20?'invierno':'verano');
+ if(G.mercadoAbierto&&!per.fotoMercado){
+  const foto={};
+  activas.forEach(ag=>{const cs=mapa.get(ag.id)||[];
+   foto[ag.id]={n:cs.length,cracks:cs.filter(p=>p.media>=93).length}});
+  per.fotoMercado={ventana:ventana,foto:foto};
+ }else if(!G.mercadoAbierto&&per.fotoMercado){
+  const foto=per.fotoMercado.foto||{},deltas=[];
+  activas.forEach(ag=>{
+   const antesF=foto[ag.id]||{n:0,cracks:0},cs=mapa.get(ag.id)||[];
+   const d=(cs.length-antesF.n)+(cs.filter(p=>p.media>=93).length-antesF.cracks)*3;
+   deltas.push({ag:ag,d:d});
+  });
+  deltas.sort((a,b)=>b.d-a.d);
+  const gan=deltas[0],perd=deltas[deltas.length-1];
+  if(gan&&gan.d>=3)titularAgencia067(G,'mercado','mercadoGan'+per.fotoMercado.ventana,
+   '🪟 Cierre de mercado: '+gan.ag.nombre+' sale ganadora de la ventana.',
+   '🪟 Window closes: '+gan.ag.nombre+' comes out as the winner of the window.',6);
+  if(perd&&perd.d<=-3)titularAgencia067(G,'mercado','mercadoPerd'+per.fotoMercado.ventana,
+   '🪟 Cierre de mercado: '+perd.ag.nombre+' sale perdedora de la ventana.',
+   '🪟 Window closes: '+perd.ag.nombre+' comes out as the loser of the window.',6);
+  per.fotoMercado=null;
+ }
+ return per.titulares.slice(antes);
+}
+
+/* Línea de tiempo de cada agencia: solo hitos impresionantes,
+   con temporada. Lo viejo sin año exacto no se inventa. */
+function registrarHitoAgencia067(G,ag,tipo,clave,es,en,temporada){
+ if(!ag||!clave)return false;
+ if(!Array.isArray(ag.hitos067))ag.hitos067=[];
+ if(ag.hitos067.some(h=>h.clave===clave))return false;
+ ag.hitos067.push({temporada:temporada===undefined?(G?G.temporada:null):temporada,
+  tipo:tipo,clave:clave,es:es,en:en||es});
+ ag.hitos067.sort((a,b)=>(a.temporada==null?-1:a.temporada)-(b.temporada==null?-1:b.temporada));
+ ag.hitos067=ag.hitos067.slice(-24);
+ return true;
+}
+function reconstruirHitosAgencia067(G,ag){
+ if(!ag)return ag;
+ if(!Array.isArray(ag.hitos067))ag.hitos067=[];
+ if(ag.fundada!=null)registrarHitoAgencia067(G,ag,'fundada','fundada',
+  'Fundada en '+anoTemporada(ag.fundada)+'.',
+  'Founded in '+anoTemporada(ag.fundada)+'.',ag.fundada);
+ else registrarHitoAgencia067(G,ag,'fundada','fundada',
+  'Fundada antes de '+anoTemporada(G.temporada)+'.',
+  'Founded before '+anoTemporada(G.temporada)+'.',null);
+ // reconstruir desde historial guardado (con su temporada real)
+ const fuentes=(ag.historial060||[]).concat(ag.movs||[]);
+ fuentes.forEach(m=>{
+  if(!m||!m.es)return;
+  const t=m.es;
+  const mete=(tipo,clave)=>registrarHitoAgencia067(G,ag,tipo,clave+'-'+(m.temporada||'x'),t,m.en||t,m.temporada==null?null:m.temporada);
+  if(/Fusión de agencias/.test(t))mete('fusion','fusionHist');
+  else if(/División de agencia/.test(t))mete('division','divisionHist');
+  else if(/Compra de agencia/.test(t))mete('compra','compraHist');
+  else if(/Quiebra de agencia/.test(t))mete('quiebra','quiebraHist');
+  else if(/hereda la dirección|pasa a dirigir/.test(t))mete('heredada','heredadaHist');
+  else if(/funda la agencia/.test(t))mete('fundada','fundadaHist');
+ });
+ // estado final sin año guardado: antes de esta temporada, sin inventar
+ if(ag.activa===false&&ag.fusionadaCon!=null){
+  const otra=G.agencias.find(a=>a.id===ag.fusionadaCon);
+  registrarHitoAgencia067(G,ag,'fusion','fusionEstado',
+   'Fusionada'+(otra?' en '+otra.nombre:'')+' antes de '+anoTemporada(G.temporada)+'.',
+   'Merged'+(otra?' into '+otra.nombre:'')+' before '+anoTemporada(G.temporada)+'.',null);
+ }
+ if(ag.activa===false&&ag.compradaPor!=null){
+  const otra=G.agencias.find(a=>a.id===ag.compradaPor);
+  registrarHitoAgencia067(G,ag,'compra','compraEstado',
+   'Comprada'+(otra?' por '+otra.nombre:'')+' antes de '+anoTemporada(G.temporada)+'.',
+   'Bought'+(otra?' by '+otra.nombre:'')+' before '+anoTemporada(G.temporada)+'.',null);
+ }
+ if(ag.activa===false&&ag.quebrada)
+  registrarHitoAgencia067(G,ag,'quiebra','quiebraEstado',
+   'Quebrada antes de '+anoTemporada(G.temporada)+'.',
+   'Bankrupt before '+anoTemporada(G.temporada)+'.',null);
+ return ag;
+}
+function lineaTiempoAgenciaHTML(ag){
+ reconstruirHitosAgencia067(G,ag);
+ if(!ag.hitos067.length)return '';
+ return '<h3>🏛️ '+L('Historial impresionante','Impressive history')+'</h3><div class="card">'
+  +ag.hitos067.map(h=>'<div style="padding:4px 0;border-bottom:1px solid #26262f">'
+   +'<span class="mut">'+(h.temporada!=null?anoTemporada(h.temporada):L('antes','before'))+'</span> '
+   +esc(IDIOMA==='en'?h.en:h.es)+'</div>').join('')+'</div>';
+}
+
+function periodicoAgenciaHTML(){
+ const per=asegurarPeriodicoAgencia067(G);
+ const fila=t=>'<div style="padding:4px 0;border-bottom:1px solid #26262f">'
+  +'<span class="mut">'+anoTemporada(t.temporada)+' · J'+(t.jornada||1)+'</span> '
+  +esc(IDIOMA==='en'?t.en:t.es)+'</div>';
+ let h='<h3>📰 '+L('Periódico de agencia','Agency newspaper')+'</h3>'
+  +'<p class="mut">'+L('Solo cosas importantes de la temporada: ocupación del tope, relaciones con clubes, fusiones, sucesiones y peligro de quiebra. Nada de movimientos sueltos de jugadores.',
+   'Only the important things this season: cap occupancy, club relationships, mergers, successions and bankruptcy danger. No individual player moves.')+'</p>'
+  +'<div class="card">'+(per.titulares.length
+   ?per.titulares.slice().reverse().map(fila).join('')
+   :'<p class="mut">'+L('Todavía sin titulares importantes esta temporada.','No important headlines yet this season.')+'</p>')
+  +'</div>';
+ if(per.archivo.length){
+  h+='<h3>🗞️ '+L('Archivo del periódico','Newspaper archive')+'</h3>';
+  per.archivo.forEach(a=>{
+   h+='<div class="card"><p><b>'+anoTemporada(a.temporada)+'</b></p>'
+    +(a.titulares||[]).map(fila).join('')+'</div>';
+  });
+ }
+ return h;
+}
+function migrar067(G){
+ if(!G||!G.equipos)return G;
+ asegurarPeriodicoAgencia067(G);
+ asegurarAgencias(G);
+ G.agencias.forEach(ag=>reconstruirHitosAgencia067(G,ag));
+ revisarPeriodicoAgencia067(G);
+ G.version067=true;
+ return G;
+}
+
+/* ===== code68: solo 3 temporadas =====
+   Orden de Manuel: historial de la agencia, últimos
+   movimientos y periódico duran 3 temporadas, pa no llenar
+   todo. Ventana: temporada actual y las 2 anteriores.
+   Única excepción: hitos de identidad de una línea
+   (fundada/fusionada/heredada/quebrada/comprada/dividida)
+   quedan resumidos en el historial impresionante. */
+const HITOS_IDENTIDAD068=['fundada','fusion','heredada','quiebra','compra','division'];
+function podarPeriodicoAgencia068(G){
+ const per=G&&G.periodicoAgencia067;if(!per)return per;
+ const corte=(G.temporada||1)-2;
+ if(!Array.isArray(per.titulares))per.titulares=[];
+ if(!Array.isArray(per.archivo))per.archivo=[];
+ per.titulares=per.titulares.filter(t=>t&&t.temporada>=corte);
+ per.archivo=per.archivo.filter(a=>a&&a.temporada>=corte).slice(0,2);
+ per.archivo.forEach(a=>{if(Array.isArray(a.titulares))
+  a.titulares=a.titulares.filter(t=>t&&t.temporada>=corte).slice(0,15)});
+ return per;
+}
+function podarAgencias068(G){
+ if(!G||!G.equipos)return G;
+ const corte=(G.temporada||1)-2;
+ (G.agencias||[]).forEach(ag=>{
+  if(Array.isArray(ag.historial060))
+   ag.historial060=ag.historial060.filter(m=>m&&m.temporada>=corte).slice(0,16);
+  if(Array.isArray(ag.movs))
+   ag.movs=ag.movs.filter(m=>m&&m.temporada>=corte).slice(0,12);
+  if(Array.isArray(ag.hitos067))
+   ag.hitos067=ag.hitos067.filter(h=>h&&(HITOS_IDENTIDAD068.includes(h.tipo)
+    ||(h.temporada!=null&&h.temporada>=corte))).slice(-24);
+ });
+ podarPeriodicoAgencia068(G);
+ return G;
+}
+function migrar068(G){
+ if(!G||!G.equipos)return G;
+ asegurarAgencias(G);
+ asegurarPeriodicoAgencia067(G);
+ podarAgencias068(G);
+ G.version068=true;
+ return G;
+}
+
+function vistaAgencias(){
+ asegurarAgencias(G);revisarPeriodicoAgencia067(G);
  const activas=G.agencias.filter(a=>a.activa!==false)
   .slice().sort((a,b)=>(b.rep||50)-(a.rep||50)||a.nombre.localeCompare(b.nombre));
  let html=btnVolver()+'<h2>🕴️ '+L('Agencias','Agencies')+' '+btnAyuda('agencias')+'</h2>'
   +'<p class="mut">'+L('Cada jugador de 16 o más tiene agencia. El estilo se nota al renovar, fichar, irse por la Ley Bosman, pagar la cláusula, firmar un precontrato o ceder con minutos. Toca una agencia para ver fundador, quién la lleva, agentes y clientes.',
    'Every player aged 16 or over has an agency. Its style matters when renewing, signing, leaving on a Bosman, paying a clause, signing a pre-contract or loaning with minutes. Tap an agency to see its founder, who runs it, its agents and clients.')+'</p>';
+ html+=periodicoAgenciaHTML();
  html+='<div class="row" style="flex-wrap:wrap">'
   +'<button class="btn small '+(agFiltroTipo===''?'':'sec')+'" onclick="agFiltroTipo=\'\';render()">'+L('Todos los estilos','All styles')+'</button>'
   +Object.keys(AGENCIA_TIPOS).map(t=>'<button class="btn small '+(agFiltroTipo===t?'':'sec')+'" onclick="agFiltroTipo=\''+t+'\';render()">'
@@ -32182,6 +32542,7 @@ function verAgencia(id){
  const canteranos=clientes.filter(p=>enCantera(G,p));
  if(canteranos.length)html+='<h3>🌱 '+L('Canteranos representados','Academy clients')+' ('+canteranos.length+')</h3><div class="card">'
   +canteranos.slice(0,30).map(filaP).join('')+'</div>';
+ html+=lineaTiempoAgenciaHTML(ag);
  if((ag.historial060||[]).length)html+='<h3>📜 '+L('Historial de la agencia','Agency history')+'</h3><div class="card">'
   +ag.historial060.map(m=>'<div style="padding:4px 0;border-bottom:1px solid #26262f"><span class="mut">'+anoTemporada(m.temporada)+'</span> '
    +esc(IDIOMA==='en'?m.en:m.es)+'</div>').join('')+'</div>';
@@ -36717,7 +37078,7 @@ function asegurar060(G){
  G.agencias.forEach(ag=>{
   if(ag.salud==null)ag.salud=clamp((ag.rep||50)+10,20,100);
   if(!ag.historial060)ag.historial060=[];
-  ag.historial060=ag.historial060.slice(0,16);
+  ag.historial060=ag.historial060.filter(m=>m&&m.temporada>=(G.temporada||1)-2).slice(0,16); // code68
  });
  G.equipos.forEach(e=>{
   if(!e.cantera)e.cantera=[];
@@ -36757,7 +37118,7 @@ function registrarEventoAgencia060(G,ag,es,en){
  registrarMovAgencia(G,ag,es,en);
  if(!ag.historial060)ag.historial060=[];
  ag.historial060.unshift({temporada:G.temporada,es:es,en:en||es});
- ag.historial060=ag.historial060.slice(0,16);
+ ag.historial060=ag.historial060.filter(m=>m&&m.temporada>=G.temporada-2).slice(0,16); // code68: solo 3 temporadas
 }
 function mapaClientesAgencia060(G){
  const m=new Map();
@@ -36854,6 +37215,13 @@ function fusionarAgencias060(G,a,b,opts){
  const es='🕴️ Fusión de agencias: '+absorbida.nombre+' se integra en '+ganadora.nombre+' ('+agenciaTipoNom(ganadora.tipo).toLowerCase()+'). Sus clientes conservan representación.';
  const en='🕴️ Agency merger: '+absorbida.nombre+' joins '+ganadora.nombre+'. Its clients keep representation.';
  registrarEventoAgencia060(G,ganadora,es,en);registrarEventoAgencia060(G,absorbida,es,en);
+ titularAgencia067(G,'fusion','fusion'+absorbida.id+'-'+ganadora.id,es,en,9);
+ registrarHitoAgencia067(G,ganadora,'fusion','fusionLider-'+absorbida.id+'-'+G.temporada,
+  'Fusionada en '+anoTemporada(G.temporada)+' como líder: absorbe a '+absorbida.nombre+'.',
+  'Merged in '+anoTemporada(G.temporada)+' as leader: absorbs '+absorbida.nombre+'.');
+ registrarHitoAgencia067(G,absorbida,'fusion','fusionAbsorbida-'+ganadora.id+'-'+G.temporada,
+  'Fusionada en '+anoTemporada(G.temporada)+': absorbida por '+ganadora.nombre+'.',
+  'Merged in '+anoTemporada(G.temporada)+': absorbed by '+ganadora.nombre+'.');
  noticia060(G,es,en,clientesAbs.some(p=>p.equipo===G.miEquipo));
  return {ok:true,ganadora:ganadora,absorbida:absorbida};
 }
@@ -36903,6 +37271,13 @@ function dividirAgencia060(G,ag,motivo,opts){
  const es='🕴️ División de agencia: '+ag.nombre+' se parte '+motivoTxt+'. Nace '+nueva.nombre+' ('+agenciaTipoNom(nueva.tipo).toLowerCase()+') con '+seVan.length+' clientes.';
  const en='🕴️ Agency split: '+ag.nombre+' splits and '+nueva.nombre+' is born with '+seVan.length+' clients.';
  registrarEventoAgencia060(G,ag,es,en);registrarEventoAgencia060(G,nueva,es,en);
+ titularAgencia067(G,'division','division'+ag.id+'-'+nueva.id,es,en,8);
+ registrarHitoAgencia067(G,ag,'division','division-'+nueva.id+'-'+G.temporada,
+  'Dividida en '+anoTemporada(G.temporada)+': nace '+nueva.nombre+'.',
+  'Split in '+anoTemporada(G.temporada)+': '+nueva.nombre+' is born.');
+ registrarHitoAgencia067(G,nueva,'fundada','nacidaDivision-'+ag.id,
+  'Fundada en '+anoTemporada(G.temporada)+' al dividirse '+ag.nombre+'.',
+  'Founded in '+anoTemporada(G.temporada)+' when '+ag.nombre+' split.');
  noticia060(G,es,en,seVan.some(p=>p.equipo===G.miEquipo));
  return {ok:true,agencia:ag,nueva:nueva,clientes:seVan};
 }
@@ -36944,6 +37319,13 @@ function comprarAgencia060(G,compradora,objetivo,opts){
  const es='🦈 Compra de agencia: '+compradora.nombre+' compra '+objetivo.nombre+'. '+huyen.length+' cliente(s) huyen a agencias más tranquilas.';
  const en='🦈 Agency takeover: '+compradora.nombre+' buys '+objetivo.nombre+'. '+huyen.length+' client(s) flee to calmer agencies.';
  registrarEventoAgencia060(G,compradora,es,en);registrarEventoAgencia060(G,objetivo,es,en);
+ titularAgencia067(G,'compra','compra'+compradora.id+'-'+objetivo.id,es,en,9);
+ registrarHitoAgencia067(G,compradora,'compra','compra-'+objetivo.id+'-'+G.temporada,
+  'Compró '+objetivo.nombre+' en '+anoTemporada(G.temporada)+'.',
+  'Bought '+objetivo.nombre+' in '+anoTemporada(G.temporada)+'.');
+ registrarHitoAgencia067(G,objetivo,'compra','comprada-'+compradora.id+'-'+G.temporada,
+  'Comprada por '+compradora.nombre+' en '+anoTemporada(G.temporada)+'.',
+  'Bought by '+compradora.nombre+' in '+anoTemporada(G.temporada)+'.');
  noticia060(G,es,en,clientes.some(p=>p.equipo===G.miEquipo));
  return {ok:true,compradora:compradora,objetivo:objetivo,huyen:huyen};
 }
@@ -36960,6 +37342,10 @@ function quebrarAgencia060(G,ag,opts){
  const es='🕴️ Quiebra de agencia: '+ag.nombre+' cierra por falta de clientes y dinero. Sus '+clientes.length+' clientes quedan sin agencia unos meses y elegirán otra.';
  const en='🕴️ Agency bankruptcy: '+ag.nombre+' closes. Its '+clientes.length+' clients are without an agency for a few months and will choose another.';
  registrarEventoAgencia060(G,ag,es,en);
+ titularAgencia067(G,'quiebra','quiebra'+ag.id,es,en,9);
+ registrarHitoAgencia067(G,ag,'quiebra','quiebra-'+G.temporada,
+  'Quebrada en '+anoTemporada(G.temporada)+'.',
+  'Bankrupt in '+anoTemporada(G.temporada)+'.');
  noticia060(G,es,en,clientes.some(p=>p.equipo===G.miEquipo));
  return {ok:true,agencia:ag,clientes:clientes};
 }
@@ -37002,6 +37388,10 @@ function guerraAgencias060(G,opts){
    {ctx:ctx,prima:opciones[0].prima,forzar:opts.forzar});
   if(r.robado)robados.push(p);
  }
+ if(robados.length>=2||robados.some(p=>p.media>=90))
+  titularAgencia067(G,'guerra','guerra'+G.temporada+'-'+Math.ceil((G.jornada||1)/4),
+   '🕴️ Guerra de agencias: '+robados.length+' cliente(s) joven(es) cambian de representación en esta ventana.',
+   '🕴️ Agency war: '+robados.length+' young client(s) change representation in this window.',7);
  return robados;
 }
 function cicloAgenciasVivas060(G,opts){
@@ -37045,7 +37435,14 @@ function cicloAgenciasVivas060(G,opts){
    if(a.id>=b.id||!tiposAgenciaCompatibles060(a.tipo,b.tipo))continue;
    if(activas.filter(x=>x.tipo===a.tipo).length<2
     ||activas.filter(x=>x.tipo===b.tipo).length<2)continue;
-   const r=fusionarAgencias060(G,a,b,{});if(r.ok){eventos.push(r);break outer}
+   titularAgencia067(G,'fusionValora','fusionValora'+Math.min(a.id,b.id)+'-'+Math.max(a.id,b.id),
+    '🕴️ '+a.nombre+' y '+b.nombre+' valoran fusionarse.',
+    '🕴️ '+a.nombre+' and '+b.nombre+' are considering a merger.',7);
+   const r=fusionarAgencias060(G,a,b,{});
+   if(r.ok){eventos.push(r);break outer}
+   titularAgencia067(G,'fusionNo','fusionNo'+Math.min(a.id,b.id)+'-'+Math.max(a.id,b.id),
+    '🕴️ La fusión entre '+a.nombre+' y '+b.nombre+' no cuadra y se enfría.',
+    '🕴️ The merger between '+a.nombre+' and '+b.nombre+' does not add up and cools down.',6);
   }
  }
  // compra tiburón a familiar/cantera débil
@@ -37975,8 +38372,17 @@ function sucesionAgenciaCasa064(G,reg,ag){
   registrarEventoAgencia060(G,ag,
    nombreCompleto(nuevo)+' hereda la dirección de la agencia de la casa.',
    nombreCompleto(nuevo)+' inherits the house agency.');
+  titularAgencia067(G,'sucesionCasa','sucesionCasa'+ag.id+'-'+nuevo.pid,
+   '🕴️ '+ag.nombre+' cambia de manos: '+nombreCompleto(nuevo)+' hereda su dirección.',
+   '🕴️ '+ag.nombre+' changes hands: '+nombreCompleto(nuevo)+' inherits its leadership.',8);
+  registrarHitoAgencia067(G,ag,'heredada','heredadaCasa-'+nuevo.pid+'-'+G.temporada,
+   'Heredada en '+anoTemporada(G.temporada)+' por '+nombreCompleto(nuevo)+'.',
+   'Inherited in '+anoTemporada(G.temporada)+' by '+nombreCompleto(nuevo)+'.');
  }else{
   ag.enPausa=true;ag.dirigePid=null;
+  titularAgencia067(G,'sucesionCasa','pausaCasa'+ag.id+'-'+G.temporada,
+   '🕴️ '+ag.nombre+' queda en pausa: aún no hay heredero adulto para dirigirla.',
+   '🕴️ '+ag.nombre+' is paused: there is no adult heir to run it yet.',8);
  }
 }
 function cicloCasa064(G){
@@ -38162,7 +38568,7 @@ function crearDinastiaUI060(){
 
 /* Ayuda 0.6.0: temas cortos, sin secretos. */
 AYUDA.push(
- ['agenciasVivas','🕴️ Agencias vivas','<p>Las agencias ya no son muebles: <b>se fusionan</b> si son compatibles, <b>se dividen</b> por muerte o retiro de quien manda, por un rebelde que se harta o por tamaño, una <b>tiburón puede comprar</b> una familiar débil —y parte de sus clientes huye— y una agencia hundida puede <b>quebrar</b>.</p><p>Ninguna agencia pasa de <b>~15% de los clientes</b> de la liga: si está llena, no roba ni recibe más, y si crece demasiado se parte. Hay <b>guerra de agencias</b> solo en <b>mercado</b>: tiburón, rebelde y mercenaria intentan robar clientes jóvenes de 16 a 21, con <b>enfriamiento de una temporada</b> por jugador. La <b>personalidad manda</b>: un leal no se va a una tiburón por una prima, un familiar no deja su agencia dinástica, un rebelde nunca estará en una leal y un mercenario sí persigue el dinero. El jugador puede <b>decir que no</b> según su moral, su club y su agencia actual; un precontrato de cantera protege bastante.</p><p>La <b>tiburón cobra más comisión</b>, pero cae peor en los clubes y, si la promesa que hizo al fichar a un cliente <b>no se cumple</b>, la moral del jugador cae y puede buscar otra agencia. Los jóvenes eligen agencia por personalidad y familia, con reparto: no todos acaban en la más fuerte.</p><p>En <b>Más → Agencias</b> ves salud, clientes y su porcentaje, quien la lleva e historial de fusiones, compras, quiebras y robos.</p>'],
+ ['agenciasVivas','🕴️ Agencias vivas','<p>Las agencias ya no son muebles: <b>se fusionan</b> si son compatibles, <b>se dividen</b> por muerte o retiro de quien manda, por un rebelde que se harta o por tamaño, una <b>tiburón puede comprar</b> una familiar débil —y parte de sus clientes huye— y una agencia hundida puede <b>quebrar</b>.</p><p>Ninguna agencia pasa de <b>~15% de los clientes</b> de la liga: si está llena, no roba ni recibe más, y si crece demasiado se parte. Hay <b>guerra de agencias</b> solo en <b>mercado</b>: tiburón, rebelde y mercenaria intentan robar clientes jóvenes de 16 a 21, con <b>enfriamiento de una temporada</b> por jugador. La <b>personalidad manda</b>: un leal no se va a una tiburón por una prima, un familiar no deja su agencia dinástica, un rebelde nunca estará en una leal y un mercenario sí persigue el dinero. El jugador puede <b>decir que no</b> según su moral, su club y su agencia actual; un precontrato de cantera protege bastante.</p><p>La <b>tiburón cobra más comisión</b>, pero cae peor en los clubes y, si la promesa que hizo al fichar a un cliente <b>no se cumple</b>, la moral del jugador cae y puede buscar otra agencia. Los jóvenes eligen agencia por personalidad y familia, con reparto: no todos acaban en la más fuerte.</p><p>En <b>Más → Agencias</b> ves salud, clientes y su porcentaje, quien la lleva e historial. El <b>Periódico de agencia</b> guarda los titulares importantes de la temporada —ocupación del tope al 50/75/100%, relaciones fenomenales o rotas con clubes, fusiones que se valoran, sucesiones, peligro de quiebra— sin ruido de movimientos sueltos. El periódico, el historial y los últimos movimientos de cada agencia guardan solo las <b>últimas 3 temporadas</b>, pa no llenar todo.</p>'],
  ['cantera120','🌱 Cantera de 120 y convocados','<p>La cantera tiene <b>120 plazas</b> por club para que convivan Sub21 y Sub25 sin echar niños cada semana.</p><p>Cada jornada juegan los <b>mejores disponibles</b> de Sub21 y Sub25 con rotación suave. Hay banquillo y el resto <b>entrena</b>: gana forma y puede entrar por lesión, sanción o rotación. Nadie gana media gratis por entrenar.</p><p>Puedes filtrar la cantera por <b>posición, media, edad, precontrato y padre/apellido</b>.</p>'],
  ['copaJuvenil','🌱🏆 Copa Juvenil y torneo de canteras','<p>La <b>Copa Juvenil Sub21</b> es eliminatoria por calendario: previa, octavos, cuartos, semifinales y final. Da minutos, orgullo, premio y palmarés, pero <b>no media gratis</b>.</p><p>En pretemporada se juega el <b>Torneo de canteras</b>: gana la cantera más fuerte con algo de azar; su club recibe premio y moral juvenil.</p><p>En la gala, <b>Mejor cantera del año</b> premia minutos Sub21/Sub25, ascensos, precontratos, cracks jóvenes y Copa Juvenil.</p>'],
  ['economiaViva','🌍 Economía viva','<p>La <b>TV va por ciclos</b> de tres temporadas: si la liga vende, paga más; si pierde interés, paga menos. El <b>patrocinador</b> sube con éxito y afición, y baja con escándalos de vestuario o deuda.</p><p>Hay <b>límite salarial blando</b>: si tu masa salarial anual y tu deuda se disparan, la directiva veta fichajes grandes hasta vender o sanear. En Finanzas ves masa, límite y deuda en llano.</p><p>La <b>taquilla</b> depende de rival, derbi, racha, precio, estadio y memoria de la afición. Los cracks de 90+ generan <b>marca personal</b> en tienda, con la agencia quedándose su parte. Un <b>presidente rico</b> inyecta dinero unos años… hasta que se cansa.</p>'],
@@ -38171,7 +38577,7 @@ AYUDA.push(
  ['mercadoEdades','🔎 Mercado por edades 14 a 36','<p>En Mercado puedes buscar por <b>edad exacta</b> o por <b>rango</b>, de 14 a 36, combinado con posición, media, agencia, club, precio y disponibilidad.</p><p>Los de 14 a 18 salen como <b>intocables</b> de cantera; de 19 a 25, con compensación; agentes libres, gratis. Así encuentras al crack de 17 antes de que sea imposible.</p>']
 );
 Object.assign(AYUDA_EN,{
- agenciasVivas:['🕴️ Living agencies','<p>Agencies are no longer furniture: compatible ones <b>merge</b>, they <b>split</b> after the boss dies or retires, a rebel walks out, or they grow too big. A <b>shark can buy</b> a weak family agency —and some clients flee— and a sunk agency can go <b>bankrupt</b>.</p><p>No agency holds more than <b>~15% of the league clients</b>: when full it poaches and receives no more, and if it grows too much it splits. The <b>agency war</b> only happens in a <b>transfer window</b>: shark, rebel and mercenary agencies try to poach young clients aged 16 to 21, with a <b>one-season cooldown</b> per player. <b>Personality rules</b>: a loyal player does not join a shark for a bonus, a family player does not leave his dynastic agency, a rebel never joins a loyal one and a mercenary does chase money. The player can <b>say no</b> depending on his morale, club and current agency; an academy pre-contract protects a lot.</p><p>The <b>shark charges more commission</b> but clubs like it less, and if the promise it made when signing a client <b>is not kept</b>, the player morale drops and he may look for another agency. Youngsters choose by personality and family, spread out: not everyone ends up at the strongest agency.</p><p>In <b>More → Agencies</b> you see health, clients and their share, who runs it and a history of mergers, takeovers, bankruptcies and poachings.</p>'],
+ agenciasVivas:['🕴️ Living agencies','<p>Agencies are no longer furniture: compatible ones <b>merge</b>, they <b>split</b> after the boss dies or retires, a rebel walks out, or they grow too big. A <b>shark can buy</b> a weak family agency —and some clients flee— and a sunk agency can go <b>bankrupt</b>.</p><p>No agency holds more than <b>~15% of the league clients</b>: when full it poaches and receives no more, and if it grows too much it splits. The <b>agency war</b> only happens in a <b>transfer window</b>: shark, rebel and mercenary agencies try to poach young clients aged 16 to 21, with a <b>one-season cooldown</b> per player. <b>Personality rules</b>: a loyal player does not join a shark for a bonus, a family player does not leave his dynastic agency, a rebel never joins a loyal one and a mercenary does chase money. The player can <b>say no</b> depending on his morale, club and current agency; an academy pre-contract protects a lot.</p><p>The <b>shark charges more commission</b> but clubs like it less, and if the promise it made when signing a client <b>is not kept</b>, the player morale drops and he may look for another agency. Youngsters choose by personality and family, spread out: not everyone ends up at the strongest agency.</p><p>In <b>More → Agencies</b> you see health, clients and their share, who runs it and its history. The <b>Agency newspaper</b> keeps the season important headlines —cap occupancy at 50/75/100%, brilliant or broken club relationships, mergers under consideration, successions, bankruptcy danger— with no individual-move noise, and archives previous seasons.</p>'],
  cantera120:['🌱 120-man academy and call-ups','<p>Each academy has <b>120 places</b> so U21 and U25 can live together without throwing kids out every week.</p><p>Each matchday the <b>best available</b> U21 and U25 players play, with soft rotation. There is a bench and the rest <b>train</b>: they gain form and can come in through injury, suspension or rotation. Nobody gains free overall for training.</p><p>Filter the academy by <b>position, overall, age, pre-contract and father/surname</b>.</p>'],
  copaJuvenil:['🌱🏆 Youth Cup and academy tournament','<p>The <b>U21 Youth Cup</b> is a calendar knockout: preliminary, round of 16, quarters, semis and final. It gives minutes, pride, prize money and honours, but <b>no free overall</b>.</p><p>Pre-season brings the <b>Academy Tournament</b>: the strongest academy wins with some luck; its club gets prize money and youth morale.</p><p>At the gala, <b>Best Academy of the Year</b> rewards U21/U25 minutes, promotions, pre-contracts, young stars and the Youth Cup.</p>'],
  economiaViva:['🌍 Living economy','<p><b>TV runs in three-season cycles</b>: if the league sells, it pays more; if interest falls, it pays less. The <b>sponsor</b> rises with success and fans, and falls with dressing-room scandals or debt.</p><p>There is a <b>soft wage limit</b>: if your annual wage bill and debt explode, the board vetoes big signings until you sell or clean up. Finances show wage bill, limit and debt plainly.</p><p>The <b>gate</b> depends on rival, derby, streak, price, stadium and fan memory. Stars of 90+ create <b>personal-brand</b> shop income, with the agency keeping its cut. A <b>rich president</b> injects money for a few years… until he tires.</p>'],

@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.6.0 */
 const VERSION='0.6.0';
-const VERSION_CODE=69;
+const VERSION_CODE=70;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -23068,13 +23068,55 @@ function fueCapitan(p,clubId){
  if((p.capitanias||[]).some(r=>r.rol==='capitan'&&(clubId==null||r.club===clubId)))return true;
  return !!p.capOrig&&(clubId==null||clubOrigenPid(p)===clubId);
 }
-function liderazgo(p,e){
- return p.media+temporadasEnClub(p,e)*1.2+Math.min(4,partidosCarrera(p)/25)
-  +(fueCapitan(p)?3:0)+(p.capOrig&&clubOrigenPid(p)===e.id?3:0)+(p.cap?2:0);
+function esViceActual(p,e){
+ return !!e&&e.vicecapitan===p.pid&&p.equipo===e.id&&p.cedidoDe==null&&!p.cap;
 }
-function candidatosCapitania(e,excluirPid){
+function temporadasRolCapitania(p,rol,temporadaActual){
+ const actual=temporadaActual||(typeof G!=='undefined'&&G?G.temporada:null);
+ const temporadas=new Set();
+ (p.capitanias||[]).forEach(r=>{
+  if(!r||r.rol!==rol)return;
+  const desde=parseInt(r.desde,10);if(!desde)return;
+  let hasta=r.hasta==null?(actual||desde):parseInt(r.hasta,10);
+  if(!hasta||hasta<desde)hasta=desde;
+  if(actual&&hasta>actual)hasta=actual;
+  for(let t=desde;t<=hasta;t++)temporadas.add(t);
+ });
+ return temporadas;
+}
+function temporadasCapitanHistoricas(p,temporadaActual){
+ // +1 por temporada SIENDO capitán: suma temporada tras temporada
+ // solo mientras tiene el cargo. Al quitárselo deja de sumar
+ // temporadas nuevas; conserva las ya sumadas. La actual cuenta una
+ // sola vez. Es además del +2 actual y del +3 ya fue capitán.
+ return temporadasRolCapitania(p,'capitan',temporadaActual).size;
+}
+function bonusCapitanHistoricoLiderazgo(p,temporadaActual){
+ return temporadasCapitanHistoricas(p,temporadaActual);
+}
+function temporadasViceHistoricas(p,e,temporadaActual){
+ const actual=temporadaActual||(typeof G!=='undefined'&&G?G.temporada:null);
+ const vice=temporadasRolCapitania(p,'vice',temporadaActual);
+ const capitan=temporadasRolCapitania(p,'capitan',temporadaActual);
+ // La temporada actual cuenta una sola vez: si sigue de vice vale
+ // el +1 de vice actual, no también el +0,5 histórico. Si esa misma
+ // temporada pasó a capitán, tampoco suma como temporada de vice.
+ if(actual&&esViceActual(p,e))vice.delete(actual);
+ capitan.forEach(t=>vice.delete(t));
+ return vice.size;
+}
+function bonusViceLiderazgo(p,e,temporadaActual){
+ return (esViceActual(p,e)?1:0)+temporadasViceHistoricas(p,e,temporadaActual)*0.5;
+}
+function liderazgo(p,e,temporadaActual){
+ return p.media+temporadasEnClub(p,e)*1.2+Math.min(4,partidosCarrera(p)/25)
+  +(fueCapitan(p)?3:0)+(p.capOrig&&clubOrigenPid(p)===e.id?3:0)+(p.cap?2:0)
+  +bonusCapitanHistoricoLiderazgo(p,temporadaActual)
+  +bonusViceLiderazgo(p,e,temporadaActual);
+}
+function candidatosCapitania(e,excluirPid,temporadaActual){
  return e.jugadores.filter(p=>p.cedidoDe==null&&!p.esOculto&&p.pid!==excluirPid)
-  .sort((a,b)=>liderazgo(b,e)-liderazgo(a,e)||b.media-a.media);
+  .sort((a,b)=>liderazgo(b,e,temporadaActual)-liderazgo(a,e,temporadaActual)||b.media-a.media);
 }
 function registrarCapitania(G,p,clubId,rol,desde){
  if(!p.capitanias)p.capitanias=[];
@@ -23082,7 +23124,10 @@ function registrarCapitania(G,p,clubId,rol,desde){
  p.capitanias.push({club:clubId,rol:rol,desde:desde||G.temporada,hasta:null});
 }
 function cerrarCapitania(G,p,clubId,rol,hasta){
- (p.capitanias||[]).forEach(r=>{if(r.club===clubId&&r.rol===rol&&r.hasta==null)r.hasta=hasta||G.temporada});
+ const fin=hasta||G.temporada;
+ // Al perder el rol deja de sumar temporadas nuevas: se cierran
+ // también registros futuros/solapados de ese rol en ese club.
+ (p.capitanias||[]).forEach(r=>{if(r.club===clubId&&r.rol===rol&&(r.hasta==null||r.hasta>fin))r.hasta=fin});
 }
 function capitanEfectivo(G,e){
  const cap=e.jugadores.find(p=>p.pid===e.capitan&&p.cedidoDe==null);
@@ -23106,7 +23151,8 @@ function asegurarCapitania(G,e,opts){
  const cargo=jugadorPorId(G,e.capitan);
  const cargoValido=cargo&&((cargo.equipo===e.id&&cargo.cedidoDe==null)||cargo.cedidoDe===e.id);
  if(!cargoValido){
-  const elegido=candidatosCapitania(e,opts.excluirPid)[0]||candidatosCapitania(e,null)[0];
+  if(cargo)cerrarCapitania(G,cargo,e.id,'capitan',temp);
+  const elegido=candidatosCapitania(e,opts.excluirPid,temp)[0]||candidatosCapitania(e,null,temp)[0];
   if(elegido){
    e.capitan=elegido.pid;
    registrarCapitania(G,elegido,e.id,'capitan',temp);
@@ -23116,10 +23162,12 @@ function asegurarCapitania(G,e,opts){
  }
  const vice=e.jugadores.find(p=>p.pid===e.vicecapitan&&p.cedidoDe==null&&p.pid!==e.capitan);
  if(!vice){
+  const anteriorVice=jugadorPorId(G,e.vicecapitan);
+  if(anteriorVice)cerrarCapitania(G,anteriorVice,e.id,'vice',temp);
   const sinVice=opts.excluirVice||[];
-  const elegido=candidatosCapitania(e,opts.excluirPid).find(p=>p.pid!==e.capitan&&!sinVice.includes(p.pid))
-   ||candidatosCapitania(e,null).find(p=>p.pid!==e.capitan&&!sinVice.includes(p.pid))
-   ||candidatosCapitania(e,null).find(p=>p.pid!==e.capitan);
+  const elegido=candidatosCapitania(e,opts.excluirPid,temp).find(p=>p.pid!==e.capitan&&!sinVice.includes(p.pid))
+   ||candidatosCapitania(e,null,temp).find(p=>p.pid!==e.capitan&&!sinVice.includes(p.pid))
+   ||candidatosCapitania(e,null,temp).find(p=>p.pid!==e.capitan);
   if(elegido){
    e.vicecapitan=elegido.pid;
    registrarCapitania(G,elegido,e.id,'vice',temp);
@@ -23172,7 +23220,7 @@ function capitanPartido(G,e,enCampo){
  if(ef&&puede(ef)&&enCampo.some(p=>p.pid===ef.pid))return {p:ef,tipo:e.capitan===ef.pid?'capitan':'funciones'};
  const vice=enCampo.find(p=>p.pid===e.vicecapitan&&puede(p));
  if(vice)return {p:vice,tipo:'vice'};
- const mejor=enCampo.slice().sort((a,b)=>liderazgo(b,e)-liderazgo(a,e)||b.media-a.media)[0];
+ const mejor=enCampo.slice().sort((a,b)=>liderazgo(b,e,G.temporada)-liderazgo(a,e,G.temporada)||b.media-a.media)[0];
  return mejor?{p:mejor,tipo:'brazalete'}:null;
 }
 function textoCapitania(G,p){
@@ -23495,8 +23543,8 @@ function asegurarDatos(G){
   if(!cargoValido){
    const original=e.jugadores.find(p=>p.capOrig&&clubOrigenPid(p)===e.id&&p.cedidoDe==null);
    const marcados=e.jugadores.filter(p=>p.cap&&p.cedidoDe==null)
-    .sort((a,b)=>liderazgo(b,e)-liderazgo(a,e)||b.media-a.media);
-   const elegido=original||marcados[0]||candidatosCapitania(e,null)[0];
+    .sort((a,b)=>liderazgo(b,e,G.temporada)-liderazgo(a,e,G.temporada)||b.media-a.media);
+   const elegido=original||marcados[0]||candidatosCapitania(e,null,G.temporada)[0];
    if(elegido){e.capitan=elegido.pid;
     registrarCapitania(G,elegido,e.id,'capitan',original?1:G.temporada)}
   }
@@ -29730,7 +29778,8 @@ const AYUDA=[
  ['capitania','🧢 Capitanía',`<p>Cada club tiene <b>un solo capitán</b> y un <b>vicecapitán</b>. La «C» es un cargo del club, no una etiqueta del jugador: si fichas al capitán de otro equipo, al llegar pierde la «C» (su historial recuerda que fue capitán de su club) y tu capitán sigue siendo el tuyo.</p>
  <p>Si tu capitán se va <b>cedido</b>, en el club donde va no es capitán; en el tuyo manda el vicecapitán <b>en funciones</b>, y cuando vuelva recupera la «C». Si se <b>vende</b> (o se ejecuta la opción de compra de su cesión), tu club elige un capitán nuevo al instante: ningún club se queda sin capitán, y el club que lo compra no lo hace capitán salvo que lo nombre.</p>
  <p>En tu plantilla, con el botón <b>🧢 Capitanía</b> (en pretemporada y con el mercado abierto) nombras capitán y vicecapitán. Nombrar sube la moral del elegido; quitarle la «C» a un capitán histórico la baja un poco. Los demás clubes eligen por media, antigüedad, partidos jugados y haber sido capitán antes, y lo anuncian en prensa. Un jugador cedido nunca puede ser capitán del club donde está cedido.</p>
- <p>En el partido, el capitán empuja al equipo. Si no juega (banquillo, lesión o sanción), el brazalete lo lleva el vicecapitán, y si tampoco está, el de más liderazgo del once; la crónica lo cuenta, también cuando el brazalete cambia por un cambio o una expulsión. El historial de cada jugador anota sus temporadas de capitán y vicecapitán por años.</p>`],
+ <p>En el partido, el capitán empuja al equipo. Si no juega (banquillo, lesión o sanción), el brazalete lo lleva el vicecapitán, y si tampoco está, el de más liderazgo del once; la crónica lo cuenta, también cuando el brazalete cambia por un cambio o una expulsión. El historial de cada jugador anota sus temporadas de capitán y vicecapitán por años.</p>
+ <p><b>Liderazgo:</b> media + <b>1,2 por temporada en el club</b> + <b>1 por cada 25 partidos</b> de carrera (máximo +4) + <b>3 si ya fue capitán</b> + <b>3 si era el capitán original</b> de ese club + <b>2 si es capitán ahora</b> + <b>1 por cada temporada siendo capitán</b> (suma temporada tras temporada <b>solo mientras tiene el cargo</b>; al quitárselo deja de sumar temporadas nuevas y conserva las ya sumadas; la actual cuenta una sola vez) + <b>1 si es vicecapitán ahora</b> + <b>0,5 por cada temporada siendo vicecapitán</b> (igual: solo suma mientras tiene el cargo y al quitárselo deja de sumar temporadas nuevas). La temporada actual cuenta <b>una sola vez</b>: si sigue de vice, suma el +1 actual y no también el +0,5; si esa misma temporada pasa a capitán, no suma además como temporada de vice. Ese liderazgo ordena candidatos y decide quién lleva el brazalete si faltan capitán y vice.</p>`],
  ['supertencicas','⚡ Supertécnicas',`<p>Cada jugador tiene su repertorio de <b>supertécnicas</b>, mínimo cuatro, separadas por tipo en su ficha: <b>Bloqueo</b> para defender, <b>Parada</b> para los porteros, <b>Regate</b> para superar rivales y <b>Tiro</b> para chutar. La marcada con ⭐ es su técnica principal, la que también se ve en su tarjeta.</p>
  <p>El partido normal sigue existiendo sin supertécnicas: regates, tiros, bloqueos y paradas normales se narran en la crónica. Las supertécnicas son el recurso especial para los <b>momentos grandes</b>: una ocasión clara, un derbi, el final apretado. Ahí el duelo se narra con suspense, técnica contra técnica: el regate contra el bloqueo del defensa, el tiro contra la parada del portero.</p>
  <p>Usar una supertécnica cuesta <b>puntos de técnica (PT)</b>, según su potencia, y los PT se recuperan poco a poco durante el partido. Cada jugador empieza con 100 PT: si gasta mucho al principio, al final puede quedarse sin energía para su mejor técnica. Por eso no siempre usan la misma: con energía de sobra y el partido caliente tienden a la más potente, y justos de PT eligen una más barata.</p>
@@ -30190,12 +30239,12 @@ function verCapitania(){
  if(G.fase!=='pre'&&!G.mercadoAbierto){aviso('La capitanía se cambia en pretemporada y con el mercado abierto.');return}
  const cap=jugadorPorId(G,e.capitan);
  const ef=capitanEfectivo(G,e);
- const lista=candidatosCapitania(e,null);
+ const lista=candidatosCapitania(e,null,G.temporada);
  modal(`<h2>🧢 Capitanía del ${esc(e.short)} ${btnAyuda('capitania')}</h2>
  <p class="mut">Un solo capitán por club, con su vicecapitán. ${cap&&cap.cedidoDe===e.id?'Tu capitán, <b>'+esc(cap.n)+'</b>, está cedido en el '+esc(G.equipos[cap.equipo].short)+': manda <b>'+esc(ef?ef.n:'—')+'</b> en funciones y al volver recuperará la «C», salvo que nombres a otro capitán ahora.':'Si nombras a otro capitán, el anterior pierde la «C» al instante.'} Un jugador cedido en tu equipo no puede ser capitán ni vicecapitán.</p>
  <div class="card">${lista.map(p=>`<div class="lista-fila" onclick="verJugador(${p.pid})"><img src="${p.face}">
   <div style="flex:1"><b>${p.d} ${esc(nombreLista(p))}</b>${p.cap?' <span class="pill">C</span>':''}${p.vice?' <span class="pill">Vice</span>':''}
-  <div class="mut">${p.l} · Media ${p.media} · Liderazgo ${liderazgo(p,e).toFixed(1).replace('.',',')}${fueCapitan(p)?' · ya fue capitán':''}</div></div>
+  <div class="mut">${p.l} · Media ${p.media} · Liderazgo ${liderazgo(p,e,G.temporada).toFixed(1).replace('.',',')}${fueCapitan(p)?' · ya fue capitán':''}</div></div>
   <button class="btn small ${e.capitan===p.pid?'sec':''}" onclick="event.stopPropagation();nombrarCapitanUI(${p.pid},'capitan')" ${e.capitan===p.pid?'disabled':''}>Capitán</button>
   <button class="btn small ${e.vicecapitan===p.pid?'sec':'sec'}" onclick="event.stopPropagation();nombrarCapitanUI(${p.pid},'vice')" ${e.vicecapitan===p.pid||e.capitan===p.pid?'disabled':''}>Vice</button>
  </div>`).join('')}</div>`);
@@ -36834,7 +36883,7 @@ function esCanteranoPropio(G,e,p){
 function gruposVestuario(G,e){
  const ps=(e.jugadores||[]).filter(p=>!p.esOculto);
  const porMedia=ps.slice().sort((a,b)=>b.media-a.media);
- const lideres=ps.slice().sort((a,b)=>liderazgo(b,e)-liderazgo(a,e)).slice(0,4);
+ const lideres=ps.slice().sort((a,b)=>liderazgo(b,e,G.temporada)-liderazgo(a,e,G.temporada)).slice(0,4);
  return {
   lideres:lideres,
   cracks:porMedia.filter(p=>p.media>=90||porMedia.slice(0,2).includes(p)),
@@ -38784,3 +38833,11 @@ AYUDA.push(
 Object.assign(AYUDA_EN,{
  renovacionCantera:['🌱 Automatic academy renewal','<p>An academy player aged <b>14 to 25</b> never leaves for free when his contract runs down: his card shows <b>Academy contract until</b> his season and, when renewal is due, <b>Will negotiate soon</b>. In January the <b>sporting director, the coach and his agency</b> agree a <b>2-year</b> extension on their own, with nothing for you to negotiate: the Home screen announces it in the press with a short <b>“Renewed for 2 years”</b>, with no important email.</p><p>The <b>youth wage</b> depends on his <b>overall and age</b>, shows on his card and is paid with the wages. <b>No signing bonus.</b> A <b>shark</b> agency gets him a higher youth wage, but it <b>never blocks</b> the renewal or forces a free exit.</p><p>Everything else stays the same: a son aged <b>14 to 17</b> still follows his <b>father for free</b> on a permanent transfer even if he has just renewed, unless he has an <b>academy pre-contract until 18</b>; on <b>loan no son moves</b>; from <b>19 to 25</b> another club can only take him by paying <b>compensation</b>, never under the Bosman ruling. On <b>promotion</b> to the first team he moves to a <b>normal contract</b>. It applies to your club and the other 19 alike.</p>']
 });
+
+
+/* Ayuda code70: capitanía y liderazgo, EN. */
+AYUDA_EN.capitania=['🧢 Captaincy',`<p>Each club has <b>one captain</b> and one <b>vice-captain</b>. The “C” is a club office, not a player label: if you sign another club captain, he loses the “C” on arrival (his history remembers he captained his club) and your captain stays yours.</p>
+ <p>If your captain goes out <b>on loan</b>, he is not captain at the loan club; at yours the vice-captain leads <b>in an acting role</b>, and the captain gets the “C” back on return. If he is <b>sold</b> (or his loan purchase option is exercised), your club picks a new captain at once: no club is left without one, and the buying club does not make him captain unless it appoints him.</p>
+ <p>In your squad, the <b>🧢 Captaincy</b> button (pre-season and open market) appoints captain and vice-captain. Appointment raises the chosen player morale; taking the “C” from a historic captain lowers it a little. Other clubs choose by overall, seniority, matches played and having captained before, and announce it in the press. A loaned player can never captain the club where he is on loan.</p>
+ <p>In a match, the captain pushes the team. If he does not play (bench, injury or ban), the vice-captain wears the armband; if he is also missing, the highest-leadership player in the eleven does. The commentary reports it, including armband changes after substitutions or sendings-off. Each player history records his captain and vice-captain seasons by year.</p>
+ <p><b>Leadership:</b> overall + <b>1.2 per season at the club</b> + <b>1 per 25 career matches</b> (maximum +4) + <b>3 if he has captained before</b> + <b>3 if he was that club original captain</b> + <b>2 if he is captain now</b> + <b>1 for each season as captain</b> (it adds season after season <b>only while he holds the role</b>; when the role is taken away it stops adding new seasons and keeps those already earned; the current season counts only once) + <b>1 if he is vice-captain now</b> + <b>0.5 for each season as vice-captain</b> (same rule: only while he holds the role, and it stops adding new seasons when the role is taken away). The current season counts <b>only once</b>: if he is still vice-captain, he gets the current +1 and not also the +0.5; if he becomes captain that same season, it does not also add as a vice-captain season. Leadership orders the candidates and decides who wears the armband if captain and vice-captain are missing.</p>`];

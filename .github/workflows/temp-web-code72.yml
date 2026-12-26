@@ -1,0 +1,42 @@
+name: temp-web-code72
+on:
+  push:
+    paths:
+      - '.github/workflows/temp-web-code72.yml'
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir web en docs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -fL -o /tmp/web-batuki.zip "https://github.com/MalakarvosDarkSong/inazumismo-batuki-league/releases/download/v0.6.0/web-batuki.zip"
+          rm -rf /tmp/web && mkdir -p /tmp/web
+          unzip -q /tmp/web-batuki.zip -d /tmp/web
+          find /tmp/web -maxdepth 2 | head -50
+          src=/tmp/web
+          if [ -f /tmp/web/docs/index.html ]; then src=/tmp/web/docs; fi
+          if [ ! -f "$src/index.html" ]; then
+            idx=$(find /tmp/web -maxdepth 3 -name index.html | head -1)
+            test -n "$idx"
+            src=$(dirname "$idx")
+          fi
+          test -f "$src/index.html"
+          if [ -d "$src/packs" ] && [ -f "$src/app.js" ]; then
+            rm -rf docs && mkdir -p docs
+          else
+            mkdir -p docs
+          fi
+          cp -a "$src"/. docs/
+          grep -R -m1 -E 'Versi.n 0.6.0|0.6.0' docs/index.html docs/app.js 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs
+          if git diff --cached --quiet; then echo "Sin cambios en docs"; else git commit -m "Actualización web 0.6.0" && git push; fi
+          asset_id=$(gh api repos/MalakarvosDarkSong/inazumismo-batuki-league/releases/tags/v0.6.0 --jq '.assets[] | select(.name=="web-batuki.zip") | .id')
+          if [ -n "$asset_id" ]; then gh api -X DELETE "repos/MalakarvosDarkSong/inazumismo-batuki-league/releases/assets/$asset_id"; fi

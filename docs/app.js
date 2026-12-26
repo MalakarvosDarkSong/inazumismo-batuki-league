@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.6.0 */
 const VERSION='0.6.0';
-const VERSION_CODE=71;
+const VERSION_CODE=72;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -22876,6 +22876,7 @@ function impuestosTemporada(G){
 
 function ventanaMercado(G){return G.temporada+'-'+(G.fase==='pre'||G.jornada<=19?'pre':'invierno')}
 function bloqueoMovimiento(G,p){
+ if(typeof bloqueoCasa072==='function'){const bc=bloqueoCasa072(G,p,{});if(bc)return bc}
  if(typeof precontratoCanteraActivo==='function'&&precontratoCanteraActivo(p))
   return L('📝 '+p.n+' tiene precontrato de cantera hasta los 18: no puede ser vendido, cedido ni arrastrado por la salida de su padre antes de cumplirlos.','📝 '+p.n+' has an academy pre-contract until 18: he cannot be sold, loaned or dragged away by his father’s exit before then.');
  if(typeof enCantera==='function'&&enCantera(G,p)&&p.edad<19)
@@ -24569,7 +24570,7 @@ function subirMedia(G,p,motivo){
  }
  // Sin techo de potencial (Manuel, fantasma 0.5.4): si gana un
  // premio, sube de media siempre. Solo frena la puerta 98/99 de arriba.
- p.media++;p.mediaMaxima=Math.max(p.mediaMaxima||0,p.media);p.subidas.push({temporada:G.temporada,jornada:G.jornada,motivo:motivo,media:p.media})
+ p.media++;p.mediaMaxima=Math.max(p.mediaMaxima||0,p.media);if(!p.subidas)p.subidas=[];p.subidas.push({temporada:G.temporada,jornada:G.jornada,motivo:motivo,media:p.media})
 }
 function procesarJornada(G,partidos){
  // partidos: array de P ya simulados de esta jornada
@@ -24880,6 +24881,7 @@ function ficharSub21(G,p,comprador,precio,opts){
  if(!origen||comprador.id===origen.id)return {ok:false,msg:L('Ya es de ese club.','He already belongs to that club.')};
  if(!enCantera(G,p))return {ok:false,msg:L('No está en la cantera de su club.','He is not in his club academy.')};
  if(p.edad<19)return {ok:false,msg:L('Intocable: con '+p.edad+' años nadie puede ficharle. Con 19 en Sub21 ya podrá ser fichado.','Untouchable: aged '+p.edad+', nobody can sign him. At 19 in the U21s he can be signed.')};
+ {const bc=bloqueoCasa072(G,p,{destino:comprador.id,pelear:true,tipo:'venta'});if(bc)return {ok:false,msg:bc}}
  if(!opts.sinMercado&&!G.mercadoAbierto)return {ok:false,msg:L('El mercado está cerrado.','The transfer window is closed.')};
  const coste=precio!=null?precio:compensacionSub21(p);
  if(comprador.presupuesto<coste)return {ok:false,msg:L('No hay presupuesto suficiente.','Not enough budget.')};
@@ -24924,7 +24926,7 @@ function resolverSub21Mayores(G){
    e.cantera=e.cantera.filter(x=>x.pid!==p.pid);
    const reales=e.jugadores.filter(x=>!x.esOculto).length;
    const nec=ocultosNecesarios(e.jugadores);
-   if(reales<topePlantilla(G)&&(p.media>=82||reales<20||nec[p.l]>0)){
+   if((reales<topePlantilla(G)||protegidoCasa072(G,p))&&(p.media>=82||reales<20||nec[p.l]>0||protegidoCasa072(G,p))){
     marcarRetiradoSub21(p);marcarRetiradoSub25(p);
     e.jugadores.push(p);p.equipo=e.id;p.d=dorsalLibre(e,p.dHab||p.d,p.pid);aplicarContratoNormalAscenso065(G,e,p);
     asegurarCapitania(G,e,{excluirPid:p.pid});
@@ -25640,6 +25642,7 @@ function moverHijosCanteraConPadre(G,padre,destino,origen){
  if(origen&&origen.id===destino.id)return [];
  const hijos=hijosDePadreObjetos(G,padre).filter(h=>
   h.edad>=14&&h.edad<=17&&enCantera(G,h)&&(!origen||h.equipo===origen.id)&&
+  !(typeof bloqueoCasa072==='function'&&bloqueoCasa072(G,h,{destino:destino.id}))&&
   !precontratoCanteraActivo(h,origen?origen.id:h.equipo));
  if(!hijos.length)return [];
  if(!destino.cantera)destino.cantera=[];
@@ -26529,6 +26532,7 @@ function puedeIntentarRuptura(G,comprador,h){
   'The family already turned this club down in this window: wait for the next window.')};
 }
 function intentarRupturaPrecontrato(G,comprador,h,oferta,opts){
+ {const bc=bloqueoCasa072(G,h,{destino:comprador&&comprador.id,pelear:true,tipo:'venta'});if(bc)return {ok:false,msg:bc}}
  opts=opts||{};oferta=oferta||{};
  if(!G||!comprador||!h)return {ok:false,msg:L('No se puede.','Not possible.')};
  if(!precontratoCanteraActivo(h)||h.edad<14||h.edad>17)
@@ -26821,6 +26825,7 @@ function intentarFichaje(G,p,comprador,oferta,cesion,opts){
   ?L('Intocable: con '+p.edad+' años nadie puede ficharle. Con 19 en Sub21 ya podrá ser fichado.','Untouchable: aged '+p.edad+', nobody can sign him. At 19 in the U21s he can be signed.')
   :L('Está en cantera (19-25): se ficha pagando su compensación desde su ficha, sin Ley Bosman.','He is in the academy (19-25): he is signed by paying his compensation from his card, with no Bosman ruling.')};
  const vendedor=G.equipos[p.equipo];
+ {const bc=bloqueoCasa072(G,p,{destino:comprador.id,pelear:true,tipo:cesion?'cesion':'venta'});if(bc)return {ok:false,msg:bc,casa:true}}
  if(!G.mercadoAbierto)return {ok:false,msg:'El mercado está cerrado.'};
  if(comprador.presupuesto<oferta)return {ok:false,msg:'No hay presupuesto suficiente.'};
  const errC=plantillaValida(comprador,p,null);if(errC)return {ok:false,msg:errC};
@@ -26887,7 +26892,7 @@ function abrirMercadoInvierno(G){
 }
 function generarOfertasIA(G){
  if(G.miEquipo<0)return;const e=G.equipos[G.miEquipo];
- const estrellas=e.jugadores.filter(p=>p.cedidoDe==null).slice().sort((a,b)=>b.st.pts-a.st.pts).slice(0,4);
+ const estrellas=e.jugadores.filter(p=>p.cedidoDe==null&&!bloqueoCasa072(G,p,{})).slice().sort((a,b)=>b.st.pts-a.st.pts).slice(0,4);
  for(const p of estrellas){
   if(rnd()<.55){const interesado=pick(G.equipos.filter(x=>x.id!==G.miEquipo&&x.presupuesto>valorJugador(p)*.8));
    if(interesado&&!G.ofertas.some(o=>o.pid===p.pid)){
@@ -26903,7 +26908,7 @@ function generarOfertasIA(G){
   }
  }
  // 0.5.1: ofertas por tus canteranos Sub21 de 19+ (compensación)
- (e.cantera||[]).filter(p=>p.edad>=19&&p.media>=84).forEach(p=>{
+ (e.cantera||[]).filter(p=>p.edad>=19&&p.media>=84&&!bloqueoCasa072(G,p,{})).forEach(p=>{
   if(rnd()<.4&&!G.ofertas.some(o=>o.pid===p.pid)){
    const interesado=pick(G.equipos.filter(x=>x.id!==G.miEquipo&&x.presupuesto>compensacionSub21(p)));
    if(interesado)G.ofertas.push({pid:p.pid,de:interesado.id,tipo:'sub21',
@@ -26914,7 +26919,7 @@ function generarOfertasIA(G){
  G.equipos.forEach(destino=>{
   if(destino.id===G.miEquipo)return;
   destino.jugadores.forEach(p=>{
-   if(p.cedidoDe===G.miEquipo&&p.cesion&&!p.cesion.opcion&&rnd()<.6&&!G.ofertas.some(o=>o.pid===p.pid&&o.tipo==='opcion')){
+   if(p.cedidoDe===G.miEquipo&&!p.casaDinastia&&p.cesion&&!p.cesion.opcion&&rnd()<.6&&!G.ofertas.some(o=>o.pid===p.pid&&o.tipo==='opcion')){
     const precio=Math.max(1,Math.round(valorJugador(p)*(1.02+rnd()*.3)));
     G.ofertas.push({pid:p.pid,de:destino.id,precio:precio,tipo:'opcion'});
     G.prensa.unshift('🤝 El '+destino.short+' quiere pactar una opción de compra por '+p.n+', tu cedido allí: ofrece '+precio+' M si la ejecuta al final de la cesión.');
@@ -26942,7 +26947,7 @@ function fichajesIA(G){
    return va-vb})[0];
   const candidatos=[];
   G.equipos.forEach(e=>{if(e.id!==comprador.id&&e.id!==G.miEquipo)
-   e.jugadores.forEach(p=>{if(p.l===lineaDebil&&!p.cap&&p.edad<=32&&!bloqueoMovimiento(G,p))candidatos.push(p)})});
+   e.jugadores.forEach(p=>{if(p.l===lineaDebil&&!p.cap&&p.edad<=32&&!bloqueoMovimiento(G,p)&&!bloqueoCasa072(G,p,{destino:comprador.id}))candidatos.push(p)})});
   if(!candidatos.length)continue;
   candidatos.sort((a,b)=>b.media-a.media);
   const p=pick(candidatos.slice(0,Math.min(14,candidatos.length)));
@@ -26964,7 +26969,7 @@ function fichajesIA(G){
   const candidatos=[];
   G.equipos.forEach(e=>{if(e.id!==G.miEquipo){const nucleo=nucleoSub25Ids(e);
    (e.cantera||[]).forEach(p=>{
-   if(p.edad>=19&&p.media>=83&&!(p.edad>=22&&nucleo.has(p.pid)&&p.media<88))candidatos.push(p)})}});
+   if(p.edad>=19&&p.media>=83&&!bloqueoCasa072(G,p,{})&&!(p.edad>=22&&nucleo.has(p.pid)&&p.media<88))candidatos.push(p)})}});
   if(!candidatos.length)break;
   const p=pick(candidatos);
   const compradores=G.equipos.filter(x=>x.id!==p.equipo&&x.id!==G.miEquipo&&
@@ -29397,6 +29402,7 @@ function buscarMercado(){
 }
 function aceptarOferta(i){
  const o=G.ofertas[i];const p=jugadorPorId(G,o.pid);const comprador=G.equipos[o.de];const e=G.equipos[G.miEquipo];
+ {const bc=bloqueoCasa072(G,p,{destino:o.de,pelear:true,tipo:'venta'});if(bc){aviso(bc);G.ofertas.splice(i,1);guardar();render();return}}
  if(o.tipo==='opcion'){
   if(!p||p.cedidoDe!==G.miEquipo||!p.cesion||p.cesion.opcion){aviso('Esa opción ya no se puede pactar.');G.ofertas.splice(i,1);guardar();render();return}
   p.cesion.opcion=o.precio;
@@ -30719,7 +30725,7 @@ function panelCeder(pid){
 }
 function cederDirecto(pid,destinoId,fee){
  const p=jugadorPorId(G,pid);const e=G.equipos[G.miEquipo];const destino=G.equipos[destinoId];
- const bloqueo=bloqueoMovimiento(G,p);if(bloqueo){aviso(bloqueo);return}
+ const bloqueo=bloqueoCasa072(G,p,{destino:destinoId,pelear:true,tipo:'cesion'})||bloqueoMovimiento(G,p);if(bloqueo){aviso(bloqueo);return}
  const err=plantillaValida(e,null,p)||plantillaValida(destino,p,null);
  if(err){aviso(err);return}
  const opcion=parseInt(($('cederOpcion')||{}).value)||null;
@@ -30732,7 +30738,7 @@ function cederDirecto(pid,destinoId,fee){
 }
 function venderDirecto(pid){
  const p=jugadorPorId(G,pid);const e=G.equipos[G.miEquipo];
- const bloqueo=bloqueoMovimiento(G,p);if(bloqueo){aviso(bloqueo);return}
+ const bloqueo=bloqueoCasa072(G,p,{pelear:true,tipo:'venta'})||bloqueoMovimiento(G,p);if(bloqueo){aviso(bloqueo);return}
  const err=plantillaValida(e,null,p);if(err){aviso(err);return}
  const interesados=G.equipos.filter(x=>x.id!==G.miEquipo&&x.presupuesto>=valorJugador(p)&&!plantillaValida(x,p,null));
  if(!interesados.length){aviso('Nadie puede pagar ahora mismo por '+p.n+' o no tienen sitio en su plantilla (máximo '+topePlantilla(G)+').');return}
@@ -33757,6 +33763,8 @@ function probNacimientoRegen(p){
 /* Club del padre en ese momento: donde juega, donde ejerce de
    staff/presidente, o su último club si no tiene. */
 function clubDelPadre(G,padre){
+ if(padre&&padre.casaDinastia&&typeof registroCasa064==='function'){
+  const reg=registroCasa064(G,padre);if(reg&&G.equipos[reg.club])return G.equipos[reg.club];}
  // One-club man retirado: sus hijos directos nacen/entran en la
  // cantera de su club de siempre, trabaje donde trabaje ahora.
  if(padre&&(padre.retirado||padre.fallecido)&&typeof infoOneClub==='function'){
@@ -34075,6 +34083,7 @@ function puedePrecontrato(G,p,dest){
  if(p.retirado||p.fallecido)return L('Está retirado.','He is retired.');
  if(p.agenteLibre)return L('Ya es agente libre: fíchale gratis desde su ficha.','He is already a free agent: sign him for free from his card.');
  if(p.equipo===dest.id)return L('Ya es de tu equipo: renueva su contrato.','He is already your player: renew his contract.');
+ {const bc=bloqueoCasa072(G,p,{destino:dest.id,pelear:true,tipo:'bosman'});if(bc)return bc}
  if(p.esOculto)return L('El Oculto es un NPC temporal de media 75: no firma precontratos.','The Hidden One is a temporary 75-overall NPC: he signs no pre-contracts.');
  if(precontratoCanteraActivo(p))return L('📝 Tiene precontrato de cantera hasta los 18: no puede firmar Ley Bosman con otro club.','📝 He has an academy pre-contract until 18: he cannot sign a Bosman deal elsewhere.');
  if(p.cedidoDe!=null)return L('Está cedido: su contrato es de su club dueño y no puede firmar precontrato.','He is on loan: his contract belongs to his owner club and he cannot sign a pre-contract.');
@@ -34231,6 +34240,7 @@ function ultimoClubDe(G,p){
  return null;
 }
 function liberarJugador(G,p){
+ if(typeof protegidoCasa072==='function'&&protegidoCasa072(G,p)){renovarCasa072(G,p,true);return p}
  if(precontratoCanteraActivo(p))return p; // blindado hasta los 18: no queda libre antes
  const origen=G.equipos[p.equipo];
  const dueno=p.cedidoDe!=null?G.equipos[p.cedidoDe]:origen;
@@ -34258,6 +34268,7 @@ function liberarJugador(G,p){
  return p;
 }
 function negociarAgenteLibre(G,dest,p,oferta,ronda){
+ if(p&&dest){const bc=bloqueoCasa072(G,p,{destino:dest.id,pelear:true,tipo:'venta'});if(bc)return {ok:false,bloqueado:true,msg:bc}}
  if(!p||!p.agenteLibre)return {ok:false,bloqueado:true,msg:L('No es agente libre.','He is not a free agent.')};
  if(dest.jugadores.filter(x=>!x.esOculto).length>=topePlantilla(G))return {ok:false,bloqueado:true,msg:L('Tu plantilla está llena ('+topePlantilla(G)+'): vende o cede a alguien antes.','Your squad is full ('+topePlantilla(G)+'): sell or loan someone first.')};
  ronda=ronda||1;
@@ -38574,7 +38585,7 @@ function crearFundadorDinastia060(G,borrador){
   padreNombre:null,padrePid:null,regen:true,esRegen:false,esOculto:false,
   tecnicasPropias:tecnicas,tecnicaFundadora:Object.assign({},tecnicas[0]),
   face:'caras-dinastia/fundador.webp',fundadorLinea:linea,cadena:[],tecUsos:{},
-  comp:compVacias(),compHist:compVacias(),mes:statsVacias(),st:statsVacias(),
+  comp:compVacias(),compHist:compVacias(),mes:statsVacias(),st:statsVacias(),subidas:[],
   totw:0,totm:0,totwSub21:0,totwSub25:0,mitadSub21:0,mitadSub25:0,
   sub21St:statsVacias(),sub25St:statsVacias(),agenciaId:null,adaptacion:100,
   dinastiaCreada:true,casaDinastia:reg.id,esFundadorCasa:true,rasgoFamiliar:'eclipse'};
@@ -38688,6 +38699,164 @@ function sucesionAgenciaCasa064(G,reg,ag){
    '🕴️ '+ag.nombre+' is paused: there is no adult heir to run it yet.',8);
  }
 }
+
+/* ===== code72: la fundadora vela por el one-club de la casa =====
+   Miembro de la dinastía creada en el club de la casa: la agencia
+   de la fundadora rechaza cesiones, ventas, clausulazo, Bosman y
+   ofertas. Solo un disgusto grave y prolongado sin minutos abre
+   la puerta, y antes la fundadora pelea minutos/contrato/promesa.
+   Renueva pronto en último año y, si uno ya salió, busca retorno. */
+function enClubCasa072(G,p,reg){
+ if(!G||!p||!reg)return false;
+ const club=G.equipos[reg.club];if(!club)return false;
+ return club.jugadores.some(x=>x.pid===p.pid)||(club.cantera||[]).some(x=>x.pid===p.pid);
+}
+function protegidoCasa072(G,p){
+ if(!G||!p||!p.casaDinastia||p.esFundadoraCasa||p.retirado||p.fallecido||p.esOculto)return false;
+ const reg=registroCasa064(G,p);if(!reg)return false;
+ return enClubCasa072(G,p,reg);
+}
+function disgustoGraveCasa072(G,p){
+ if(!p||p.edad<20||(p.moral==null?60:p.moral)>30)return false;
+ const pj=p.st?p.st.pj||0:0,min=p.st?p.st.min||0:0;
+ const ult=(p.hist||[]).slice(-1)[0];
+ const pjUlt=ult&&ult.comp?['liga','copa','supercopa'].reduce((a,k)=>a+((ult.comp[k]&&ult.comp[k].pj)||0),0):null;
+ return (pj<=5||min<600)&&(pjUlt==null||pjUlt<=8);
+}
+function salidaPermitidaCasa072(G,p){
+ const g=p&&p.casaGuardian;
+ return !!(g&&g.peleas>=1&&g.ultimaPeleaTemporada!=null
+  &&g.ultimaPeleaTemporada<G.temporada&&disgustoGraveCasa072(G,p));
+}
+function pelearCasa072(G,p,reg){
+ if(!disgustoGraveCasa072(G,p)||salidaPermitidaCasa072(G,p))return false;
+ if(!p.casaGuardian)p.casaGuardian={peleas:0,ultimaPeleaTemporada:null};
+ if(p.casaGuardian.ultimaPeleaTemporada===G.temporada)return false;
+ p.casaGuardian.peleas++;p.casaGuardian.ultimaPeleaTemporada=G.temporada;
+ p.moral=clamp((p.moral==null?60:p.moral)+12,5,100);
+ if(!p.contratoDetalle)p.contratoDetalle={};
+ p.contratoDetalle.rolPrometido=p.media>=88?'estrella':'titular';
+ const club=G.equipos[reg.club];
+ prensa026(G,'👑 La fundadora pelea por '+nombreCompleto(p)+' en el '+club.short
+  +': minutos, contrato justo y promesa de rol antes de pensar en salir. Su camino es ser one-club man de la casa.',
+  '👑 The foundress fights for '+nombreCompleto(p)+' at '+club.short
+  +': minutes, a fair contract and a promised role before any exit is considered. His path is to be a one-club man of the house.');
+ return true;
+}
+function bloqueoCasa072(G,p,opts){
+ opts=opts||{};
+ if(!G||!p||!p.casaDinastia||p.esFundadoraCasa||p.retirado||p.fallecido||p.esOculto)return null;
+ const reg=registroCasa064(G,p);if(!reg)return null;
+ if(opts.destino!=null&&opts.destino===reg.club)return null;
+ const enCasa=enClubCasa072(G,p,reg);
+ if(!enCasa&&opts.destino==null)return null;
+ if(salidaPermitidaCasa072(G,p))return null;
+ if(opts.pelear)pelearCasa072(G,p,reg);
+ const club=G.equipos[reg.club];
+ const que=opts.tipo==='cesion'?'la cesión':opts.tipo==='bosman'?'la Ley Bosman':'la venta';
+ const queEn=opts.tipo==='cesion'?'the loan':opts.tipo==='bosman'?'the Bosman move':'the sale';
+ return L('👑 La fundadora rechaza '+que+' de '+nombreCompleto(p)
+  +': es de la Casa '+reg.apellido+' y su camino es ser one-club man del '+club.short
+  +'. Solo saldría con un disgusto grave y prolongado sin minutos, y antes ella pelea minutos, contrato justo y promesa de rol.',
+  '👑 The foundress rejects '+queEn+' of '+nombreCompleto(p)
+  +': he belongs to House '+reg.apellido+' and his path is to be a one-club man of '+club.short
+  +'. He would only leave after serious, prolonged unhappiness without minutes, and she fights for minutes, a fair contract and a promised role first.');
+}
+function renovarCasa072(G,p,forzar){
+ const reg=registroCasa064(G,p);if(!reg||!protegidoCasa072(G,p))return false;
+ const club=G.equipos[reg.club];
+ if(enCantera(G,p)||p.edad>=34)return false;
+ if(!forzar&&(p.contrato==null||p.contrato>1))return false;
+ if(p.preacuerdo!=null&&p.preacuerdo!==reg.club){
+  p.preacuerdo=null;p.preacuerdoContrato=null;
+ }
+ const deseado=(typeof sueldoDeseadoJugador==='function')?sueldoDeseadoJugador(p):salarioJugador(p);
+ const oferta={anos:4,sueldo:Math.round(Math.max(salarioJugador(p),deseado)*1000)/1000,
+  clausula:Math.max(clausulaDe(p),Math.round(valorJugador(p)*3)),
+  prima:Math.round(deseado*6*10)/10,bonus:Math.round(deseado*.8*1000)/1000,
+  rol:p.media>=88?'estrella':'titular'};
+ const ok=aplicarContrato(G,club,p,oferta,false);
+ if(ok){
+  p.casaRenovadoEn=G.temporada;
+  const clave='renueva'+p.pid+'-'+G.temporada;
+  if(!reg.avisos[clave]){reg.avisos[clave]=1;
+   prensa026(G,'👑 '+nombreCompleto(p)+' renueva con el '+club.short
+    +', el club de su casa: la fundadora cerró pronto un contrato justo, sin Bosman, camino de one-club man.',
+    '👑 '+nombreCompleto(p)+' renews with '+club.short
+    +', his house club: the foundress closed a fair contract early, with no Bosman move, on the road to one-club man.');}
+ }
+ return ok;
+}
+function retornoCasa072(G,p,reg){
+ const club=G.equipos[reg.club];
+ if(!club||p.retirado||p.fallecido||p.esFundadoraCasa||enClubCasa072(G,p,reg))return false;
+ // cantera ajena: vuelve a la cantera de la casa
+ const origenCantera=G.equipos.find(e=>(e.cantera||[]).some(x=>x.pid===p.pid));
+ if(origenCantera){
+  origenCantera.cantera=origenCantera.cantera.filter(x=>x.pid!==p.pid);
+  hacerHuecoCantera(G,club,1);club.cantera.push(p);
+  p.equipo=reg.club;p.ultimoClub=reg.club;p.cedidoDe=null;p.cesion=null;
+  asegurarContratoCantera065(G,p,club);
+  prensa026(G,'👑 '+nombreCompleto(p)+' vuelve a la cantera del '+club.short+', el club de su casa.',
+   '👑 '+nombreCompleto(p)+' returns to the '+club.short+' academy, his house club.');
+  return true;
+ }
+ if(p.agenteLibre){
+  if(p.edad<18){
+   G.agentesLibres=(G.agentesLibres||[]).filter(x=>x.pid!==p.pid);
+   hacerHuecoCantera(G,club,1);club.cantera.push(p);
+   p.agenteLibre=false;p.equipo=reg.club;p.ultimoClub=reg.club;
+   asegurarContratoCantera065(G,p,club);
+   prensa026(G,'👑 '+nombreCompleto(p)+' vuelve a la cantera del '+club.short+', el club de su casa.',
+    '👑 '+nombreCompleto(p)+' returns to the '+club.short+' academy, his house club.');
+   return true;
+  }
+  return false; // primer equipo libre: lo reúne cicloCasa064
+ }
+ const origen=G.equipos[p.equipo];if(!origen)return false;
+ if(p.cedidoDe===reg.club){
+  if(p.cesion&&p.cesion.opcion){
+   p.cesion.opcion=null;
+   const clave='sinOpcion'+p.pid+'-'+G.temporada;
+   if(!reg.avisos[clave]){reg.avisos[clave]=1;
+    prensa026(G,'👑 La fundadora anula la opción de compra sobre '+nombreCompleto(p)
+     +': cedido fuera, sí; vendido, no. Volverá al '+club.short+'.',
+     '👑 The foundress cancels the purchase option on '+nombreCompleto(p)
+     +': on loan away, yes; sold, no. He will return to '+club.short+'.');}
+  }
+  return false;
+ }
+ // Bosman de retorno en último año
+ if(p.contrato!=null&&p.contrato<=1&&p.cedidoDe==null&&p.preacuerdo==null
+   &&(G.jornada>=20||G.fase==='pre')){
+  const deseado=sueldoDeseadoJugador(p);
+  p.preacuerdo=reg.club;
+  p.preacuerdoContrato={anos:4,sueldo:Math.round(deseado*1000)/1000,
+   clausula:Math.max(3,Math.round(valorJugador(p)*3)),
+   prima:Math.round(deseado*8*10)/10,bonus:Math.round(deseado*.8*1000)/1000,
+   rol:p.media>=88?'estrella':'titular',primaPagada:0};
+  prensa026(G,'👑 La fundadora firma el retorno de '+nombreCompleto(p)
+   +' al '+club.short+' por Ley Bosman: llegará libre en verano, a casa.',
+   '👑 The foundress signs '+nombreCompleto(p)+' back to '+club.short
+   +' under the Bosman ruling: he will arrive for free in summer, home.');
+  return true;
+ }
+ // clausulazo de retorno si la casa puede pagarlo en mercado
+ const clausula=clausulaDe(p);
+ if(G.mercadoAbierto&&p.cedidoDe==null&&club.presupuesto>=clausula
+   &&club.jugadores.filter(x=>!x.esOculto).length<topePlantilla(G)
+   &&!plantillaValida(club,p,null)&&!plantillaValida(origen,null,p)){
+  ingreso(G,club,'fichajes',-clausula);ingreso(G,origen,'ventas',clausula);
+  moverJugador(G,p,club,clausula,false,{});
+  renovarCasa072(G,p,true);
+  prensa026(G,'👑 La fundadora trae de vuelta a '+nombreCompleto(p)+' al '+club.short
+   +' pagando su cláusula de '+clausula+' M: a casa, camino de one-club man.',
+   '👑 The foundress brings '+nombreCompleto(p)+' back to '+club.short
+   +' by paying his '+clausula+' M clause: home, on the road to one-club man.');
+  return true;
+ }
+ return false;
+}
 function cicloCasa064(G){
  (G.dinastiasCreadas||[]).forEach(reg=>{
   const fundadora=jugadorPorId(G,reg.fundadoraPid);
@@ -38729,8 +38898,19 @@ function cicloCasa064(G){
   miembros.forEach(p=>{
    if(p.retirado||p.fallecido||p.esFundadoraCasa)return;
    p.moral=clamp((p.moral||60)+(p.equipo===reg.club?6:2),5,100);
-   if(p.equipo===reg.club&&p.contrato!=null&&p.contrato<=1&&p.edad<34)
-    p.contrato=3;
+   if(enClubCasa072(G,p,reg)&&enCantera(G,p)&&p.edad>=14&&p.edad<=15
+      &&!precontratoCanteraActivo(p,reg.club)){
+    const rf=firmarPrecontratoCantera(G,club,p,{},{gratis:true});
+    if(rf.ok){p.precontratoCantera.plan='sub21';p.precontratoCantera.cumplido=true;
+     const clave='preCasa'+p.pid;
+     if(!reg.avisos[clave]){reg.avisos[clave]=1;
+      prensa026(G,'👑 La fundadora blinda a '+nombreCompleto(p)+' en la cantera del '
+       +club.short+' con precontrato de la casa hasta los 18.',
+       '👑 The foundress locks down '+nombreCompleto(p)+' in the '+club.short
+       +' academy with a house pre-contract until 18.');}}
+   }
+   if(enClubCasa072(G,p,reg)&&!enCantera(G,p))renovarCasa072(G,p,false);
+   retornoCasa072(G,p,reg);
    if(p.cedidoDe===reg.club&&p.equipo!==reg.club){
     const clave='cedido'+p.pid+'-'+G.temporada;
     if(!reg.avisos[clave]){reg.avisos[clave]=1;

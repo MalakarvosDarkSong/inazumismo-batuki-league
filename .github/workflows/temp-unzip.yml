@@ -1,0 +1,44 @@
+name: temp-unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerar docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download temp-web-070 --pattern web-batuki.zip --dir /tmp/web
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          z = zipfile.ZipFile('/tmp/web/web-batuki.zip')
+          names = z.namelist()
+          print(names[:30])
+          entries = []
+          for n in names:
+              p = n.replace(chr(92), '/')
+              i = p.find('docs/')
+              if i >= 0 and (i == 0 or p[i-1] == '/'):
+                  entries.append((n, p[i:]))
+          assert entries, 'sin docs en el zip'
+          shutil.rmtree('docs', ignore_errors=True)
+          for src, dst in entries:
+              if dst.endswith('/'):
+                  continue
+              out = pathlib.Path(dst)
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(z.read(src))
+          print('archivos docs:', len(entries))
+          PY
+          test -f docs/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/temp-unzip.yml
+          git add -A docs .github/workflows/temp-unzip.yml
+          git status --short | head -50
+          git commit -m "Web 0.7.0"
+          git push
+          gh release delete temp-web-070 --yes --cleanup-tag || true

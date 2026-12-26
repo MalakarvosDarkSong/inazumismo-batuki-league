@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.6.0 */
 const VERSION='0.6.0';
-const VERSION_CODE=72;
+const VERSION_CODE=73;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -23621,6 +23621,7 @@ function asegurarDatos(G){
  migrar068(G); // code68: historial/movimientos/periódico solo 3 temporadas
  migrar069(G); // code69: leyenda de club dura, recalculada
  migrar071(G); // code71: núcleo Sub25 protegido y recuperado
+ migrar073(G); // code73: trabajadores agencia casa solo familia o absorbidos
  asegurarTopeCantera(G); // 0.6.0: cantera máximo 120
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
@@ -29868,7 +29869,7 @@ const AYUDA=[
  <p>Media inicial <b>entre 78 los malos y 84 los muy buenos</b>, y el <b>5% de cada camada nace crack sí o sí, entre 87 y 90</b> (si salen 100 regens, 5 cracks), <b>sin techo de potencial</b>: si gana premios, sube de media siempre; solo frena la puerta del platino (<b>98</b> con 3 TOTW estando en 97 y <b>99</b> con 5 TOTW estando en 98). El brillo dorado ✨ marca a quien puede igualar o superar a su padre: un regen de <b>95+</b> puede existir, pero es un salto generacional, no lo normal. Si sostiene una media alta, su base se consolida y sube, dorsal del padre si está libre y personalidad propia. La prensa le compara con su padre; sus estadísticas son separadas.</p>`],
  ['sub21','🌱 Liga Sub21, Sub25 y Golden Boy',`<p>Los 20 equipos tienen su espejo Sub21 —<b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>…— y cada jornada juegan su <b>liga, solo liga</b>: sin copa ni supercopa Sub21. Juegan los canteranos de <b>14 a 21 años</b> que no han subido al primer equipo; si a un Sub21 le falta una línea, la cubre <b>El Oculto de 75</b>, que se va solo cuando hay canteranos suficientes. La cantera tiene <b>máximo 120 canteranos</b>: si se llena, hace sitio el excedente más flojo de 19 o más, que queda agente libre; el <b>núcleo Sub25</b> de 22 a 25 años está protegido para que la Liga Sub25 se juegue con gente de verdad. Tu <b>entrenador Sub21</b> da un boost a tus canteranos según sus estrellas.</p><p>En <b>Liga → Liga Sub21</b> ves la clasificación, la jornada, los goleadores y los rankings Sub21, y en <b>Rankings e Historial → Estadísticas → 🌱 Sub21 · siempre</b> tienes goles, asistencias, paradas y porterías a cero Sub21 de toda la historia de tu partida, <b>sin contar para el Global histórico</b>: el rey del Sub21 lo sigue siendo por siglos. Quien sale del Sub21 lleva su marca de <b>retirado de Sub21</b>. No se guarda historial de partidos Sub21. El palmarés Sub21 de cada club cuenta <b>solo ligas ganadas</b>.</p><p><b>Media a la mitad:</b> cada jornada hay <b>TOTW Sub21</b> y <b>cada dos TOTW sube 1 de media</b>. El medio punto se ve en su ficha y se guarda entre temporadas. En la gala solo hay <b>cinco premios Sub21</b> —<b>Golden Boy</b> (el mejor Sub21, sin porteros), mejor portero Sub21, mejor goleador, mejor asistidor y mejor defensa Sub21— y dan <b>+1 entero de media</b>. Quien sube a los <b>16</b> al primer equipo sigue ganando <b>premios enteros</b> arriba: justo para los dos caminos.</p><p><b>Fichajes:</b> de <b>14 a 18 años son intocables</b>, nadie puede ficharles. Con <b>19 años en Sub21</b> ya pueden ser fichados por otro club pagando <b>compensación</b> (en Mercado → Sub21 fichables, o desde su ficha). Al cumplir <b>22</b> pasa a la <b>Liga Sub25</b> si no ha subido, y a los <b>26</b> se acaba la cantera: o <b>sube al primer equipo</b> de su club, o lo <b>ficha otro club</b> para su primer equipo, o queda <b>agente libre</b>. En <b>cesión</b> no se mueve ningún hijo: la cantera se queda en el <b>club dueño</b>. En <b>fichaje definitivo</b> solo siguen al padre los hijos de cantera de <b>14, 15, 16 o 17 años</b>; desde los <b>18</b> se quedan, y quien ya está en el primer equipo tampoco se mueve. Quien tenga <b>📝 precontrato de cantera</b> se queda hasta los 18 aunque su padre se vaya.</p><p><b>🌿 Liga Sub25:</b> se juega <b>cada jornada, a la vez que el primer equipo</b>. Al cumplir 22 no se acaba la cantera. Quien no ha subido al primer equipo pasa a la <b>Liga Sub25 (22 a 25 años)</b>, con sus 20 equipos espejo, clasificación, goleadores y rankings en <b>Premios → Liga Sub25</b> y en <b>Rankings → 🌿 Sub25 · siempre</b>, sin contar para el Global histórico. Cada dos <b>TOTW Sub25</b>, +1 de media, y en la gala hay cinco premios como los del Sub21 pero sin Golden Boy: <b>mejor jugador Sub25, mejor portero, goleador, asistidor y defensa Sub25</b>, también +1 entero. El palmarés Sub25 cuenta solo ligas y quien sale lleva su marca de <b>retirado de Sub25</b>. A los 26 sí: primer equipo, fichado por otro club o agente libre. La cantera tiene <b>120 plazas</b> para que convivan Sub21 y Sub25.</p>`],
  ['precontratoCantera','📝 Precontrato de cantera',`<p>¿Tienes un juvenil de <b>15 años y 93 de media</b> y su padre se retira y se va de médico a otro club? Sin protección, el chico <b>le seguiría</b> a la cantera del nuevo club. Para eso está el <b>precontrato de cantera</b>: un acuerdo vinculante entre club, chico y padre para que el chico <b>se quede en tu cantera hasta los 18</b> pase lo que pase con su padre.</p><p><b>Solo se firma con 14 o 15 años</b>, en la cantera del propio club, desde su ficha o desde Plantilla → Canteranos. A los <b>16 se cierra la ventana</b>. Si firma, lleva la insignia <b>📝 Precontrato hasta los 18</b> y <b>no sigue al padre</b> aunque este sea vendido, se vaya por Ley Bosman, ejecuten su opción de compra, se retire y entre de staff, presidente o médico en otro club, o fallezca. Sin cláusula de salida para el nuevo club del padre. Tampoco sale por el <b>tope de cantera</b> ni puede ser vendido, cedido o firmar Bosman antes de los 18. Al cumplir <b>18</b> vuelven las normas normales: con 19 ya puede ser fichado pagando compensación, como cualquier canterano. Si ya subió al primer equipo, el precontrato sigue protegiéndole hasta los 18 sin romper su contrato.</p><p><b>El padre decide</b> según su <b>vínculo con el club</b> —<b>Muy unido, Unido, Neutral, Distante o Enfadado</b>, visible con sus motivos en la ficha del chico y del padre—. Suman temporadas y partidos en el club, títulos, capitanía, ser leyenda, haber ejercido de staff, moral alta y tener hijos en esta cantera; restan jugar poco, enfado contractual, haber salido vendido o libre, cesiones repetidas, Bosman ya firmado o que otro hijo ya se fuera. Un padre que ha jugado años en el club es más permisivo; uno enfadado puede rechazar aunque haya mucho dinero.</p><p><b>Negociación con tres palancas:</b> <b>prima familiar</b> al firmar según edad y media (un crack de 15 años cuesta varios millones: caro, pero no precio de estrella adulta), <b>sueldo juvenil desde los 16</b> según su media, que se paga cada jornada con los sueldos y se anota en Finanzas, y <b>plan deportivo</b>: crecer en el Sub21, minutos Sub21 garantizados o subir al primer equipo a los 16 si mantiene el nivel. La familia contraoferta con motivos claros. Si prometes <b>subirlo a los 16</b> y no lo cumples en esa temporada —o prometes minutos y apenas juega—, el padre <b>puede romper el precontrato</b>: el chico deja de estar blindado y, si tiene 16 o 17 años, vuelven las normas normales de seguir al padre. No prometas lo imposible: el juego te avisa si la plantilla está llena o su media aún no da.</p><p>Cada <b>hermano se negocia por separado</b>; firmar a uno mejora el vínculo del padre para el siguiente. Si rechaza, no puedes insistir cada semana: espera al <b>siguiente mercado</b> o a que mejore su vínculo. No hay límite artificial de precontratos: limitan el coste y el consentimiento. La <b>Central</b> te avisa de los chicos de 14-15 sin blindar cuyo padre está en riesgo —último año de contrato, edad de retiro, Bosman, oferta— y los cracks reciben además correo. La <b>IA hace lo mismo</b> con sus canteranos valiosos: si compras a un padre de otro club, su hijo blindado <b>no viene contigo</b>, y al comprar o vender a un padre el aviso distingue quién sigue, quién se queda por precontrato, quién por tener 18 o más y quién ya está en el primer equipo.</p><p><b>Ruptura negociada:</b> en mercado, un rival puede intentar llevarse a un chico blindado de <b>14 a 17 años</b> desde su ficha pagando a su club <b>el doble de todo lo gastado en él</b> —prima familiar y sueldos juveniles ya pagados; si gastó 14,4 M, la compensación es 28,8 M— más un <b>pago negociado a la familia</b> y la comisión de su agencia. La <b>cuenta completa se ve antes</b> de intentar. No todos aceptan: pesan el vínculo del padre, la personalidad del chico, su agencia, si el comprador es rival directo y si su club cumplió el plan; si el <b>plan se incumplió</b>, la compensación baja a lo gastado, y si el precontrato era <b>gratis o casi</b> hay un mínimo según edad y media. Si sale, va a la cantera compradora con precontrato nuevo hasta los 18 o sin él, según se negocie; <b>su padre no se mueve</b> y cada hermano va por separado. Si la familia rechaza, ese club espera al <b>siguiente mercado</b>. La IA también puede intentarlo contra ti: te avisa por correo y en Mercado puedes <b>aceptar la compensación, contraofertar, mejorar su plan o rechazar</b>.</p>`],
- ['agencias','🕴️ Agencias de representación',`<p>En <b>Más → Agencias</b> ves las agencias de la liga: reputación, estilo, fundador, quién la lleva ahora, agentes que trabajan en ella, clientes por club, canteranos representados y últimos movimientos. Puedes filtrar clientes por club, edad, media, posición o <b>sin agencia</b>.</p><p>Hay seis estilos: <b>leal</b> (renueva y frena salidas), <b>familiar</b> (dinastías, hermanos y precontratos), <b>tiburón</b> (prima, sueldo y Bosman), <b>mercenaria</b> (dinero y minutos, poca paciencia), <b>cantera</b> (minutos para los jóvenes) y <b>rebelde</b> (anti-directiva). Un rebelde <b>nunca</b> trabaja ni firma con una agencia leal.</p><p>La ficha de cada jugador dice <b>«Representado por…»</b> y enlaza a su agencia. Antes de firmar ves su efecto y la <b>comisión</b> que cobra. La relación agencia-club puede ser buena, neutra o mala según cómo trates a sus clientes.</p><p>Al retirarse, algunos exjugadores <b>entran en una agencia o fundan la suya</b> según su personalidad y carrera. Nadie es agente y staff o presidente a la vez. En <b>Retirados</b> puedes buscar agentes por escrito.</p>`],
+ ['agencias','🕴️ Agencias de representación',`<p>En <b>Más → Agencias</b> ves las agencias de la liga: reputación, estilo, fundador, quién la lleva ahora, agentes que trabajan en ella, clientes por club, canteranos representados y últimos movimientos. Puedes filtrar clientes por club, edad, media, posición o <b>sin agencia</b>.</p><p>Hay seis estilos: <b>leal</b> (renueva y frena salidas), <b>familiar</b> (dinastías, hermanos y precontratos), <b>tiburón</b> (prima, sueldo y Bosman), <b>mercenaria</b> (dinero y minutos, poca paciencia), <b>cantera</b> (minutos para los jóvenes) y <b>rebelde</b> (anti-directiva). Un rebelde <b>nunca</b> trabaja ni firma con una agencia leal. En la agencia de una casa solo trabaja <b>familia o agentes de una agencia absorbida</b> por ella, y los herederos retirados trabajan en la suya.</p><p>La ficha de cada jugador dice <b>«Representado por…»</b> y enlaza a su agencia. Antes de firmar ves su efecto y la <b>comisión</b> que cobra. La relación agencia-club puede ser buena, neutra o mala según cómo trates a sus clientes.</p><p>Al retirarse, algunos exjugadores <b>entran en una agencia o fundan la suya</b> según su personalidad y carrera. Nadie es agente y staff o presidente a la vez. En <b>Retirados</b> puedes buscar agentes por escrito.</p>`],
  ['directiva','🏛️ Directiva viva',`<p>Cada club tiene presidente y directiva con <b>objetivo de temporada</b>, <b>confianza</b> y <b>paciencia</b> visibles en Central y en la página del club. La confianza se mueve con resultados y con cumplir o no el objetivo.</p><p>En <b>Reunión con la directiva</b> puedes pedir dinero, pedir tiempo una vez por temporada, prometer un título o prometer ascender a un canterano. Prometer sube la confianza y puede liberar dinero, pero <b>incumplir duele</b>: cae la confianza y la paciencia, puede haber recorte de presupuesto y veto a fichajes caros.</p><p>Si la confianza se hunde, llega un <b>ultimátum con avisos</b>: veto a fichajes grandes hasta recuperar confianza. No hay despido injusto sin avisos. La IA vive lo mismo en los otros 19 clubes y en modo observador.</p>`],
  ['cesionesMinutos','🔁 Cesiones con minutos',`<p>Al ceder o pedir cedido puedes pactar <b>minutos</b>: sin pacto, 600, 1000, 1400 o 1800. El pacto se ve en la ficha del jugador con lo que lleva jugado y si va en camino.</p><p>Si en <b>invierno</b> (jornadas 20-24) va muy por debajo de lo pactado, el club dueño puede <b>recuperarlo</b> desde su ficha. Su agencia y las directivas reaccionan según se cumpla o se rompa el pacto. La IA también pacta minutos en sus cesiones.</p>`],
  ['contratos','🤝 Contratos y negociación',`<p>Todos cobran un <b>sueldo real desde el inicio</b>, también el presidente. En la ficha de cada jugador ves edad, personalidad, agente, años de contrato, sueldo, <b>cláusula</b>, bonus por premio y rol prometido. La <b>masa salarial</b> real se paga cada jornada y se ve en Plantilla y Finanzas.</p>
@@ -29955,7 +29956,7 @@ const AYUDA_EN={
  <p><b>Family face:</b> every lineage has <b>12 faces</b>: 6 boy and 6 girl (longer hair), from generation 2 to 7; after that the cycle is shuffled into a different order so the same sequence does not repeat. <b>Siblings never share a face</b>. No sticker on top: the face is their own.</p><p><b>His line</b> is drawn with the family tendency. By the father's line, the probabilities (DEL/MED/DEF/POR) are: father <b>DEL</b> 70/15/10/5; father <b>MED</b> 15/70/10/5; father <b>DEF</b> 10/15/70/5; father <b>POR</b> 5/10/15/70. They are mixed <b>50% father + 50% founder</b>: a family of forwards will keep producing forwards almost always, but now and then a midfielder, a defender or even a goalkeeper will appear.</p><p><b>His special moves:</b> he always inherits the <b>dynasty founder's main move</b>, plus the <b>two moves his father used most</b> in matches, and he brings <b>one or two brand-new moves of his own</b> for his line. His card shows where each one comes from.</p><p>Starting overall <b>between 78 for the weak ones and 84 for the very good</b>, with <b>no potential ceiling</b>: if he wins awards, his overall always rises; only the platinum gate holds him back (<b>98</b> with 3 TOTW while at 97 and <b>99</b> with 5 TOTW while at 98). The golden spark ✨ marks who may match or surpass his father: a <b>95+</b> regen can exist, but it is a generational leap, not the norm. If he sustains a high overall, his base consolidates and rises, his father's shirt number if free and his own personality. The press compares him to his father; his stats are kept separate.</p>`],
   sub21:['🌱 U21 and U25 Leagues and Golden Boy',`<p>All 20 teams have their mirror U21 side — <b>Marsella Sub21</b>, <b>Real Madrid Sub21</b>… — and every matchday they play their <b>league, league only</b>: no U21 cup or super cup. Academy players aged <b>14 to 21</b> who have not been promoted to the first team play here; if a U21 side is short in a line, <b>The Hidden One (75)</b> covers it and leaves on his own once there are enough academy players. The academy holds a <b>maximum of 120 academy players</b>: if it fills up, the weakest surplus player aged 19 or more makes room and becomes a free agent; the <b>U25 core</b> aged 22 to 25 is protected so the U25 League is played by real players. Your <b>U21 coach</b> boosts your academy players by his stars.</p><p>In <b>League → U21 League</b> you can see the table, the matchday, the goalscorers and the U21 rankings, and under <b>Rankings and History → Stats → 🌱 U21 · all time</b> you have all-time U21 goals, assists, saves and clean sheets from your whole save, <b>not counting towards the All-time global</b>: the king of the U21s stays king for centuries. Whoever leaves the U21s carries his <b>retired-from-U21</b> mark. No U21 match history is kept. Each club U21 honours count <b>leagues won only</b>.</p><p><b>Overall at half rate:</b> every matchday there is a <b>U21 TOTW</b> and <b>every two TOTW he gains +1 overall</b>. The half point shows on his card and is kept between seasons. The gala has only <b>five U21 awards</b> — <b>Golden Boy</b> (best U21 player, no goalkeepers), best U21 goalkeeper, best goalscorer, best assist provider and best U21 defender — worth a <b>full +1 overall</b>. Whoever is promoted at <b>16</b> to the first team keeps earning <b>full awards</b> up there: fair for both paths.</p><p><b>Signings:</b> aged <b>14 to 18 they are untouchable</b>, nobody can sign them. At <b>19 in the U21s</b> another club can sign them by paying <b>compensation</b> (Market → Signable U21s, or from his card). At <b>22</b> he moves to the <b>U25 League</b> if not promoted, and at <b>26</b> the academy ends: he is <b>promoted to his club first team</b>, <b>signed by another club</b> for their first team, or becomes a <b>free agent</b>. On <b>loan</b> no son moves: the academy stays at the <b>owner club</b>. On a <b>permanent signing</b> only academy sons aged <b>14, 15, 16 or 17</b> follow their father; from <b>18</b> they stay, and anyone already in the first team does not move either.</p><p><b>🌿 U25 League:</b> it is played <b>every matchday, at the same time as the first team</b>. Turning 22 no longer ends the academy. Whoever has not been promoted moves to the <b>U25 League (ages 22 to 25)</b>, with its 20 mirror teams, table, goalscorers and rankings under <b>Awards → U25 League</b> and <b>Rankings → 🌿 U25 · all time</b>, not counting towards the All-time global. Every two <b>U25 TOTW</b>, +1 overall, and the gala has five awards like the U21 ones but with no Golden Boy: <b>best U25 player, goalkeeper, goalscorer, assist provider and defender</b>, also +1 whole point. U25 honours count leagues only and whoever leaves carries his <b>retired-from-U25</b> mark. At 26, yes: first team, signed by another club or free agent. The academy holds <b>80 places</b> so U21 and U25 live side by side.</p>`],
   precontratoCantera:['📝 Academy pre-contract',`<p>Got a <b>15-year-old with 93 overall</b> whose father retires and joins another club as doctor? Unprotected, the boy would <b>follow him</b> to the new club academy. That is what the <b>academy pre-contract</b> is for: a binding agreement between club, boy and father so the boy <b>stays in your academy until 18</b> whatever happens to his father.</p><p><b>It can only be signed at 14 or 15</b>, in the club’s own academy, from his profile or Squad → Academy. At <b>16 the window closes</b>. Once signed he carries the <b>📝 Pre-contract until 18</b> badge and <b>does not follow his father</b> even if his father is sold, leaves on a Bosman, has his purchase option triggered, retires and joins another club as staff, president or doctor, or dies. There is no exit clause for the father’s new club. He is not released by the <b>academy cap</b> either, and cannot be sold, loaned or sign a Bosman deal before 18. At <b>18</b> the normal rules return: at 19 he can be signed by paying compensation, like any academy player. If he is already in the first team, the pre-contract still protects him until 18 without breaking his contract.</p><p><b>The father decides</b> by his <b>bond with the club</b> — <b>Very close, Close, Neutral, Distant or Angry</b>, shown with its reasons on the boy’s and the father’s profiles. Seasons and matches at the club, titles, captaincy, legend status, staff service, high morale and sons in this academy all count for him; playing little, contract anger, having been sold or left for free, repeated loans, a Bosman already signed or another son already gone count against. A father who played years at the club is more permissive; an angry one may refuse however much money there is.</p><p><b>Negotiation has three levers:</b> a <b>family bonus</b> on signing by age and overall (a 15-year-old star costs several million: expensive, but not an adult star price), a <b>youth wage from 16</b> by overall, paid every matchday with the wages and recorded in Finances, and a <b>sporting plan</b>: grow in the U21s, guaranteed U21 minutes, or first team at 16 if he keeps his level. The family counter-offers with clear reasons. If you promise <b>first team at 16</b> and do not keep it that season — or promise minutes and he barely plays — the father <b>may break the pre-contract</b>: the boy is no longer protected and, at 16 or 17, the normal father-following rules apply again. Do not promise the impossible: the game warns you if the squad is full or his overall is not there yet.</p><p>Each <b>brother is negotiated separately</b>; signing one improves the father’s bond for the next. If he refuses, you cannot insist every week: wait for the <b>next window</b> or for his bond to improve. There is no artificial limit on pre-contracts: cost and consent are the limits. The <b>Home screen</b> warns you about unprotected 14-15 boys whose father is at risk — final contract year, retirement age, Bosman, an offer — and stars also get an email. The <b>AI does the same</b> with its valuable academy boys: if you buy another club’s father, his protected son <b>does not come with you</b>, and when buying or selling a father the warning separates who follows, who stays by pre-contract, who stays for being 18 or over, and who is already in the first team.</p><p><b>Negotiated break:</b> in a window, a rival can try to take a locked-down <b>14 to 17 year old</b> from his card by paying his club <b>double everything spent on him</b> —family bonus and youth wages already paid; if they spent 14.4 M, compensation is 28.8 M— plus a <b>negotiated family payment</b> and his agency commission. The <b>full bill is shown first</b>. Not everyone accepts: father bond, boy personality, his agency, direct-rival status and whether his club kept the plan all weigh in; if the <b>plan was broken</b>, compensation drops to what was spent, and if the pre-contract was <b>free or nearly</b> there is a minimum by age and overall. If he leaves, he joins the buying academy with a new pre-contract until 18 or without one, as negotiated; <b>his father does not move</b> and each brother is separate. If the family refuses, that club waits for the <b>next window</b>. The AI can also try it against you: you get an email and in the Market you can <b>accept the compensation, counter, improve his plan or refuse</b>.</p>`],
-  agencias:['🕴️ Representation agencies',`<p>In <b>More → Agencies</b> you can see the league agencies: reputation, style, founder, who runs it now, agents working there, clients by club, academy clients and latest moves. Filter clients by club, age, overall, position or <b>without agency</b>.</p><p>Six styles: <b>loyal</b> (renews and slows exits), <b>family</b> (dynasties, brothers and pre-contracts), <b>shark</b> (bonus, wage and Bosman), <b>mercenary</b> (money and minutes, little patience), <b>academy</b> (minutes for youngsters) and <b>rebel</b> (anti-board). A rebel <b>never</b> works for or signs with a loyal agency.</p><p>Every player card says <b>“Represented by…”</b> and links to his agency. Before signing you see its effect and the <b>commission</b> it charges. The agency-club relationship can be good, neutral or bad depending on how you treat its clients.</p><p>On retiring, some ex-players <b>join an agency or found their own</b> according to personality and career. Nobody is agent and staff or president at the same time. In <b>Retired</b> you can search agents by name.</p>`],
+  agencias:['🕴️ Representation agencies',`<p>In <b>More → Agencies</b> you can see the league agencies: reputation, style, founder, who runs it now, agents working there, clients by club, academy clients and latest moves. Filter clients by club, age, overall, position or <b>without agency</b>.</p><p>Six styles: <b>loyal</b> (renews and slows exits), <b>family</b> (dynasties, brothers and pre-contracts), <b>shark</b> (bonus, wage and Bosman), <b>mercenary</b> (money and minutes, little patience), <b>academy</b> (minutes for youngsters) and <b>rebel</b> (anti-board). A rebel <b>never</b> works for or signs with a loyal agency. At a house agency only <b>family or agents from an agency it absorbed</b> work there, and retired heirs work at their own.</p><p>Every player card says <b>“Represented by…”</b> and links to his agency. Before signing you see its effect and the <b>commission</b> it charges. The agency-club relationship can be good, neutral or bad depending on how you treat its clients.</p><p>On retiring, some ex-players <b>join an agency or found their own</b> according to personality and career. Nobody is agent and staff or president at the same time. In <b>Retired</b> you can search agents by name.</p>`],
   directiva:['🏛️ Living board',`<p>Every club has a president and board with a <b>season objective</b>, <b>confidence</b> and <b>patience</b> shown on Home and the club page. Confidence moves with results and with meeting or missing the objective.</p><p>In <b>Board meeting</b> you can ask for money, ask for time once per season, promise a title or promise an academy promotion. Promising raises confidence and may release money, but <b>breaking it hurts</b>: confidence and patience fall, the budget may be cut and expensive signings vetoed.</p><p>If confidence collapses, an <b>ultimatum with warnings</b> arrives: a veto on big signings until confidence recovers. No unfair sacking without warnings. The AI lives the same at the other 19 clubs and in observer mode.</p>`],
   cesionesMinutos:['🔁 Loans with minutes',`<p>When loaning in or out you can agree <b>minutes</b>: no agreement, 600, 1000, 1400 or 1800. The agreement shows on the player card with what he has played and whether he is on track.</p><p>If by <b>winter</b> (matchdays 20-24) he is well below the agreement, the owner club can <b>recall him</b> from his card. His agency and both boards react according to whether the agreement is kept or broken. The AI also agrees minutes in its loans.</p>`],
   contratos:['🤝 Contracts and negotiation',`<p>Everyone earns a <b>real wage from the start</b>, president included. Each player card shows age, personality, agent, contract years, wage, <b>release clause</b>, award bonus and promised role. The real <b>wage bill</b> is paid every matchday and shown in Squad and Finances.</p><p>With <b>🤝 Negotiate contract</b> you bargain in rounds: years, wage, clause, signing bonus (paid now), award bonus and promised role (star, starter, rotation or prospect). His <b>agent has character</b> (tough, greedy, loyal, patient or media-savvy): he counter-offers, has a red line, and if talks break down morale drops. Promising starts and not playing him also angers him.</p><p><b>A loaned player cannot renew with the club where he is on loan.</b> His contract belongs to his <b>owner club</b>: he can only renew with them — even while playing on loan elsewhere — or stay at the loan club if the <b>purchase option is triggered</b> at the end of the loan. On his card the negotiate button is blocked with the explanation, and the AI follows the same rule: if your loaned-out player enters his final year, the press warns you to renew him yourself as owner.</p><p>A <b>free agent</b> who spends <b>4 years without a club</b> retires. In his <b>final year</b>, from January he can sign a pre-contract and leave <b>for free</b> in summer: the Hub warns you. And if someone <b>pays his clause</b>, he does not leave for sure: you get an <b>important mail</b> and can negotiate with him in the Market to keep him (wage, a higher clause and role; he decides by morale, personality, project and money). If he stays, the paid clause is returned. If you trigger a clause yourself, the selling club can do the same and keep him.</p><p><b>Bosman ruling (free pre-contract):</b> from <b>January</b> (matchday 20), the card of a <b>rival player in his final year</b> shows the <b>“🆓 Bosman ruling”</b> button (also in the <b>Market</b>, even when the transfer market is closed). You negotiate with him and his agent just like a contract — years, wage, clause, signing bonus, award bonus and role — <b>without paying his club a fee</b>. If he signs, he keeps playing there until the end of the season and joins your team <b>for free in summer</b> on the agreed contract; the signing bonus is paid when he signs. You get an <b>important mail</b> when he signs and another when he arrives. Mind you: the <b>AI does the same</b> with your final-year players — with an important mail to warn you — A signed pre-contract is <b>binding</b>: his club can <b>no longer renew him</b> to cancel it; once signed, it happens. A loaned player cannot sign a pre-contract: his contract belongs to his owner club.</p><p><b>The Hidden One:</b> if a club is left <b>short of squad or of a line</b> —fewer than 18 real players, fewer than 2 goalkeepers or fewer than 4 defenders, midfielders or forwards— <b>The Hidden One of that position</b> comes in, a <b>75-overall</b> NPC with a “?” face, <b>one for each gap</b>. <b>Every club has its own</b>: there can be many at once, with no limit. He leaves on his own once the club has <b>enough real players</b> again. He cannot be signed, sold, loaned, renewed or made captain, and he wins no awards and never rises in overall.</p><p><b>No invented academy players:</b> the only new youngsters are players' <b>regen sons</b> (the father aged 34-36 rule). If a club is short, The Hidden One covers it, not an academy player with a random name. Filler academy players already in older saves become <b>The Hidden One</b> of their position and leave once there are enough real players. The only academy players are <b>players' sons</b>: academy from <b>14 to 16</b>, and once they turn <b>16</b> they can be promoted to the first team; before that they do not play or cover gaps. On <b>loan</b> no son moves: they stay in the <b>owner club</b> academy, and a son born during the loan joins there too. On a <b>permanent signing</b> only academy sons aged <b>14 to 17</b> at the effective moment follow their father; from <b>18</b> they do not move, and neither does anyone already in the first team. Agreeing an option or a Bosman pre-contract moves nobody until the purchase is triggered or he arrives in summer.</p><p><b>Free agents:</b> anyone whose contract ends with no renewal or pre-contract and no club becomes a <b>free agent</b>. In <b>Market → Free agents</b> you can see them all and <b>sign them for free at any time</b>, market open or closed, by negotiating their contract from their card. The AI signs free agents too. If a free agent retires with no sons, his certain son joins his <b>last club</b> academy.</p><p>Staff negotiate the same way (years, wage, bonuses), have a <b>1-5 star level</b> with real effects and other clubs may tempt them in their final year.</p>`],
@@ -31893,6 +31894,13 @@ function tipoAgenciaPreferido(G,p){
 }
 function agenciaCompatiblePersona(p,ag){
  if(!ag||ag.activa===false)return false;
+ // code73: en la agencia de la casa solo trabaja familia, o
+ // quien venía de una agencia absorbida por la casa (marcado
+ // al fusionar). Cualquier otro, fuera.
+ if(ag.casaDinastia&&p.casaDinastia!==ag.casaDinastia
+  &&!(p.casaAbsorbidoDe&&p.agenteTrabajoId===ag.id))return false;
+ // y un heredero no trabaja en otra agencia si la suya existe
+ if(p.casaDinastia&&ag.casaDinastia!==p.casaDinastia)return false;
  if(p.personalidad==='rebelde'&&ag.tipo==='leal')return false; // REGLA DURA
  if(['lider','tranquilo','timido'].includes(p.personalidad)&&ag.tipo==='tiburon')
   return false; // un leal no firma con una tiburón
@@ -32082,7 +32090,8 @@ function agenciaHTMLJugador(p){
   if(trabajo)return '<p><span class="pill">🕴️ '+L('Ahora: agente en ','Now: agent at ')
    +'<span class="club-link" onclick="verAgencia('+trabajo.id+')">'+esc(trabajo.nombre)+'</span>'
    +(trabajo.dirigePid===p.pid?' · '+L('la dirige','he runs it'):'')
-   +(trabajo.fundadorPid===p.pid?' · '+L('fundador','founder'):'')+'</span></p>';
+   +(trabajo.fundadorPid===p.pid?' · '+L('fundador','founder'):'')
+   +etiquetaAbsorbido073(p,trabajo)+'</span></p>';
   return '';
  }
  if(!ag){
@@ -32119,12 +32128,145 @@ function tipoAgenciaParaRetirado(G,p){
  if(p.personalidad==='tranquilo')return hash026('retcan'+p.pid)%2?'cantera':'familiar';
  return 'familiar';
 }
+
+/* ===== code73: trabajadores de la agencia de la casa =====
+   Regla de Manuel: «En mi agencia solo familia o agentes de
+   una agencia absorbida por la mía». Causa del fallo: entrar
+   como agente era genérico (tipo + reputación, tope 9) y la
+   agencia de la casa, familiar y con reputación alta, atraía
+   a retirados ajenos hasta llenarse; los herederos, por su
+   personalidad, entraban o fundaban en otras. Nadie miraba la
+   casa al trabajar, solo al ser cliente. */
+function agenciaCasaDe073(G,p){
+ const reg=p&&p.casaDinastia?registroCasa064(G,p):null;
+ return reg&&reg.agenciaId!=null?agenciaPorId(G,reg.agenciaId):null;
+}
+function esTrabajadorPermitidoCasa073(p,ag){
+ if(!p||!ag||!ag.casaDinastia)return false;
+ if(p.casaDinastia===ag.casaDinastia)return true;
+ return !!(p.casaAbsorbidoDe&&p.agenteTrabajoId===ag.id);
+}
+function etiquetaAbsorbido073(p,ag){
+ if(!p||!ag||!ag.casaDinastia||p.casaDinastia===ag.casaDinastia
+  ||!p.casaAbsorbidoDe)return '';
+ return ' · '+L('de agencia absorbida: ','from absorbed agency: ')
+  +esc(p.casaAbsorbidoDe.nombre||'');
+}
+function quitarTrabajadorAgencia073(G,p){
+ const ag=agenciaTrabajoDe(G,p);
+ if(ag){
+  ag.agentes=(ag.agentes||[]).filter(pid=>pid!==p.pid);
+  if(ag.dirigePid===p.pid)ag.dirigePid=null;
+ }
+ p.agenteTrabajoId=null;
+ return ag;
+}
+function ponerTrabajadorAgencia073(G,p,ag){
+ if(!p||!ag)return null;
+ const anterior=agenciaTrabajoDe(G,p);
+ if(anterior&&anterior.id!==ag.id)quitarTrabajadorAgencia073(G,p);
+ ag.agentes=ag.agentes||[];
+ if(!ag.agentes.includes(p.pid))ag.agentes.push(p.pid);
+ p.agenteTrabajoId=ag.id;
+ G.staffLibres=(G.staffLibres||[]).filter(s=>s.exJugadorPid!==p.pid&&s.leyendaPid!==p.pid);
+ G.decisionesLeyenda=(G.decisionesLeyenda||[]).filter(d=>d.pid!==p.pid);
+ if(!p.cargos)p.cargos=[];
+ registrarCargo(G,p,'agente',null);
+ if(p.retirado){p.funcionRetirada='agente';p.temporadaRetiradaFuncion=G.temporada}
+ if(anterior&&anterior.id!==ag.id&&anterior.activa!==false)
+  sucesionAgencia(G,anterior,p);
+ return ag;
+}
+function destinoAjeno073(G,p){
+ const tipo=tipoAgenciaParaRetirado(G,p);
+ const cands=G.agencias.filter(a=>a.activa!==false&&!a.casaDinastia
+  &&agenciaCompatiblePersona(p,a)&&(a.agentes||[]).length<9);
+ cands.sort((a,b)=>((b.tipo===tipo)-(a.tipo===tipo))
+  ||(b.rep||50)-(a.rep||50)||(a.agentes||[]).length-(b.agentes||[]).length);
+ return cands[0]||null;
+}
+function sanearTrabajadoresCasa073(G,opts){
+ opts=opts||{};asegurarAgencias(G);
+ const res={fuera:0,recogidos:0,herederos:0,sinSitio:0};
+ (G.dinastiasCreadas||[]).forEach(reg=>{
+  const fundadora=jugadorPorId(G,reg.fundadoraPid);
+  let ag=reg.agenciaId!=null?agenciaPorId(G,reg.agenciaId):null;
+  if(!ag&&fundadora&&!fundadora.fallecido&&fundadora.edad>=16)
+   ag=crearAgenciaCasa064(G,reg,fundadora);
+  if(!ag)return;
+  // 1) fuera quien no sea familia ni venido de absorbida
+  (ag.agentes||[]).slice().forEach(pid=>{
+   const p=jugadorPorId(G,pid);
+   if(!p||p.fallecido){
+    ag.agentes=ag.agentes.filter(x=>x!==pid);
+    if(ag.dirigePid===pid)ag.dirigePid=null;
+    return;
+   }
+   if(esTrabajadorPermitidoCasa073(p,ag))return;
+   quitarTrabajadorAgencia073(G,p);
+   delete p.casaAbsorbidoDe;
+   const destino=p.retirado&&!estaEnStaffActivo(G,p.pid)
+    ?destinoAjeno073(G,p):null;
+   if(destino){ponerTrabajadorAgencia073(G,p,destino);res.recogidos++}
+   else{
+    if(p.funcionRetirada==='agente'){p.funcionRetirada='jugador';
+     p.temporadaRetiradaFuncion=G.temporada}
+    cerrarCargo(G,p);res.sinSitio++;
+   }
+   res.fuera++;
+   registrarMovAgencia(G,ag,nombreCompleto(p)+' deja de trabajar en la agencia de la casa: solo familia o agentes de una agencia absorbida.',
+    nombreCompleto(p)+' stops working at the house agency: family or absorbed-agency agents only.');
+  });
+  // 2) herederos agentes en otras agencias: a la casa, aunque
+  // dirigieran la otra (esa agencia hereda dirección sin ellos)
+  miembrosCasa064(G,reg).forEach(p=>{
+   if(p.fallecido||!p.retirado)return;
+   const trabajo=agenciaTrabajoDe(G,p);
+   if(trabajo&&trabajo.id!==ag.id&&!estaEnStaffActivo(G,p.pid)){
+    ponerTrabajadorAgencia073(G,p,ag);res.herederos++;
+    registrarMovAgencia(G,ag,nombreCompleto(p)+' vuelve a trabajar en la agencia de su casa.',
+     nombreCompleto(p)+' returns to work at his house agency.');
+   }
+  });
+  // 3) director siempre del panteón
+  const dir=ag.dirigePid!=null?jugadorPorId(G,ag.dirigePid):null;
+  if(dir&&dir.casaDinastia!==reg.id)ag.dirigePid=null;
+  sucesionAgenciaCasa064(G,reg,ag);
+ });
+ if(opts.avisar&&(res.fuera||res.herederos))
+  prensa026(G,'👑 Agencia de la casa en orden: '+res.fuera
+   +' agente(s) ajeno(s) fuera y '+res.herederos
+   +' heredero(s) de vuelta trabajando en la suya. Solo familia o agentes de una agencia absorbida.',
+   '👑 House agency in order: '+res.fuera+' outside agent(s) out and '
+   +res.herederos+' heir(s) back working at their own. Family or absorbed-agency agents only.');
+ return res;
+}
+function migrar073(G){
+ if(!G||!G.equipos||G.version073)return G;
+ asegurarAgencias(G);
+ sanearTrabajadoresCasa073(G,{avisar:true});
+ G.version073=true;return G;
+}
 function entrarEnAgencia(G,p,opts){
  opts=opts||{};
  asegurarAgencias(G);
  if(!p||p.fallecido||!p.retirado)return null;
- if(esAgenteActivo(G,p))return agenciaTrabajoDe(G,p);
  if(estaEnStaffActivo(G,p.pid)&&!opts.forzar)return null;
+ // code73: heredero retirado, a la agencia de su casa antes
+ // que a ninguna otra (y si ya era agente fuera, vuelve)
+ if(p.casaDinastia){
+  const casa=agenciaCasaDe073(G,p);
+  if(!casa)return null; // aún sin agencia de la casa: espera
+  if(esAgenteActivo(G,p)&&agenciaTrabajoDe(G,p).id===casa.id)return casa;
+  ponerTrabajadorAgencia073(G,p,casa);
+  registrarMovAgencia(G,casa,nombreCompleto(p)+' entra como agente en la agencia de su casa.',
+   nombreCompleto(p)+' joins his house agency as an agent.');
+  if(p.esLeyenda||p.media>=90)
+   prensa026(G,'👑 '+nombreCompleto(p)+' entra como agente en '+casa.nombre+', la agencia de su casa.',
+    '👑 '+nombreCompleto(p)+' joins '+casa.nombre+', his house agency, as an agent.');
+  return casa;
+ }
+ if(esAgenteActivo(G,p))return agenciaTrabajoDe(G,p);
  const tipo=opts.tipo||tipoAgenciaParaRetirado(G,p);
  const score=perfilAgenteRetirado(G,p);
  const quiereFundar=opts.fundar!=null?opts.fundar:(score>=78&&G.agencias.filter(a=>a.activa!==false).length<26&&rnd()<.4);
@@ -32162,16 +32304,17 @@ function entrarEnAgencia(G,p,opts){
     '🕴️ '+nombreCompleto(p)+' joins '+ag.nombre+' as an agent.');
  }
  p.agenteTrabajoId=ag.id;
- p.funcionRetirada='agente';p.temporadaRetiradaFuncion=G.temporada;
  G.staffLibres=(G.staffLibres||[]).filter(s=>s.exJugadorPid!==p.pid&&s.leyendaPid!==p.pid);
  G.decisionesLeyenda=(G.decisionesLeyenda||[]).filter(d=>d.pid!==p.pid);
  if(!p.cargos)p.cargos=[];
  registrarCargo(G,p,'agente',null);
+ p.funcionRetirada='agente';p.temporadaRetiradaFuncion=G.temporada;
  return ag;
 }
 function salirDeAgencia(G,p,motivo){
  const ag=agenciaTrabajoDe(G,p);
  if(!ag)return null;
+ if(ag.casaDinastia)delete p.casaAbsorbidoDe;
  ag.agentes=(ag.agentes||[]).filter(pid=>pid!==p.pid);
  p.agenteTrabajoId=null;
  cerrarCargo(G,p);
@@ -32183,6 +32326,13 @@ function salirDeAgencia(G,p,motivo){
 }
 function sucesionAgencia(G,ag,saliente){
  if(!ag||ag.activa===false)return;
+ if(ag.casaDinastia){ // code73: director siempre del panteón
+  const reg=(G.dinastiasCreadas||[]).find(d=>d.id===ag.casaDinastia);
+  const dir=ag.dirigePid!=null?jugadorPorId(G,ag.dirigePid):null;
+  if(dir&&dir.casaDinastia!==ag.casaDinastia)ag.dirigePid=null;
+  if(reg)sucesionAgenciaCasa064(G,reg,ag);
+  return;
+ }
  ag.agentes=(ag.agentes||[]).filter(pid=>{
   const x=jugadorPorId(G,pid);
   return x&&!x.fallecido&&x.agenteTrabajoId===ag.id;
@@ -32191,7 +32341,8 @@ function sucesionAgencia(G,ag,saliente){
   const dir=jugadorPorId(G,ag.dirigePid);
   if(dir&&!dir.fallecido&&dir.agenteTrabajoId===ag.id)return;
  }
- const candidatos=ag.agentes.map(pid=>jugadorPorId(G,pid)).filter(Boolean)
+ const candidatos=ag.agentes.map(pid=>jugadorPorId(G,pid))
+  .filter(x=>x&&!x.casaDinastia)
   .sort((a,b)=>perfilAgenteRetirado(G,b)-perfilAgenteRetirado(G,a)||b.edad-a.edad);
  if(candidatos.length){
   ag.dirigePid=candidatos[0].pid;
@@ -32260,6 +32411,7 @@ function cicloAgenciasAnual(G){
   ag.rep=clamp(Math.round((ag.rep||50)+((ag.casaDinastia?88:objetivo)-(ag.rep||50))*.35),25,95);
   sucesionAgencia(G,ag,null);
  });
+ sanearTrabajadoresCasa073(G,{}); // code73
 }
 
 /* ===== code67: Periódico de agencia =====
@@ -32665,7 +32817,8 @@ function verAgencia(id){
   +(agentes.length?agentes.map(p=>'<div class="lista-fila" onclick="verJugador('+p.pid+')"><img src="'+p.face+'"><div style="flex:1"><b>'
    +esc(nombreCompleto(p))+'</b><div class="mut">'+p.edad+' '+L('años','y.o.')
    +(ag.dirigePid===p.pid?' · '+L('dirige la agencia','runs the agency'):'')
-   +(ag.fundadorPid===p.pid?' · '+L('fundador','founder'):'')+'</div></div></div>').join('')
+   +(ag.fundadorPid===p.pid?' · '+L('fundador','founder'):'')
+   +etiquetaAbsorbido073(p,ag)+'</div></div></div>').join('')
    :'<p class="mut">'+L('Todavía ningún ex-jugador trabaja aquí. Al retirarse, algunos entrarán o fundarán la suya según su personalidad.','No former player works here yet. On retiring, some will join or found their own according to their personality.')+'</p>')
   +'</div>';
  html+='<h3>👥 '+L('Clientes por club','Clients by club')+' ('+clientes.length+')</h3>';
@@ -37507,15 +37660,25 @@ function fusionarAgencias060(G,a,b,opts){
   moverClienteAgencia060(G,p,ganadora,'fusión de agencias','agency merger')});
  (absorbida.agentes||[]).slice().forEach(pid=>{
   const p=jugadorPorId(G,pid);if(!p)return;
-  if(p.personalidad==='rebelde'&&ganadora.tipo==='leal'){
+  // code73: heredero absorbido por otra fusión, a su casa
+  if(p.casaDinastia&&ganadora.casaDinastia!==p.casaDinastia){
+   const casa=agenciaCasaDe073(G,p);
+   if(casa){ponerTrabajadorAgencia073(G,p,casa);return}
+  }
+  if(p.personalidad==='rebelde'&&ganadora.tipo==='leal'&&!ganadora.casaDinastia){
    p.agenteTrabajoId=null;
-   const alt=G.agencias.find(x=>x.activa!==false&&x.tipo==='rebelde'&&x.id!==ganadora.id&&x.id!==absorbida.id);
+   const alt=G.agencias.find(x=>x.activa!==false&&x.tipo==='rebelde'&&!x.casaDinastia&&x.id!==ganadora.id&&x.id!==absorbida.id);
    if(alt){alt.agentes=alt.agentes||[];if(!alt.agentes.includes(pid))alt.agentes.push(pid);p.agenteTrabajoId=alt.id}
    else if(p.funcionRetirada==='agente')p.funcionRetirada='jugador';
   }else{
    ganadora.agentes=ganadora.agentes||[];
    if(!ganadora.agentes.includes(pid))ganadora.agentes.push(pid);
    p.agenteTrabajoId=ganadora.id;
+   // code73: ajeno que entra por absorción, marcado con origen;
+   // es la única vía no familiar para trabajar en la casa
+   if(ganadora.casaDinastia&&p.casaDinastia!==ganadora.casaDinastia)
+    p.casaAbsorbidoDe={agenciaId:absorbida.id,nombre:absorbida.nombre,
+     temporada:G.temporada};
   }
  });
  absorbida.agentes=[];absorbida.activa=false;absorbida.fusionadaCon=ganadora.id;absorbida.dirigePid=null;
@@ -37538,6 +37701,10 @@ function fusionarAgencias060(G,a,b,opts){
 }
 function crearAgencia060(G,nombre,tipo,dirige,opts){
  opts=opts||{};asegurarAgencias(G);
+ if(dirige&&dirige.casaDinastia){ // code73: heredero no funda fuera
+  const casa=agenciaCasaDe073(G,dirige);
+  if(casa){ponerTrabajadorAgencia073(G,dirige,casa);return casa}
+ }
  if(tipo==='leal'&&dirige&&dirige.personalidad==='rebelde')tipo='rebelde';
  let nom=nombre||'Agencia Nueva';
  if(G.agencias.some(a=>a.activa!==false&&a.nombre===nom))nom=nom+' '+G.temporada;
@@ -37556,8 +37723,15 @@ function dividirAgencia060(G,ag,motivo,opts){
  const clientes=clientesAgencia(G,ag).slice().sort((a,b)=>b.media-a.media);
  if(clientes.length<8&&!opts.forzar)return {ok:false,motivo:'pequena'};
  const agentes=(ag.agentes||[]).map(pid=>jugadorPorId(G,pid)).filter(Boolean);
- let lider=opts.lider||agentes.find(p=>p.pid!==ag.dirigePid&&(motivo==='rebelde'?p.personalidad==='rebelde':true))
-  ||agentes.find(p=>p.pid!==ag.dirigePid)||null;
+ // code73: herederos que trabajaran aquí vuelven a su casa;
+ // no lideran la agencia nueva
+ agentes.filter(x=>x.casaDinastia).forEach(x=>{
+  const casa=agenciaCasaDe073(G,x);
+  if(casa)ponerTrabajadorAgencia073(G,x,casa)});
+ const agentesLibres073=agentes.filter(x=>!x.casaDinastia);
+ let lider=(opts.lider&&!opts.lider.casaDinastia?opts.lider:null)
+  ||agentesLibres073.find(p=>p.pid!==ag.dirigePid&&(motivo==='rebelde'?p.personalidad==='rebelde':true))
+  ||agentesLibres073.find(p=>p.pid!==ag.dirigePid)||null;
  const tipoNuevo=motivo==='rebelde'?'rebelde':(lider?tipoAgenciaParaRetirado(G,lider):ag.tipo);
  const apellido=lider?(lider.apellido||nombreCompleto(lider).split(' ').slice(-1)[0]):ag.nombre.split(' ')[0];
  const nueva=crearAgencia060(G,'Agencia '+apellido,tipoNuevo,lider,{rep:clamp((ag.rep||50)-4,30,92)});
@@ -37622,6 +37796,8 @@ function comprarAgencia060(G,compradora,objetivo,opts){
  });
  (objetivo.agentes||[]).slice().forEach(pid=>{
   const p=jugadorPorId(G,pid);if(!p)return;
+  if(p.casaDinastia){const casa=agenciaCasaDe073(G,p);
+   if(casa){ponerTrabajadorAgencia073(G,p,casa);return}}
   if(p.personalidad==='rebelde'&&compradora.tipo==='leal'){p.agenteTrabajoId=null;if(p.funcionRetirada==='agente')p.funcionRetirada='jugador'}
   else{compradora.agentes=compradora.agentes||[];if(!compradora.agentes.includes(pid))compradora.agentes.push(pid);p.agenteTrabajoId=compradora.id}
  });
@@ -37647,7 +37823,10 @@ function quebrarAgencia060(G,ag,opts){
  const clientes=clientesAgencia(G,ag);
  clientes.forEach(p=>{p.agenciaId=null;p.sinAgenciaHasta=G.temporada+1;sincronizarAgenteLegacy(G,p)});
  (ag.agentes||[]).slice().forEach(pid=>{
-  const p=jugadorPorId(G,pid);if(p){p.agenteTrabajoId=null;if(p.funcionRetirada==='agente')p.funcionRetirada='jugador'}
+  const p=jugadorPorId(G,pid);if(!p)return;
+  if(p.casaDinastia){const casa=agenciaCasaDe073(G,p);
+   if(casa){ponerTrabajadorAgencia073(G,p,casa);return}}
+  p.agenteTrabajoId=null;if(p.funcionRetirada==='agente')p.funcionRetirada='jugador';
  });
  ag.agentes=[];ag.activa=false;ag.quebrada=true;ag.dirigePid=null;ag.salud=0;
  const es='🕴️ Quiebra de agencia: '+ag.nombre+' cierra por falta de clientes y dinero. Sus '+clientes.length+' clientes quedan sin agencia unos meses y elegirán otra.';
@@ -38671,7 +38850,10 @@ function clienteElegibleCasa064(G,reg,p){
 }
 function sucesionAgenciaCasa064(G,reg,ag){
  const dir=ag.dirigePid!=null?jugadorPorId(G,ag.dirigePid):null;
- const necesita=!dir||dir.fallecido||dir.edad>=65||dir.agenteTrabajoId!==ag.id;
+ // code73: director siempre del panteón; un absorbido trabaja
+ // bajo mando de la casa, pero no la dirige
+ const necesita=!dir||dir.fallecido||dir.edad>=65||dir.agenteTrabajoId!==ag.id
+  ||dir.casaDinastia!==reg.id;
  if(!necesita)return;
  const cand=miembrosCasa064(G,reg)
   .filter(p=>!p.fallecido&&p.edad>=18&&p.pid!==ag.dirigePid
@@ -38682,6 +38864,8 @@ function sucesionAgenciaCasa064(G,reg,ag){
   ag.dirigePid=nuevo.pid;ag.enPausa=false;
   if(!ag.agentes.includes(nuevo.pid))ag.agentes.push(nuevo.pid);
   nuevo.agenteTrabajoId=ag.id;
+  if(!nuevo.cargos)nuevo.cargos=[];
+  registrarCargo(G,nuevo,'agente',null);
   if(nuevo.retirado)nuevo.funcionRetirada='agente';
   registrarEventoAgencia060(G,ag,
    nombreCompleto(nuevo)+' hereda la dirección de la agencia de la casa.',
@@ -38865,6 +39049,7 @@ function cicloCasa064(G){
    ag=crearAgenciaCasa064(G,reg,fundadora);
   const miembros=miembrosCasa064(G,reg);
   if(ag){
+   sanearTrabajadoresCasa073(G,{}); // code73: solo familia o absorbidos
    sucesionAgenciaCasa064(G,reg,ag);
    // familia siempre en la agencia de la casa
    miembros.forEach(p=>{

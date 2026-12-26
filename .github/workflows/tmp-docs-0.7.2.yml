@@ -1,0 +1,32 @@
+name: tmp-docs-0.7.2
+on:
+  push:
+    paths:
+      - ".github/workflows/tmp-docs-0.7.2.yml"
+permissions:
+  contents: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip docs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          id=$(gh api repos/${{ github.repository }}/releases --jq '.[] | select(.tag_name=="tmp-docs-0.7.2") | .id')
+          echo "draft id=$id"
+          gh release download tmp-docs-0.7.2 --pattern web-batuki.zip --dir /tmp/in
+          mkdir -p /tmp/out && unzip -q -o /tmp/in/web-batuki.zip "docs/*" -d /tmp/out
+          ls /tmp/out/docs
+          rm -rf docs && mkdir -p docs
+          cp -a /tmp/out/docs/. docs/
+          rm -f .github/workflows/tmp-docs-0.7.2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs .github/workflows/tmp-docs-0.7.2.yml
+          git status --short | head -50
+          git commit -m "docs: web 0.7.2"
+          git push
+          gh api -X DELETE repos/${{ github.repository }}/releases/$id

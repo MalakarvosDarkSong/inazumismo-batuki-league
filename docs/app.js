@@ -22512,9 +22512,9 @@ const TECNICAS={
  "nota": "Revisión equipo a equipo 2026-12-22 + barrida en videojuegos: repertorio real de cada jugador (anime/videojuegos), mínimo 4, principal recomendada. fuente asignada = asignada marcada (Destin). Compañero de combinada solo interno, no visible en ficha."
 };
 'use strict';
-/* Inazumismo, Batuki League 0.7.0 */
-const VERSION='0.7.0';
-const VERSION_CODE=75;
+/* Inazumismo, Batuki League 0.7.1 */
+const VERSION='0.7.1';
+const VERSION_CODE=76;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -22584,6 +22584,7 @@ const ROLES_STAFF_ORDEN=['presidente','director','entrenador','segundo','tercero
 const ROL_LINEA_PREP={prepDef:'DEF',prepMed:'MED',prepDel:'DEL'};
 const ROL_ICO={entrenador:'🧠',presidente:'👔',segundo:'🤝',analista:'🔎',preparador:'🧤',director:'💼',tercero:'🎓',prepDef:'🛡️',prepMed:'🎩',prepDel:'⚽',medico:'🩺',abogado:'⚖️',entSub21:'🌱',entSub25:'🌿',jefeCantera:'🌳',prepFisico:'🏃',psicologo:'🧩',agente:'🕴️'};
 const DIARIO=[
+ ['0.7.1','Récords de selección por categoría, limpios y justos. En cada selección, la pestaña Récords tiene botones Global, Absoluta, Sub21, Sub19 y Sub17: cada vista enseña solo sus récords, con su categoría escrita, sin mezclar un debut Sub17 con el de la Absoluta. Por categoría: partidos, goles, asistencias, debut más joven y más viejo en esa categoría, años convocado, torneos, títulos, capitanías, porterías a cero, penaltis parados, hat-tricks, goles en un partido, racha marcando, MVP y tarjetas. Solo en Absoluta: llegar antes a 50 partidos y a 25 goles, marcar en el debut y en los partidos 50 y 100, goles y partidos contra un mismo rival, el gol más rápido y temporadas seguidas marcando. En Global, la suma de todas las categorías sin récords de edad que mezclen: partidos y goles internacionales totales, jugar en las 4 categorías, años entre el primer y el último partido, convocatorias sin debutar, dinastía con más internacionales, hermanos a la vez, familia con más goles con su país e internacionales de un mismo club en una convocatoria. La ficha separa también las stats por categoría. Los datos que ya tenías se reutilizan; lo que no se contaba por categoría empieza a contarse desde ahora, sin inventar nada. Tu partida se conserva y migra sola.'],
  ['0.7.0','¡Llegan las selecciones! 12 países —España, Francia, Italia, Inglaterra, Alemania, Brasil, Japón, Países Bajos, Corea del Sur, China, Rusia y Estados Unidos— con los 400 jugadores repartidos por nación y los hijos heredando la del padre. Categorías Sub17, Sub19, Sub21 y Absoluta con convocatorias de 23 por media, forma y minutos: un crack joven puede saltar directo a la Absoluta. Parones internacionales con amistosos, liga de naciones y el torneo grande cada 4 temporadas; las inferiores, cada 2. Ranking vivo de selecciones, staff solo de la propia nación, premios internacionales en la Gala, leyendas de selección con métricas duras, XI histórico de cada país y de cada club, y récords de naciones y de cada país. En el mercado ya puedes filtrar por nación y la ficha de cada jugador enseña su bandera y sus partidos y goles internacionales. Tu partida se conserva y migra sola.'],
  ['0.6.0','¡Grandísima actualización: mundo más vivo y más economía! Las agencias ya se fusionan, se dividen, se compran, quiebran y se roban clientes jóvenes, con historial y noticias; un rebelde sigue sin pisar una agencia leal. La cantera crece a 120 plazas: Sub21 y Sub25 convocan a los mejores disponibles con rotación y el resto entrena, con filtros por edad, media, posición, precontrato y padre. Llega la Copa Juvenil Sub21, el torneo de canteras de pretemporada y el premio a la mejor cantera del año por minutos, ascensos, precontratos y cracks. Economía viva de verdad: ciclos de TV, patrocinadores que suben o bajan por éxito o escándalo, deuda y límite salarial blando con veto, taquilla según rival, racha, precio, estadio y memoria de la afición, marcas personales de los cracks y presidentes ricos que inyectan dinero hasta cansarse. Los ojeadores avisan de padres en riesgo, agencias tiburón y canteranos que quieren salir. Fichar de otro país exige adaptación, con psicólogo y capitán ayudando. Cada club estrena museo con trofeos, one-club men, dinastías, partidos históricos e ídolos, y la afición recuerda si vendes ídolos o subes canteranos. Y en el Mercado ya puedes buscar por edades de 14 a 36, exactas o por rango, combinando posición, media, agencia y club. Tu partida se conserva y migra sola.'],
  ['0.5.6','¡One-club men, vestuario vivo e instalaciones de verdad! Si un jugador jugó toda su vida futbolística en el mismo club, es one-club man: una cesión con partidos oficiales en otro club rompe la marca, pero estar cedido sin jugar no. Solo sus hijos directos entran a los 14 años en la cantera de ese club, aunque el padre trabaje después de staff, presidente, agente o médico en otro sitio; un nieto solo entra así si su propio padre también es one-club man, y un precontrato firmado con otro club manda y no se teletransporta a nadie. Al actualizar, los hijos directos de 14 a 17 años que estén en una cantera ajena sin precontrato ni fichaje independiente vuelven a la cantera one-club de su padre. La ficha del padre lo dice claro y la del hijo explica por qué está ahí; en Leyendas de cada club salen sus one-club men con años, partidos, títulos e hijos que entraron. Llega el vestuario vivo: líderes, cracks, canteranos, veteranos y rebeldes, orgullo de cantera, armonía y moral visibles; vender al capitán o a un crack enfada al grupo, sentar al crack sano le baja la moral y subir canteranos llena de orgullo, también en la IA. Instalaciones claras en Finanzas: cantera, gimnasio, clínica y estadio, niveles 1 a 3, coste y mantenimiento a la vista; la cantera ayuda al Sub21 y al Sub25, el gimnasio quita cansancio, la clínica acorta lesiones y el estadio da más taquilla, sin regalar media a nadie, y la IA también mejora las suyas. Agencias de un vistazo: quién la lleva, clientes estrella y clubes que la quieren o la odian. Rankings ordenados: Sub21 temporada y siempre lado a lado, Sub25 temporada y siempre lado a lado y Global histórico abajo del todo. Y arreglado el botón de Agencias en Más, que enseñaba código en vez de su nombre, con auditoría de textos visibles en español e inglés. Tu partida se conserva y migra sola.'],
@@ -30836,6 +30837,7 @@ function rechazarOfertaStaff(i){
  modal('<h2>🧠 Se queda</h2><p>'+esc(o.nombre)+' se queda: le mejoras el sueldo un 15% y su contrato queda en al menos 2 temporadas.</p>');
 }
 const DIARIO_EN={
+'0.7.1':'National team records by category, clean and fair. On every national team, the Records tab now has Global, Senior, U21, U19 and U17 buttons: each view shows only its own records, labelled with their category, never mixing a U17 debut with a Senior one. Per category: caps, goals, assists, youngest and oldest debut in that category, years called up, tournaments, titles, captaincies, clean sheets, penalties saved, hat-tricks, goals in one match, scoring streak, MVP awards and cards. Senior only: reaching 50 caps and 25 goals youngest, scoring on debut and on caps 50 and 100, goals and matches against the same opponent, fastest goal and seasons scoring in a row. Global sums every category with no age records that mix them: total international caps and goals, playing in all 4 categories, years between first and last match, call-ups without a debut, dynasty with most internationals, brothers at once, family with most country goals and internationals from one club in a squad. Player cards also split stats by category. Your existing data is reused; whatever was not counted per category starts counting now, with nothing invented. Your save is kept and migrates on its own.',
 '0.7.0':'National teams arrive! 12 countries — Spain, France, Italy, England, Germany, Brazil, Japan, Netherlands, South Korea, China, Russia and United States — with all 400 players assigned a nation and sons inheriting their father nation. U17, U19, U21 and Senior categories with 23-man squads picked by overall, form and minutes: a young star can jump straight to the Senior team. International breaks with friendlies, nations league and the major tournament every 4 seasons; youth tournaments every 2. Live national ranking, staff only from the same nation, international gala awards, national legends with hard metrics, all-time XI for every country and every club, and nation and country records. The market now filters by nation and every player card shows his flag and international caps and goals. Your save is kept and migrates on its own.',
 '0.6.0':'A huge update: a livelier world and more economy! Agencies now merge, split, buy each other, go bankrupt and poach young clients, with history and news; a rebel still never sets foot in a loyal agency. The academy grows to 120 places: U21 and U25 call up the best available players with rotation while the rest train, with filters by age, overall, position, pre-contract and father. The U21 Youth Cup arrives, plus the pre-season academy tournament and the best academy of the year award for minutes, promotions, pre-contracts and stars. Truly living economy: TV cycles, sponsors rising or falling with success or scandal, debt and a soft wage limit with veto, gate money by rival, streak, price, stadium and fan memory, personal brands for stars and rich presidents who inject money until they tire. Scouts warn about fathers at risk, shark agencies and academy players who want to leave. Signing from another country needs adaptation, helped by the psychologist and captain. Every club gets a museum with trophies, one-club men, dynasties, historic matches and idols, and fans remember if you sell idols or promote academy players. And in the Market you can now search ages 14 to 36, exact or by range, combining position, overall, agency and club. Your save is kept and migrates on its own.',
 '0.5.6':'One-club men, a living dressing room and real facilities! If a player played his whole footballing life for the same club, he is a one-club man: a loan with official matches elsewhere breaks it, but being loaned without playing does not. Only his direct children join that club academy at 14, even if their father later works as staff, president, agent or doctor somewhere else; a grandchild only joins this way if his own father is also a one-club man, and a signed pre-contract with another club wins, so nobody is teleported. On updating, direct children aged 14 to 17 in another academy with no pre-contract or independent signing return to their father one-club academy. The father card says it clearly and the child card explains why he is there; each club Legends section lists its one-club men with years, matches, titles and children who joined. The living dressing room arrives: leaders, stars, academy players, veterans and rebels, academy pride, visible harmony and morale; selling the captain or a star angers the group, benching a fit star lowers his morale and promoting academy players fills the room with pride, AI included. Clear facilities in Finances: academy, gym, clinic and stadium, levels 1 to 3, cost and upkeep in plain sight; the academy helps the U21s and U25s, the gym cuts tiredness, the clinic shortens injuries and the stadium brings more gate money, without gifting anyone overall, and the AI improves its own too. Agencies at a glance: who runs it, star clients and clubs that love or hate it. Rankings reordered: U21 season and all-time side by side, U25 season and all-time side by side and All-time global right at the bottom. And the Agencies button in More is fixed, it showed code instead of its name, with an audit of visible texts in Spanish and English. Your save is kept and migrates on its own.',
@@ -39699,18 +39701,25 @@ const CAT_NOM070={sub17:['Sub17','U17'],sub19:['Sub19','U19'],sub21:['Sub21','U2
 const CAT_EDAD070={sub17:17,sub19:19,sub21:21,abs:99};
 const ROLES_SEL070=[['selAbs','Seleccionador absoluto','Senior head coach'],['selSub21','Seleccionador Sub21','U21 head coach'],['selSub19','Seleccionador Sub19','U19 head coach'],['selSub17','Seleccionador Sub17','U17 head coach'],['segundo','Segundo entrenador','Assistant coach'],['prepPor','Preparador de porteros','Goalkeeping coach'],['ojeador','Ojeador de selección','National scout'],['psicologo','Psicólogo de selección','National psychologist']];
 const CLUB_PAIS070=['ESP','GER','FRA','ESP','ITA','ENG','FRA','ESP','ITA','ENG','ESP','ESP','ESP','ESP','ESP','ENG','ITA','ENG','ENG','GER'];
-let selPais070='ESP',selCat070='abs',selTab070='plantilla';
+let selPais070='ESP',selCat070='abs',selTab070='plantilla',selRecCat071='global';
 function pais070(id){return PAISES070.find(p=>p.id===id)||PAISES070[0]}
 function nomPais070(id){const p=pais070(id);return L(p.es,p.en)}
 function bandera070(id){return pais070(id).flag}
-function selStatsVacio070(){return {pj:0,gol:0,asi:0,pv:0,ama:0,roj:0,penPar:0,tit:0,mvp:0,hat:0,sinPerder:0}}
+function selStatsVacio070(){return {pj:0,gol:0,asi:0,pv:0,ama:0,roj:0,penPar:0,tit:0,mvp:0,hat:0,sinPerder:0,
+ debutEdad:null,debutTemp:null,ultimoTemp:null,temporadas:[],capitanias:0,torneos:0,titulos:0,
+ racha:0,rachaMax:0,golPartidoMax:0,temporadasGol:[],conv:0,sinDebutar:0,debutGol:false,vs:{},
+ edad50pj:null,edad25gol:null,golRapido:null,edadTituloMin:null,edadTituloMax:null}}
 function asegurarSelJugador070(p){
  if(!p)return p;
  if(!p.sel)p.sel={cats:{sub17:selStatsVacio070(),sub19:selStatsVacio070(),sub21:selStatsVacio070(),abs:selStatsVacio070()},
   debut:null,debutEdad:null,ultimo:null,temporadas:[],capitanias:0,convocatorias:0,sinDebutar:0,
   vs:{},rachaGol:0,rachaGolMax:0,golesPartidoMax:0,xiIdeal:0,premios:0,titulos:0,torneos:0,torneosAbs:0,
   finalTitular:false,debutGol:false,gol50:false,gol100:false,temporadasGol:[],clubesSel:0,leyendaSel:false};
- CATS070.forEach(c=>{if(!p.sel.cats[c])p.sel.cats[c]=selStatsVacio070()});
+ CATS070.forEach(c=>{
+  if(!p.sel.cats[c])p.sel.cats[c]=selStatsVacio070();
+  const st=p.sel.cats[c],vacio=selStatsVacio070();
+  Object.keys(vacio).forEach(k=>{if(st[k]==null)st[k]=vacio[k]});
+ });
  if(!p.selTemp)p.selTemp={pj:0,gol:0,asi:0,pv:0,ama:0,roj:0,penPar:0,tit:0,mvp:0,hat:0,sinPerder:0,conv:0};
  if(!p.selTorneo)p.selTorneo={pj:0,gol:0,pv:0};
  return p;
@@ -39826,6 +39835,23 @@ function convocatorias070(G){
    res[cat][pa.id]=sel;
   });
  });
+ // 0.7.1: récords de convocatoria (hermanos a la vez / mismo club)
+ PAISES070.forEach(pa=>{
+  const P=G.sel070.paises[pa.id];
+  CATS070.forEach(cat=>{
+   const lista=res[cat][pa.id].filter(x=>!x.esOculto);
+   const porPadre={},porClub={};
+   lista.forEach(x=>{
+    if(x.padrePid!=null)porPadre[x.padrePid]=(porPadre[x.padrePid]||0)+1;
+    if(x.equipo!=null)porClub[x.equipo]=(porClub[x.equipo]||0)+1;
+   });
+   const mh=Math.max(0,...Object.values(porPadre));
+   if(mh>(P.maxHermanos071||0))P.maxHermanos071=mh;
+   Object.entries(porClub).forEach(([club,n])=>{
+    if(n>((P.maxClub071&&P.maxClub071.n)||0))P.maxClub071={n:n,club:+club,cat:cat};
+   });
+  });
+ });
  G.sel070.ultimaConv={temporada:G.temporada,jornada:G.jornada,
   datos:Object.fromEntries(CATS070.map(c=>[c,Object.fromEntries(PAISES070.map(pa=>[pa.id,res[c][pa.id].map(p=>p.pid)]))]))};
  return res;
@@ -39876,10 +39902,16 @@ function registrarPartidoSeleccion070(G,cat,localId,visitId,conv,opts){
    goleadores.push({pid:goleador.pid,n:goleador.n,pais:goleador.nacion});
    if(!goleador.esOculto){
     asegurarSelJugador070(goleador);
-    goleador.sel.cats[cat].gol++;goleador.selTemp.gol++;
+    const gst=goleador.sel.cats[cat];
+    gst.gol++;goleador.selTemp.gol++;
     if(opts.torneo)goleador.selTorneo.gol++;
     if(!goleador.sel.vs[rivalId])goleador.sel.vs[rivalId]={pj:0,gol:0};
     goleador.sel.vs[rivalId].gol++;
+    if(!gst.vs[rivalId])gst.vs[rivalId]={pj:0,gol:0};
+    gst.vs[rivalId].gol++;
+    const minuto=ri(1,90);
+    if(gst.golRapido==null||minuto<gst.golRapido)gst.golRapido=minuto;
+    if(gst.gol===25&&gst.edad25gol==null)gst.edad25gol=goleador.edad;
    }
    const asistentes=once.filter(p=>p!==goleador&&p.l!=='POR');
    if(asistentes.length&&rnd()<0.72){
@@ -39890,12 +39922,18 @@ function registrarPartidoSeleccion070(G,cat,localId,visitId,conv,opts){
   convPais.forEach(p=>{
    if(p.esOculto)return;
    asegurarSelJugador070(p);
-   p.sel.convocatorias++;p.selTemp.conv++;
-   if(!once.includes(p)){p.sel.sinDebutar++;return}
+   p.sel.convocatorias++;p.selTemp.conv++;p.sel.cats[cat].conv++;
+   if(!once.includes(p)){p.sel.sinDebutar++;p.sel.cats[cat].sinDebutar++;return}
    const st=p.sel.cats[cat];
    st.pj++;st.tit++;p.selTemp.pj++;p.selTemp.tit++;
    if(!p.sel.vs[rivalId])p.sel.vs[rivalId]={pj:0,gol:0};
    p.sel.vs[rivalId].pj++;
+   if(!st.vs[rivalId])st.vs[rivalId]={pj:0,gol:0};
+   st.vs[rivalId].pj++;
+   if(st.debutTemp==null){st.debutTemp=G.temporada;st.debutEdad=p.edad;if(golesPor[p.pid])st.debutGol=true}
+   st.ultimoTemp=G.temporada;
+   if(!st.temporadas.includes(G.temporada))st.temporadas.push(G.temporada);
+   if(st.pj===50&&st.edad50pj==null)st.edad50pj=p.edad;
    if(recibidos===0){st.pv++;p.selTemp.pv++;if(opts.torneo)p.selTorneo.pv++}
    if(opts.torneo)p.selTorneo.pj++;
    const gano=goles>recibidos||(penaltis&&((p.nacion===localId&&penaltis[0]>penaltis[1])||(p.nacion===visitId&&penaltis[1]>penaltis[0])));
@@ -39906,11 +39944,14 @@ function registrarPartidoSeleccion070(G,cat,localId,visitId,conv,opts){
    if(golesPor[p.pid]){
     p.sel.rachaGol++;p.sel.rachaGolMax=Math.max(p.sel.rachaGolMax,p.sel.rachaGol);
     p.sel.golesPartidoMax=Math.max(p.sel.golesPartidoMax,golesPor[p.pid]);
+    st.racha++;st.rachaMax=Math.max(st.rachaMax,st.racha);
+    st.golPartidoMax=Math.max(st.golPartidoMax,golesPor[p.pid]);
     if(golesPor[p.pid]>=3){st.hat++;p.selTemp.hat++}
     if(!p.sel.temporadasGol.includes(G.temporada))p.sel.temporadasGol.push(G.temporada);
-    if(st.pj===50)p.sel.gol50=true;
-    if(st.pj===100)p.sel.gol100=true;
-   }else p.sel.rachaGol=0;
+    if(!st.temporadasGol.includes(G.temporada))st.temporadasGol.push(G.temporada);
+    if(cat==='abs'&&st.pj===50)p.sel.gol50=true;
+    if(cat==='abs'&&st.pj===100)p.sel.gol100=true;
+   }else{p.sel.rachaGol=0;st.racha=0}
    if(rnd()<0.09){st.ama++;p.selTemp.ama++}
    if(rnd()<0.008){st.roj++;p.selTemp.roj++}
    if(p.l==='POR'&&rnd()<0.10){st.penPar++;p.selTemp.penPar++}
@@ -39920,7 +39961,7 @@ function registrarPartidoSeleccion070(G,cat,localId,visitId,conv,opts){
     noticia060(G,'🚑 '+p.n+' se lesiona con '+nomPais070(p.nacion)+' en el parón internacional.',
      '🚑 '+p.n+' is injured with '+pais070(p.nacion).en+' on international duty.',false)}
   });
-  if(capitan&&!capitan.esOculto){asegurarSelJugador070(capitan);capitan.sel.capitanias++}
+  if(capitan&&!capitan.esOculto){asegurarSelJugador070(capitan);capitan.sel.capitanias++;capitan.sel.cats[cat].capitanias++}
  };
  procesar(onceL,convL,gl,visitId,capL,gv);
  procesar(onceV,convV,gv,localId,capV,gl);
@@ -39967,6 +40008,13 @@ function jugarTorneoRonda070(G,cat,conv){
  const T=torneoSeleccion070(G,cat),S=G.sel070;
  const nombreTorneo=cat==='abs'?L('Torneo grande','Major tournament'):L('Torneo ','Tournament ')+L(CAT_NOM070[cat][0],CAT_NOM070[cat][1]);
  if(T.fase<3){
+  if(!T.contado071){
+   T.contado071=true;
+   PAISES070.forEach(pa=>conv[cat][pa.id].forEach(p=>{
+    if(p.esOculto)return;asegurarSelJugador070(p);
+    p.sel.torneos++;p.sel.cats[cat].torneos++;if(cat==='abs')p.sel.torneosAbs++;
+   }));
+  }
   // fase de grupos: 3 jornadas, todos contra todos en cada grupo
   const parejas=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]][T.fase];
   T.grupos.forEach(grupo=>{
@@ -40016,12 +40064,14 @@ function jugarTorneoRonda070(G,cat,conv){
    const once=onceSeleccion070(conv[cat][paisId]);
    conv[cat][paisId].forEach(p=>{
     if(p.esOculto)return;asegurarSelJugador070(p);
-    p.sel.torneos++;if(cat==='abs')p.sel.torneosAbs++;
     if(paisId===campeon){
-     p.sel.titulos++;
+     p.sel.titulos++;p.sel.cats[cat].titulos++;
+     const cst=p.sel.cats[cat];
+     if(cst.edadTituloMin==null||p.edad<cst.edadTituloMin)cst.edadTituloMin=p.edad;
+     if(cst.edadTituloMax==null||p.edad>cst.edadTituloMax)cst.edadTituloMax=p.edad;
      registrarPalmares(p,{tipo:'seleccion',temporada:G.temporada,club:null,
       nombre:nombreTorneo+' '+nomPais070(paisId),nombreEn:(cat==='abs'?'Major tournament ':'Tournament ')+pais070(paisId).en});
-     if(once.includes(p))p.sel.finalTitular=true;
+     if(cat==='abs'&&once.includes(p))p.sel.finalTitular=true;
     }
    });
   });
@@ -40180,24 +40230,30 @@ function premiosSeleccionGala070(G){
 function totalesSel070(p){
  asegurarSelJugador070(p);
  const t=selStatsVacio070();
- CATS070.forEach(c=>{Object.keys(t).forEach(k=>t[k]+=p.sel.cats[c][k]||0)});
+ CATS070.forEach(c=>{['pj','gol','asi','pv','ama','roj','penPar','tit','mvp','hat','sinPerder','capitanias','torneos','titulos','conv','sinDebutar'].forEach(k=>t[k]+=p.sel.cats[c][k]||0)});
  return t;
 }
 function seleccionHTMLJugador070(p){
  if(!p||p.esOculto)return '';
  asegurarSelJugador070(p);
- const t=totalesSel070(p),abs=p.sel.cats.abs;
+ const t=totalesSel070(p);
  let h='<p><span class="pill">'+bandera070(p.nacion)+' '+esc(nomPais070(p.nacion))+'</span>';
  if(esLeyendaSeleccion070(p))h+=' <span class="pill">🌟 '+L('Leyenda de su selección','National team legend')+'</span>';
  h+='</p>';
  if(t.pj>0){
-  h+='<div class="card"><h3>'+bandera070(p.nacion)+' '+L('Selección','National team')+'</h3>'
-   +'<p>'+L('Absoluta','Senior')+': <b>'+abs.pj+'</b> '+L('partidos','matches')+' · <b>'+abs.gol+'</b> '+L('goles','goals')
-   +' · '+abs.asi+' '+L('asistencias','assists')+(p.l==='POR'?' · '+abs.pv+' '+L('porterías a cero','clean sheets'):'')+'</p>'
-   +'<p class="mut">'+CATS070.slice(0,3).map(c=>L(CAT_NOM070[c][0],CAT_NOM070[c][1])+': '+p.sel.cats[c].pj+'/'+p.sel.cats[c].gol).join(' · ')
-   +' · '+L('Total','Total')+': '+t.pj+'/'+t.gol
-   +(p.sel.debut!=null?' · '+L('Debut','Debut')+' '+anoTemporada(p.sel.debut)+' ('+p.sel.debutEdad+' '+L('años','y.o.')+')':'')
-   +(p.sel.titulos?' · 🏆 '+p.sel.titulos:'')+(p.sel.capitanias?' · 🧢 '+p.sel.capitanias:'')+'</p></div>';
+  h+='<div class="card"><h3>'+bandera070(p.nacion)+' '+L('Selección por categoría','National team by category')+'</h3>'
+   +['abs','sub21','sub19','sub17'].map(c=>{
+     const st=p.sel.cats[c];
+     if(!st.pj)return '';
+     return '<p><b>'+L(CAT_NOM070[c][0],CAT_NOM070[c][1])+':</b> '+st.pj+' '+L('partidos','matches')
+      +' · '+st.gol+' '+L('goles','goals')+' · '+st.asi+' '+L('asistencias','assists')
+      +(p.l==='POR'?' · '+st.pv+' '+L('porterías a cero','clean sheets'):'')
+      +(st.capitanias?' · 🧢 '+st.capitanias:'')+(st.titulos?' · 🏆 '+st.titulos:'')
+      +(st.debutTemp!=null?' <span class="mut">('+L('debut','debut')+' '+anoTemporada(st.debutTemp)+', '+st.debutEdad+' '+L('años','y.o.')+')</span>':'')
+      +'</p>';
+    }).join('')
+   +'<p class="mut">'+L('Total internacional','International total')+': '+t.pj+' '+L('partidos','matches')
+   +' · '+t.gol+' '+L('goles','goals')+'</p></div>';
  }
  return h;
 }
@@ -40249,68 +40305,90 @@ function xiHistoricoClubHTML070(e){
     return pj+' '+L('partidos','matches')+' · '+gol+' '+L('goles','goals');
    })+'</div>';
 }
-function recordsPais070(G,paisId){
+function recordsPais071(G,paisId,vista){
+ vista=vista||'global';
  const gente=personas070(G).filter(p=>!p.esOculto&&p.nacion===paisId&&p.sel);
+ gente.forEach(p=>asegurarSelJugador070(p));
  const top=(val,fmt,asc)=>{
   const arr=gente.map(p=>({p:p,v:val(p)})).filter(x=>x.v!=null&&x.v>0)
    .sort((a,b)=>asc?a.v-b.v:b.v-a.v).slice(0,3);
   return arr.map(x=>esc(nombreLista(x.p))+' ('+fmt(x.v,x.p)+')').join(' · ')||'—';
  };
- const abs=p=>p.sel.cats.abs,tot=p=>totalesSel070(p);
+ const anos=v=>v+' '+L('años','y.o.');
+ if(vista!=='global'){
+  const cat=vista,st=p=>p.sel.cats[cat];
+  const suf=' · '+L(CAT_NOM070[cat][0],CAT_NOM070[cat][1]);
+  const R=[
+   [L('Más partidos','Most caps')+suf,top(p=>st(p).pj,v=>v)],
+   [L('Más goles','Most goals')+suf,top(p=>st(p).gol,v=>v)],
+   [L('Más asistencias','Most assists')+suf,top(p=>st(p).asi,v=>v)],
+   [L('Debut más joven','Youngest debut')+suf,top(p=>st(p).debutEdad,anos,true)],
+   [L('Debut más viejo','Oldest debut')+suf,top(p=>st(p).debutEdad,anos)],
+   [L('Más años convocado','Most years called up')+suf,top(p=>st(p).temporadas.length,v=>v)],
+   [L('Más torneos','Most tournaments')+suf,top(p=>st(p).torneos,v=>v)],
+   [L('Más títulos con su país','Most titles with country')+suf,top(p=>st(p).titulos,v=>v)],
+   [L('Más veces capitán','Most times captain')+suf,top(p=>st(p).capitanias,v=>v)],
+   [L('Porterías a cero (porteros)','Clean sheets (goalkeepers)')+suf,top(p=>p.l==='POR'?st(p).pv:0,v=>v)],
+   [L('Penaltis parados (porteros)','Penalties saved (goalkeepers)')+suf,top(p=>p.l==='POR'?st(p).penPar:0,v=>v)],
+   [L('Hat-tricks','Hat-tricks')+suf,top(p=>st(p).hat,v=>v)],
+   [L('Goles en un partido','Goals in one match')+suf,top(p=>st(p).golPartidoMax,v=>v)],
+   [L('Partidos seguidos marcando','Matches scoring in a row')+suf,top(p=>st(p).rachaMax,v=>v)],
+   [L('MVP','MVP awards')+suf,top(p=>st(p).mvp,v=>v)],
+   [L('Tarjetas','Cards')+suf,top(p=>st(p).ama+st(p).roj*2,v=>v)],
+  ];
+  if(cat==='abs'){
+   R.push(
+   [L('Llegó antes a 50 partidos','Youngest to 50 caps')+suf,top(p=>st(p).edad50pj,anos,true)],
+   [L('Llegó antes a 25 goles','Youngest to 25 goals')+suf,top(p=>st(p).edad25gol,anos,true)],
+   [L('Marcó en debut, partido 50 y 100','Scored on debut, cap 50 and 100')+suf,
+    gente.filter(p=>st(p).debutGol&&p.sel.gol50&&p.sel.gol100).map(p=>esc(nombreLista(p))).join(' · ')||'—'],
+   [L('Más goles contra un mismo rival','Most goals vs one opponent')+suf,
+    top(p=>Math.max(0,...Object.values(st(p).vs||{}).map(v=>v.gol||0)),v=>v)],
+   [L('Más partidos contra un mismo rival','Most matches vs one opponent')+suf,
+    top(p=>Math.max(0,...Object.values(st(p).vs||{}).map(v=>v.pj||0)),v=>v)],
+   [L('Gol más rápido','Fastest goal')+suf,top(p=>st(p).golRapido,v=>L('minuto ','minute ')+v,true)],
+   [L('Temporadas seguidas marcando','Seasons scoring in a row')+suf,top(p=>st(p).temporadasGol.length,v=>v)]);
+  }
+  return R;
+ }
+ // Global: suma de categorías, sin récords de edad
+ const tot=p=>totalesSel070(p);
  const familias={};
  gente.forEach(p=>{
   const clave=p.apellido||p.n;
-  if(!familias[clave])familias[clave]={n:0,gol:0,miembros:[]};
-  if(tot(p).pj>0){familias[clave].n++;familias[clave].gol+=abs(p).gol;familias[clave].miembros.push(p)}
+  if(!familias[clave])familias[clave]={n:0,gol:0};
+  if(tot(p).pj>0){familias[clave].n++;familias[clave].gol+=tot(p).gol}
  });
- const famTop=Object.entries(familias).sort((a,b)=>b[1].n-a[1].n).slice(0,3)
+ const famTop=Object.entries(familias).filter(([,v])=>v.n>0).sort((a,b)=>b[1].n-a[1].n).slice(0,3)
   .map(([k,v])=>esc(k)+' ('+v.n+')').join(' · ')||'—';
- const famGol=Object.entries(familias).sort((a,b)=>b[1].gol-a[1].gol).slice(0,3)
+ const famGol=Object.entries(familias).filter(([,v])=>v.gol>0).sort((a,b)=>b[1].gol-a[1].gol).slice(0,3)
   .map(([k,v])=>esc(k)+' ('+v.gol+')').join(' · ')||'—';
- const hermanos=gente.filter(p=>p.padrePid!=null&&tot(p).pj>0);
- const porPadre={};hermanos.forEach(p=>{porPadre[p.padrePid]=(porPadre[p.padrePid]||0)+1});
- const maxHermanos=Math.max(0,...Object.values(porPadre));
- const R=[
-  [L('Más partidos (Absoluta)','Most caps (Senior)'),top(p=>abs(p).pj,v=>v)],
-  [L('Más goles (Absoluta)','Most goals (Senior)'),top(p=>abs(p).gol,v=>v)],
-  [L('Más asistencias','Most assists'),top(p=>abs(p).asi,v=>v)],
-  [L('Debut más joven','Youngest debut'),top(p=>p.sel.debutEdad,v=>v+' '+L('años','y.o.'),true)],
-  [L('Debut más viejo','Oldest debut'),top(p=>p.sel.debutEdad,v=>v+' '+L('años','y.o.'))],
-  [L('Más años convocado','Most years called up'),top(p=>p.sel.temporadas.length,v=>v)],
-  [L('Más torneos','Most tournaments'),top(p=>p.sel.torneos,v=>v)],
-  [L('Más títulos con su país','Most titles with country'),top(p=>p.sel.titulos,v=>v)],
-  [L('Más veces capitán','Most times captain'),top(p=>p.sel.capitanias,v=>v)],
-  [L('Porterías a cero (porteros)','Clean sheets (goalkeepers)'),top(p=>p.l==='POR'?abs(p).pv:0,v=>v)],
-  [L('Penaltis parados','Penalties saved'),top(p=>abs(p).penPar,v=>v)],
-  [L('Racha marcando','Scoring streak'),top(p=>p.sel.rachaGolMax,v=>v)],
-  [L('Goles en un partido','Goals in one match'),top(p=>p.sel.golesPartidoMax,v=>v)],
-  [L('Hat-tricks internacionales','International hat-tricks'),top(p=>tot(p).hat,v=>v)],
-  [L('Veces XI ideal internacional','International XI appearances'),top(p=>p.sel.xiIdeal,v=>v)],
-  [L('Premios Gala internacional','International gala awards'),top(p=>p.sel.premios,v=>v)],
-  [L('Convocatorias sin debutar','Call-ups without debut'),top(p=>p.sel.sinDebutar,v=>v)],
-  [L('Años entre primer y último partido','Years between first and last match'),
-   top(p=>p.sel.debut!=null&&p.sel.ultimo!=null?p.sel.ultimo-p.sel.debut+1:0,v=>v)],
-  [L('Debut con gol más joven','Youngest scoring debut'),
-   top(p=>p.sel.debutGol?p.sel.debutEdad:0,v=>v+' '+L('años','y.o.'),true)],
-  [L('Titularidades','Starts'),top(p=>abs(p).tit,v=>v)],
-  [L('Partidos sin perder de titular','Unbeaten as starter'),top(p=>abs(p).sinPerder,v=>v)],
-  [L('MVP internacional','International MVP awards'),top(p=>tot(p).mvp,v=>v)],
-  [L('Tarjetas','Cards'),top(p=>abs(p).ama+abs(p).roj*2,v=>v)],
-  [L('Temporadas seguidas marcando','Seasons scoring in a row'),top(p=>p.sel.temporadasGol.length,v=>v)],
-  [L('Dinastía con más internacionales','Dynasty with most internationals'),famTop],
-  [L('Familia con más goles con su país','Family with most country goals'),famGol],
-  [L('Más hermanos internacionales a la vez','Most international brothers at once'),maxHermanos?String(maxHermanos):'—'],
+ const P=G.sel070&&G.sel070.paises[paisId];
+ const maxClub=P&&P.maxClub071;
+ return [
+  [L('Más partidos internacionales totales','Most total international caps'),top(p=>tot(p).pj,v=>v)],
+  [L('Más goles internacionales totales','Most total international goals'),top(p=>tot(p).gol,v=>v)],
+  [L('Más asistencias internacionales totales','Most total international assists'),top(p=>tot(p).asi,v=>v)],
   [L('Jugó en las 4 categorías','Played in all 4 categories'),
    gente.filter(p=>CATS070.every(c=>p.sel.cats[c].pj>0)).map(p=>esc(nombreLista(p))).join(' · ')||'—'],
-  [L('Marcó en debut, partido 50 y 100','Scored on debut, cap 50 and 100'),
-   gente.filter(p=>p.sel.debutGol&&p.sel.gol50&&p.sel.gol100).map(p=>esc(nombreLista(p))).join(' · ')||'—'],
-  [L('Más goles contra un mismo rival','Most goals vs one opponent'),
-   top(p=>Math.max(0,...Object.values(p.sel.vs||{}).map(v=>v.gol||0)),v=>v)],
-  [L('Más partidos contra un mismo rival','Most matches vs one opponent'),
-   top(p=>Math.max(0,...Object.values(p.sel.vs||{}).map(v=>v.pj||0)),v=>v)],
+  [L('Años entre primer y último partido internacional','Years between first and last international'),
+   top(p=>{
+    const temps=CATS070.map(c=>p.sel.cats[c]).filter(x=>x.debutTemp!=null);
+    if(temps.length)return Math.max(...temps.map(x=>x.ultimoTemp||x.debutTemp))-Math.min(...temps.map(x=>x.debutTemp))+1;
+    return p.sel.debut!=null&&p.sel.ultimo!=null?p.sel.ultimo-p.sel.debut+1:0;
+   },v=>v)],
+  [L('Convocatorias sin debutar','Call-ups without a debut'),top(p=>tot(p).sinDebutar,v=>v)],
+  [L('Veces XI ideal internacional','International XI appearances'),top(p=>p.sel.xiIdeal,v=>v)],
+  [L('Premios Gala internacional','International gala awards'),top(p=>p.sel.premios,v=>v)],
+  [L('Dinastía con más internacionales','Dynasty with most internationals'),famTop],
+  [L('Familia con más goles con su país','Family with most country goals'),famGol],
+  [L('Más hermanos internacionales a la vez','Most international brothers at once'),
+   P&&P.maxHermanos071?String(P.maxHermanos071):'—'],
+  [L('Internacionales de un mismo club en una convocatoria','Internationals from one club in a squad'),
+   maxClub?maxClub.n+' · '+esc((G.equipos[maxClub.club]||{}).short||'')+' · '+L(CAT_NOM070[maxClub.cat][0],CAT_NOM070[maxClub.cat][1]):'—'],
  ];
- return R;
 }
+function recordsPais070(G,paisId){return recordsPais071(G,paisId,'abs')}
 function recordsCompeticion070(G){
  const S=asegurarSelecciones070(G);
  const paisTop=(val,fmt)=>{
@@ -40335,11 +40413,13 @@ function recordsCompeticion070(G){
   [L('Mayor subida en el ranking','Biggest ranking climb'),
    paisTop((P,id)=>S.subidaMax[id]||0,v=>'+'+v)],
   [L('Campeón más joven','Youngest champion'),
-   gente.filter(p=>p.sel.titulos>0).sort((a,b)=>a.edad-b.edad).slice(0,3)
-    .map(p=>esc(nombreLista(p))+' ('+p.edad+')').join(' · ')||'—'],
+   gente.map(p=>({p:p,v:Math.min(...CATS070.map(c=>p.sel.cats[c].edadTituloMin).filter(v=>v!=null),999)}))
+    .filter(x=>x.v<999).sort((a,b)=>a.v-b.v).slice(0,3)
+    .map(x=>esc(nombreLista(x.p))+' ('+x.v+')').join(' · ')||'—'],
   [L('Campeón más viejo','Oldest champion'),
-   gente.filter(p=>p.sel.titulos>0).sort((a,b)=>b.edad-a.edad).slice(0,3)
-    .map(p=>esc(nombreLista(p))+' ('+p.edad+')').join(' · ')||'—'],
+   gente.map(p=>({p:p,v:Math.max(...CATS070.map(c=>p.sel.cats[c].edadTituloMax).filter(v=>v!=null),0)}))
+    .filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3)
+    .map(x=>esc(nombreLista(x.p))+' ('+x.v+')').join(' · ')||'—'],
  ];
 }
 function vistaSelecciones(){
@@ -40407,8 +40487,13 @@ function vistaSelecciones(){
      +'"><div style="flex:1"><b>'+esc(nombreLista(p))+'</b><div class="mut">'
      +p.sel.cats.abs.pj+' '+L('partidos','matches')+' · '+p.sel.cats.abs.gol+' '+L('goles','goals')+'</div></div></div>').join('')+'</div>';
  }else if(selTab070==='records'){
-  h+='<div class="card"><h3>📜 '+L('Récords de','Records of')+' '+esc(nomPais070(selPais070))+'</h3>'
-   +recordsPais070(G,selPais070).map(([nom,val])=>'<p><b>'+esc(nom)+':</b> '+val+'</p>').join('')+'</div>';
+  h+='<div class="row">'+[['global',L('Global','Global')],['abs',L('Absoluta','Senior')],
+    ['sub21',L('Sub21','U21')],['sub19',L('Sub19','U19')],['sub17',L('Sub17','U17')]]
+    .map(([id,nom])=>'<button class="btn small '+(selRecCat071===id?'':'sec')
+     +'" onclick="selRecCat071=\''+id+'\';render()">'+nom+'</button>').join('')+'</div>';
+  h+='<div class="card"><h3>📜 '+L('Récords de','Records of')+' '+esc(nomPais070(selPais070))
+   +' · '+(selRecCat071==='global'?L('Global','Global'):L(CAT_NOM070[selRecCat071][0],CAT_NOM070[selRecCat071][1]))+'</h3>'
+   +recordsPais071(G,selPais070,selRecCat071).map(([nom,val])=>'<p><b>'+esc(nom)+':</b> '+val+'</p>').join('')+'</div>';
   h+='<div class="card"><h3>🌍 '+L('Récords de competiciones de naciones','Nation competition records')+'</h3>'
    +recordsCompeticion070(G).map(([nom,val])=>'<p><b>'+esc(nom)+':</b> '+val+'</p>').join('')+'</div>';
  }else{
@@ -40445,9 +40530,9 @@ AYUDA.push(['selecciones','🌍 Selecciones',
  '<p>Hay <b>12 selecciones</b>: España, Francia, Italia, Inglaterra, Alemania, Brasil, Japón, Países Bajos, Corea del Sur, China, Rusia y Estados Unidos. Cada jugador tiene su <b>nación</b> en la ficha y los hijos heredan la del padre.</p>'
  +'<p>Categorías <b>Sub17, Sub19, Sub21 y Absoluta</b>, con convocatorias de <b>23</b> (3 porteros, 8 defensas, 7 medios, 5 delanteros) por media, forma y minutos. Un crack joven puede saltar directo a la Absoluta. Nadie juega dos categorías a la vez. Si un país no llega en una posición, completa con <b>El Oculto</b> de esa nación.</p>'
  +'<p>Hay <b>parones internacionales</b> durante la temporada: amistosos, liga de naciones y el <b>torneo grande</b> de la Absoluta cada 4 temporadas (grupos, cuartos, semis y final). Las inferiores juegan su torneo cada 2. Ser internacional da prestigio, moral y empuje en premios, sin media gratis.</p>'
- +'<p>En <b>Más → Selecciones</b> están el ranking vivo, las plantillas por categoría, el staff (siempre de la propia nación), el <b>XI histórico</b> de cada país y los récords. Cada club tiene también su XI histórico en su museo. Leyenda de selección: 100 partidos, 50 goles, torneo grande ganado de titular en la final, 3 torneos grandes o 50 porterías a cero de portero.</p>']);
+ +'<p>En <b>Más → Selecciones</b> están el ranking vivo, las plantillas por categoría, el staff (siempre de la propia nación), el <b>XI histórico</b> de cada país y los récords por categoría (Global, Absoluta, Sub21, Sub19 y Sub17, sin mezclar categorías). Cada club tiene también su XI histórico en su museo. Leyenda de selección: 100 partidos, 50 goles, torneo grande ganado de titular en la final, 3 torneos grandes o 50 porterías a cero de portero.</p>']);
 AYUDA_EN.selecciones=['🌍 National teams',
  '<p>There are <b>12 national teams</b>: Spain, France, Italy, England, Germany, Brazil, Japan, Netherlands, South Korea, China, Russia and United States. Every player carries his <b>nation</b> on his card and sons inherit their father nation.</p>'
  +'<p>Categories <b>U17, U19, U21 and Senior</b>, with <b>23-man</b> squads (3 goalkeepers, 8 defenders, 7 midfielders, 5 forwards) picked by overall, form and minutes. A young star can jump straight to the Senior team. Nobody plays two categories at once. If a country is short in a position, <b>El Oculto</b> of that nation fills in.</p>'
  +'<p><b>International breaks</b> run through the season: friendlies, nations league and the Senior <b>major tournament</b> every 4 seasons (groups, quarters, semis and final). Youth teams play their tournament every 2. Being an international gives prestige, morale and an awards push, with no free overall.</p>'
- +'<p><b>More → National teams</b> holds the live ranking, squads by category, staff (always from the same nation), each country <b>all-time XI</b> and records. Every club also has its all-time XI in its museum. National legend: 100 caps, 50 goals, major tournament won as a final starter, 3 major tournaments or 50 goalkeeper clean sheets.</p>'];
+ +'<p><b>More → National teams</b> holds the live ranking, squads by category, staff (always from the same nation), each country <b>all-time XI</b> and the records by category (Global, Senior, U21, U19 and U17, never mixing categories). Every club also has its all-time XI in its museum. National legend: 100 caps, 50 goals, major tournament won as a final starter, 3 major tournaments or 50 goalkeeper clean sheets.</p>'];

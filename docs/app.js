@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.6.0 */
 const VERSION='0.6.0';
-const VERSION_CODE=73;
+const VERSION_CODE=74;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -23622,6 +23622,7 @@ function asegurarDatos(G){
  migrar069(G); // code69: leyenda de club dura, recalculada
  migrar071(G); // code71: núcleo Sub25 protegido y recuperado
  migrar073(G); // code73: trabajadores agencia casa solo familia o absorbidos
+ migrar074(G); // code74: ranking vivo, absorción automática y premios de agencia
  asegurarTopeCantera(G); // 0.6.0: cantera máximo 120
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
@@ -24625,6 +24626,7 @@ function procesarJornada(G,partidos){
  }
  G.ultimoTOTW={temporada:G.temporada,jornada:jornada,once:Object.fromEntries(Object.entries(totw).map(([l,ps])=>[l,ps.map(p=>p.pid)])),
   entrenador:mejorEntr?{n:mejorEntr.ent.n,equipo:mejorEntr.equipo.id,face:mejorEntr.ent.face,pts:mejorEntr.pts}:null};
+ actualizarRankingAgencias074(G,jornada); // code74: ranking vivo cada jornada
  // lesiones/sanciones bajan tras la jornada
  G.equipos.forEach(e=>e.jugadores.forEach(p=>{
   if(p.lesion>0&&!p._jugoJornada)p.lesion--;
@@ -24908,6 +24910,7 @@ function ficharSub21(G,p,comprador,precio,opts){
  G.traspasos.unshift({temporada:G.temporada,jornada:G.jornada,jugador:p.n,
   de:nombreCantera(p,origen),a:alPrimerEquipo?comprador.short:nombreCantera(p,comprador),precio:coste,cesion:false});
  asegurarOcultosClub(G,origen);asegurarOcultosClub(G,comprador);
+ registrarFichajeAgencia074(G,p,coste,'cantera');
  autoOnce(G,comprador);sincronizarCapitanes(G);
  prensa026(G,'🌱 El '+comprador.short+' ficha a '+nombreCompleto(p)+' ('+p.edad+' años, media '+p.media+') del '+nombreCantera(p,origen)+' por '+coste+' M de compensación'+(alPrimerEquipo?': sube directo al primer equipo.':': seguirá en su cantera.'),
   '🌱 '+comprador.short+' sign '+nombreCompleto(p)+' ('+p.edad+', overall '+p.media+') from '+nombreCantera(p,origen)+' for '+coste+' M compensation'+(alPrimerEquipo?': straight into the first team.':': he stays in their academy.'));
@@ -26861,6 +26864,7 @@ function intentarFichaje(G,p,comprador,oferta,cesion,opts){
   ingreso(G,vendedor,cesion?'cesiones':'ventas',oferta);
   if(agFich){ajustarRelacionAgencia(G,agFich,comprador.id,6);ajustarRelacionAgencia(G,agFich,vendedor.id,cesion?2:-3);registrarMovAgencia(G,agFich,nombreCompleto(p)+(cesion?' cedido al ':' ficha por el ')+comprador.short+' ('+oferta+' M, comisión '+fmtM(comision)+' M).',nombreCompleto(p)+(cesion?' loaned to ':' signs for ')+comprador.short+'.')}
   moverJugador(G,p,comprador,oferta,cesion,opts);
+  if(!cesion)registrarFichajeAgencia074(G,p,oferta,oferta>=clausulaDe(p)?'clausulazo':'fichaje');
   comprador.aficion=clamp(comprador.aficion+4,10,100);
   G.prensa.unshift((!cesion&&oferta>=clausulaDe(p)?'💎 ¡Cláusula pagada! ':'✍️ ¡Fichaje oficial! ')+p.n+' firma por el '+comprador.short+(cesion?' cedido':'')+' por '+oferta+' M con el dorsal '+p.d+'.');
   return {ok:true,msg:'¡Fichaje cerrado! '+p.n+' ya es del '+comprador.short+' con el dorsal '+p.d+'.'+(comision?' Comisión de su agencia ('+(agFich?agFich.nombre:'')+'): '+fmtM(comision)+' M.':'')};
@@ -26869,6 +26873,7 @@ function intentarFichaje(G,p,comprador,oferta,cesion,opts){
   const contra=Math.ceil(umbral);
   return {ok:false,contra:contra,msg:'El '+vendedor.short+' pide '+contra+' M por '+p.n+'.'};
  }
+ registrarNegociacion074(G,p,false,'fichaje');
  return {ok:false,msg:'El '+vendedor.short+' rechaza la oferta por '+p.n+'. Ni se sienta a negociar.'};
 }
 function inyeccionPresidente(G,motivo){
@@ -26962,6 +26967,7 @@ function fichajesIA(G){
    ingreso(G,comprador,esCesion?'cesiones':'fichajes',-coste);
    ingreso(G,G.equipos[p.equipo],esCesion?'cesiones':'ventas',coste);
    moverJugador(G,p,comprador,coste,esCesion,{opcion:esCesion&&rnd()<.5?precio:null,minutos:esCesion?(p.edad<=21?1500:p.edad<=25?1200:900):0});
+   if(!esCesion)registrarFichajeAgencia074(G,p,coste,'fichaje');
   }
  }
  // 0.5.1: la IA también ficha canteranos Sub21 de 19+ pagando
@@ -27482,6 +27488,7 @@ function finTemporada(G){
   if(d.tipo!=='entrenador')
    premiosHistorial.push({nombre:d.nombre,pid:ganador.pid!=null?ganador.pid:null,n:ganador.n,equipo:ganador.equipo,cifra:ganador.cifra});
  });
+ premiosAgenciasGala074(G).forEach(d=>detalle.push(d)); // code74: premios de agencia
  const porNombre=n=>detalle.find(d=>d.nombre===n);
  const balonD=porNombre('Balón de Oro'),botaD=porNombre('Bota de Oro'),guanteD=porNombre('Guante de Oro');
  // despedidas: se decide ahora quién se retira este verano para poder anunciarlo en la gala
@@ -27650,7 +27657,7 @@ function nuevaTemporada(G,decisiones){
   p.sub25St=statsVacias();if(!p.sub25Hist)p.sub25Hist=statsVacias()});
  podarGuardado(G);archivarDifuntos(G);
  asegurarPuestosNuevos(G);asegurarPuestos055(G);mejorarInstalacionesIA(G);reiniciarVestuariosTemporada(G);devolverHijosOneClub(G);asegurarTopeCantera(G);completarNucleoSub25(G); // code71
- cicloAgenciasAnual(G);cicloAgenciasVivas060(G);cicloCasa064(G);revisarPeriodicoAgencia067(G);economiaTemporada060(G);iniciarCopaJuvenil060(G);torneoCanterasPretemporada060(G);promesasDirectivaIA(G);
+ cicloAgenciasAnual(G);cicloAgenciasVivas060(G);cicloCasa064(G);reiniciarRankingAgencias074(G);revisarPeriodicoAgencia067(G); // code74: ranking a cero, sin guardar el pasadoeconomiaTemporada060(G);iniciarCopaJuvenil060(G);torneoCanterasPretemporada060(G);promesasDirectivaIA(G);
  repararPlantillas(G);
  G.equipos.forEach(e=>asegurarCapitania(G,e,{}));sincronizarCapitanes(G);
  G.calendario=crearCalendario(G.equipos);G.copa=crearCopa(G); // calendario normal cada temporada
@@ -29656,6 +29663,11 @@ function tarjetaGanadorGala(d){
   return p?'<div class="gala-grande">'+fichaHTML(p,{especial:true,tag:nombrePremio(d)})+'</div>':''}
  if(d.tipo==='entrenador')
   return '<div class="gala-grande">'+fichaStaffHTML({n:g.n,r:'entrenador',face:g.face},G.equipos[g.equipo],nombrePremio(d))+'</div>';
+ if(d.tipo==='agencia'||d.tipo==='agente'){
+  const ag=g.agenciaId!=null?G.agencias.find(a=>a.id===g.agenciaId):null;
+  const ico=ag&&AGENCIA_TIPOS[ag.tipo]?AGENCIA_TIPOS[ag.tipo].ico:'🕴️';
+  return '<div class="gala-equipo" style="border-top:8px solid #e8c15a"><div class="gala-equipo-nom">'+ico+' '+esc(g.n)+'</div>'
+   +(d.tipo==='agente'&&ag?'<div class="mut" style="text-align:center">'+esc(ag.nombre)+'</div>':'')+'</div>';}
  const e=G.equipos[g.equipo];
  return '<div class="gala-equipo" style="border-top:8px solid '+(e.c1||'#e8c15a')+'"><div class="gala-equipo-nom">🏆 '+esc(e.name)+'</div></div>';
 }
@@ -29694,6 +29706,8 @@ function vistaGala(){
    <div class="gala-nominados">${nominadosMezcladosGala(d,g.temporada).map(n=>{
      if(d.tipo==='jugador'){const p=jugadorPorId(G,n.pid);return p?'<div class="gala-nom">'+fichaHTML(p,{especial:true,sinClick:true,ocultarApodo:true})+'</div>':''}
      if(d.tipo==='entrenador')return '<div class="gala-nom">'+fichaStaffHTML({n:n.n,r:'entrenador',face:n.face},G.equipos[n.equipo],'',{sinClick:true})+'</div>';
+     if(d.tipo==='agencia'||d.tipo==='agente'){const ag=n.agenciaId!=null?G.agencias.find(a=>a.id===n.agenciaId):null;
+      return '<div class="gala-nom"><div class="gala-equipo" style="border-top:6px solid #e8c15a"><div class="gala-equipo-nom">'+(ag&&AGENCIA_TIPOS[ag.tipo]?AGENCIA_TIPOS[ag.tipo].ico:'🕴️')+' '+esc(n.n)+'</div></div></div>';}
      const e=G.equipos[n.equipo];return '<div class="gala-nom"><div class="gala-equipo" style="border-top:6px solid '+(e.c1||'#e8c15a')+'"><div class="gala-equipo-nom">'+esc(e.short)+'</div></div></div>';
    }).join('')}</div>
    <button class="btn gala-revelar" onclick="revelarGala()">🥁 ${L('Y el ganador es…','And the winner is…')}</button>`;
@@ -31724,6 +31738,7 @@ function puntuarAgencia065(G,p,ag,ctx,opts){
   +relacionAgenciaClub(ag,p.cedidoDe!=null?p.cedidoDe:p.equipo)*.35;
  if(vinculoFamiliarAgencia065(G,p,ag))v+=34;
  if(ag.casaDinastia)v+=18;
+ if(ag.prestigio074&&ag.prestigio074.temporada>=G.temporada-1)v+=10; // code74: premio de agencia atrae clientes de su estilo
  const prima=opts.prima||0;
  if(prima>0){
   if(perfil.mercenario)v+=Math.min(24,prima*2);
@@ -31959,6 +31974,7 @@ function asignarAgenciaJugador(G,p,opts){
  if(actual&&actual.id===ag.id){sincronizarAgenteLegacy(G,p);return actual}
  const anterior=actual;
  p.agenciaId=ag.id;p.agenciaDesde=G.temporada;
+ if(anterior&&anterior.id!==ag.id)registrarCambioAgencia074(G,anterior,ag);
  if(anterior){
   p.agenciaRoboHasta=G.temporada+1; // enfriamiento tras cambiar
   registrarPromesaAgencia065(G,p,ag);
@@ -32740,6 +32756,7 @@ function vistaAgencias(){
   +'<p class="mut">'+L('Cada jugador de 16 o más tiene agencia. El estilo se nota al renovar, fichar, irse por la Ley Bosman, pagar la cláusula, firmar un precontrato o ceder con minutos. Toca una agencia para ver fundador, quién la lleva, agentes y clientes.',
    'Every player aged 16 or over has an agency. Its style matters when renewing, signing, leaving on a Bosman, paying a clause, signing a pre-contract or loaning with minutes. Tap an agency to see its founder, who runs it, its agents and clients.')+'</p>';
  html+=periodicoAgenciaHTML();
+ html+=rankingAgenciasHTML074(); // code74
  html+='<div class="row" style="flex-wrap:wrap">'
   +'<button class="btn small '+(agFiltroTipo===''?'':'sec')+'" onclick="agFiltroTipo=\'\';render()">'+L('Todos los estilos','All styles')+'</button>'
   +Object.keys(AGENCIA_TIPOS).map(t=>'<button class="btn small '+(agFiltroTipo===t?'':'sec')+'" onclick="agFiltroTipo=\''+t+'\';render()">'
@@ -32812,7 +32829,7 @@ function verAgencia(id){
   +' '+L('Comisión típica: ','Typical commission: ')+Math.round(AGENCIA_TIPOS[ag.tipo].comision*100)+'%.</p>'
   +'<p>'+L('Fundador: ','Founder: ')+(fundador?'<span class="club-link" onclick="verJugador('+fundador.pid+')"><b>'+esc(nombreCompleto(fundador))+'</b></span>':esc(ag.fundadorNombre||'—'))
   +'<br>'+L('La lleva ahora: ','Run now by: ')+(dirige?'<span class="club-link" onclick="verJugador('+dirige.pid+')"><b>'+esc(nombreCompleto(dirige))+'</b></span>':L('dirección profesional (aún sin ex-jugador al frente)','professional management (no former player in charge yet)'))
-  +'</p>'+agenciaResumenHTML(ag,true);
+  +'</p>'+agenciaResumenHTML(ag,true)+lineaRankingAgencia074(ag)+premiosAgenciaHTML074(ag);
  html+='<h3>🕴️ '+L('Agentes que trabajan aquí','Agents working here')+' ('+agentes.length+')</h3><div class="card">'
   +(agentes.length?agentes.map(p=>'<div class="lista-fila" onclick="verJugador('+p.pid+')"><img src="'+p.face+'"><div style="flex:1"><b>'
    +esc(nombreCompleto(p))+'</b><div class="mut">'+p.edad+' '+L('años','y.o.')
@@ -34169,6 +34186,7 @@ function aplicarContrato(G,club,sujeto,oferta,esStaff){
   sujeto._ultimaComision=comision;
   if(comision>0)ingreso(G,club,'sueldos',-comision);
   const agC=agenciaDeJugador(G,sujeto);
+  registrarNegociacion074(G,sujeto,true,'renovacion');
   if(agC){ajustarRelacionAgencia(G,agC,club.id,5);
    registrarMovAgencia(G,agC,nombreCompleto(sujeto)+' firma con el '+club.short+' (comisión '+fmtM(comision)+' M).',
     nombreCompleto(sujeto)+' signs with '+club.short+'.')}
@@ -34201,6 +34219,7 @@ function negociarContrato(G,club,sujeto,oferta,esStaff,ronda){
  if((lineaRoja&&ronda>=2)||ronda>=5){
   if(sujeto.moral!=null)sujeto.moral=clamp(sujeto.moral-12,5,100);
   sujeto.negBloqueadoHasta=G.temporada+'-'+(G.jornada+6);
+  if(!esStaff)registrarNegociacion074(G,sujeto,false,'renovacion');
   prensa026(G,'💢 Se rompe la negociación con '+sujeto.n+' ('+club.short+'): su agente se levanta de la mesa. Moral tocada.',
    '💢 Talks break down with '+sujeto.n+' ('+club.short+'): his agent walks away from the table. Morale takes a hit.');
   return {ok:false,roto:true,score:ev.score,msg:L('Se ha roto la negociación. '+(ag?'Su agente ('+L(AGENTE_NOM[ag.caracter][0],AGENTE_NOM[ag.caracter][1])+') ':'')+'no acepta bajar de su línea roja y la moral de '+sujeto.n+' cae. Podrás intentarlo de nuevo en unas jornadas.',
@@ -34266,6 +34285,7 @@ function negociarPrecontrato(G,dest,p,oferta,ronda){
  const umbral=ag.caracter==='duro'?88:ag.caracter==='leal'?74:80;
  if(ev.score>=umbral){
   const origen=G.equipos[p.equipo];
+  registrarFichajeAgencia074(G,p,0,'bosman');
   p.preacuerdo=dest.id;
   p.preacuerdoContrato={anos:oferta.anos,sueldo:oferta.sueldo,clausula:oferta.clausula,
    prima:oferta.prima,bonus:oferta.bonus,rol:oferta.rol,primaPagada:oferta.prima};
@@ -34290,6 +34310,7 @@ function negociarPrecontrato(G,dest,p,oferta,ronda){
  if((lineaRoja&&ronda>=2)||ronda>=5){
   p.moral=clamp(p.moral-8,5,100);
   p.negBloqueadoHasta=G.temporada+'-'+(G.jornada+6);
+  registrarNegociacion074(G,p,false,'fichaje');
   return {ok:false,roto:true,score:ev.score,msg:L('Se ha roto la negociación del precontrato con '+p.n+': su agente se levanta de la mesa. Podrás intentarlo de nuevo en unas jornadas, si nadie le firma antes.',
    'Pre-contract talks with '+p.n+' have broken down: his agent walks away. You can try again in a few matchdays, if nobody signs him first.')};
  }
@@ -37616,6 +37637,7 @@ function moverClienteAgencia060(G,p,nueva,motivoEs,motivoEn,opts){
  }
  const vieja=agenciaDeJugador(G,p);
  p.agenciaId=nueva.id;p.agenciaDesde=G.temporada;delete p.sinAgenciaHasta;
+ if(vieja&&vieja.id!==nueva.id)registrarCambioAgencia074(G,vieja,nueva);
  sincronizarAgenteLegacy(G,p);
  if(vieja&&vieja.id!==nueva.id)registrarEventoAgencia060(G,vieja,
   nombreCompleto(p)+' se va a '+nueva.nombre+(motivoEs?' ('+motivoEs+')':'')+'.',
@@ -37682,7 +37704,8 @@ function fusionarAgencias060(G,a,b,opts){
   }
  });
  absorbida.agentes=[];absorbida.activa=false;absorbida.fusionadaCon=ganadora.id;absorbida.dirigePid=null;
- ganadora.rep=clamp(Math.round(((ganadora.rep||50)+(absorbida.rep||50))/2)+4,25,97);
+ ganadora.rep=ganadora.casaDinastia?clamp(Math.max(ganadora.rep||50,(ganadora.rep||50)+2),25,97)
+  :clamp(Math.round(((ganadora.rep||50)+(absorbida.rep||50))/2)+4,25,97); // code74: absorber no baja el prestigio de la casa
  ganadora.salud=agenciaSalud060(G,ganadora);
  Object.keys(absorbida.rel||{}).forEach(k=>{
   ganadora.rel[k]=clamp(Math.round(((ganadora.rel[k]||0)+(absorbida.rel[k]||0))/2),-60,60)});
@@ -37699,6 +37722,380 @@ function fusionarAgencias060(G,a,b,opts){
  noticia060(G,es,en,clientesAbs.some(p=>p.equipo===G.miEquipo));
  return {ok:true,ganadora:ganadora,absorbida:absorbida};
 }
+
+/* ===== code74: ranking vivo de agencias, absorción automática
+   de la casa y premios de agencia en la Gala.
+   Ranking justo: todo por cliente o en porcentaje, para que
+   una agencia pequeña de cracks gane a una de 700 mediocres.
+   Se mueve cada jornada y NO se guarda la temporada pasada:
+   al cambiar de temporada empieza de cero. Solo quedan los
+   premios ganados en la ficha de cada agencia. ===== */
+function asegurarRanking074(G){
+ if(!G||!G.equipos)return null;
+ if(!G.agRank074||G.agRank074.temporada!==G.temporada)
+  G.agRank074={temporada:G.temporada,jornada:0,orden:[],pos:{},
+   posPrev:{},posInicio:{},stats:{}};
+ const r=G.agRank074;
+ if(!r.stats)r.stats={};if(!r.pos)r.pos={};
+ if(!r.posPrev)r.posPrev={};if(!r.posInicio)r.posInicio={};
+ return r;
+}
+function statsAgencia074(G,agId){
+ const r=asegurarRanking074(G);if(!r||agId==null)return null;
+ if(!r.stats[agId])r.stats[agId]={renOk:0,renTot:0,fichOk:0,fichTot:0,
+  perdidos:0,ganados:0,semPts:0,semJug:0,fichajeMejor:null};
+ return r.stats[agId];
+}
+function registrarNegociacion074(G,p,ok,tipo){
+ if(!G||!p||p.esOculto)return;
+ const ag=agenciaDeJugador(G,p);if(!ag)return;
+ const s=statsAgencia074(G,ag.id);if(!s)return;
+ if(tipo==='fichaje'){s.fichTot++;if(ok)s.fichOk++}
+ else{s.renTot++;if(ok)s.renOk++}
+}
+function registrarFichajeAgencia074(G,p,precio,tipo){
+ if(!G||!p||p.esOculto)return;
+ const ag=agenciaDeJugador(G,p);if(!ag)return;
+ const s=statsAgencia074(G,ag.id);if(!s)return;
+ s.fichTot++;s.fichOk++;
+ const valor=(p.media||75)*2+(precio||0);
+ if(!s.fichajeMejor||valor>s.fichajeMejor.valor)
+  s.fichajeMejor={pid:p.pid,n:nombreCompleto(p),media:p.media||0,
+   precio:precio||0,tipo:tipo||'fichaje',valor:valor,
+   equipo:p.equipo!=null?p.equipo:null};
+}
+function registrarCambioAgencia074(G,anterior,nueva){
+ if(!G)return;
+ if(anterior&&(!nueva||anterior.id!==nueva.id)){
+  const s=statsAgencia074(G,anterior.id);if(s)s.perdidos++;}
+ if(nueva&&(!anterior||anterior.id!==nueva.id)){
+  const s=statsAgencia074(G,nueva.id);if(s)s.ganados++;}
+}
+function metricasAgencia074(G,ag,clientes){
+ clientes=clientes||clientesAgencia(G,ag);
+ const _r=asegurarRanking074(G);
+ const s=(_r&&_r.stats[ag.id])||{renOk:0,renTot:0,fichOk:0,fichTot:0,perdidos:0,semPts:0,semJug:0}; // leer no crea: reset limpio
+ const n=clientes.length;
+ const calidad=n?clientes.reduce((a,p)=>a+(p.media||0),0)/n:0;
+ const cracks=n?clientes.filter(p=>p.media>=93).length/n:0;
+ const rendSem=s.semJug?s.semPts/s.semJug:0;
+ const jornadas=Math.max(1,Math.min(38,G.jornada||1));
+ const rendTemp=n?clientes.reduce((a,p)=>a+((p.st&&p.st.pts)||0),0)/n/jornadas:0;
+ let titulos=0;
+ clientes.forEach(p=>{
+  const pal=p.palmares||[];
+  for(let i=pal.length-1;i>=0;i--){
+   if(pal[i].temporada<G.temporada)break;
+   if(pal[i].temporada===G.temporada)titulos++;
+  }});
+ const titPorCliente=n?titulos/n:0;
+ const negTot=s.renTot+s.fichTot,negOk=s.renOk+s.fichOk;
+ const negociacion=(negOk+2)/(negTot+4); // suavizado: sin datos, neutro
+ const rels=G.equipos.map(e=>relacionAgenciaClub(ag,e.id));
+ const relMedia=rels.length?rels.reduce((a,v)=>a+v,0)/rels.length:0;
+ const odian=rels.filter(v=>v<=-18).length;
+ const fidelidad=n||s.perdidos?1-s.perdidos/Math.max(1,n+s.perdidos):1;
+ const jovenes=clientes.filter(p=>p.edad<=21);
+ const jovenesOk=jovenes.filter(p=>
+  (!enCantera(G,p)&&!p.agenteLibre)||precontratoCanteraActivo(p)
+  ||((p.st&&p.st.pj)||0)>0).length;
+ const cantera=jovenes.length?jovenesOk/jovenes.length:0;
+ const pts=Math.round(
+  clamp((calidad-75)/20,0,1)*260
+  +cracks*180
+  +clamp(rendSem/12,0,1)*140
+  +clamp(rendTemp/12,0,1)*120
+  +clamp(titPorCliente,0,1)*80
+  +negociacion*90
+  +clamp((relMedia+60)/120,0,1)*60
+  +clamp(fidelidad,0,1)*70);
+ return {ag:ag,n:n,calidad:calidad,cracks:cracks,rendSem:rendSem,
+  rendTemp:rendTemp,titulos:titulos,titPorCliente:titPorCliente,
+  negociacion:negociacion,negTot:negTot,relMedia:relMedia,odian:odian,
+  fidelidad:fidelidad,cantera:cantera,jovenes:jovenes.length,
+  jovenesOk:jovenesOk,pts:pts,
+  ptsSemana:Math.round(rendSem),stats:s};
+}
+function porqueAgencia074(m){
+ const cal=(Math.round(m.calidad*10)/10).toString().replace('.',IDIOMA==='en'?'.':',');
+ return L('calidad '+cal+' · '+Math.round(m.cracks*100)+'% cracks · semana '
+   +(m.ptsSemana>=0?'+':'')+m.ptsSemana,
+  'quality '+cal+' · '+Math.round(m.cracks*100)+'% stars · week '
+   +(m.ptsSemana>=0?'+':'')+m.ptsSemana);
+}
+function mejorEnAgencia074(m){
+ const opciones=[
+  [m.cracks,L('cracks 93+','93+ stars')],
+  [m.cantera,L('cantera','academy')],
+  [m.negociacion,L('negociación','negotiating')],
+  [m.fidelidad,L('fidelidad','loyalty')],
+  [clamp((m.relMedia+60)/120,0,1),L('relación con clubes','club relations')],
+  [clamp(m.rendSem/12,0,1),L('semana','this week')]];
+ opciones.sort((a,b)=>b[0]-a[0]);
+ return opciones[0][1];
+}
+function rankingAgencias074(G){
+ asegurarAgencias(G);const r=asegurarRanking074(G);
+ const mapa=mapaClientesAgencia060(G);
+ const filas=G.agencias.filter(a=>a.activa!==false)
+  .map(ag=>metricasAgencia074(G,ag,mapa.get(ag.id)||[]))
+  .sort((a,b)=>b.pts-a.pts||b.calidad-a.calidad
+   ||a.ag.nombre.localeCompare(b.ag.nombre));
+ filas.forEach((m,i)=>{
+  m.pos=i+1;
+  const prev=r.posPrev[m.ag.id];
+  m.delta=prev!=null?prev-m.pos:0;
+  const ini=r.posInicio[m.ag.id];
+  m.subida=ini!=null?ini-m.pos:0;
+ });
+ return filas;
+}
+function guardarPosicionesRanking074(G,filas,esInicio){
+ const r=asegurarRanking074(G);
+ filas.forEach(m=>{
+  if(esInicio&&r.posInicio[m.ag.id]==null)r.posInicio[m.ag.id]=m.pos;
+  r.pos[m.ag.id]=m.pos;
+ });
+ r.orden=filas.map(m=>m.ag.id);
+}
+function actualizarRankingAgencias074(G,jornada){
+ if(!G||!G.equipos)return [];
+ asegurarAgencias(G);const r=asegurarRanking074(G);
+ // rendimiento de la semana: puntos por cliente que jugó
+ const enTOTW=new Set();
+ if(G.ultimoTOTW&&G.ultimoTOTW.once)
+  Object.values(G.ultimoTOTW.once).flat().forEach(pid=>enTOTW.add(pid));
+ (G.agencias||[]).forEach(ag=>{
+  const s=statsAgencia074(G,ag.id);if(s){s.semPts=0;s.semJug=0}});
+ G.equipos.forEach(e=>e.jugadores.forEach(p=>{
+  if(!p._jugoJornada||p.esOculto||p.agenciaId==null)return;
+  const s=statsAgencia074(G,p.agenciaId);if(!s)return;
+  s.semJug++;
+  s.semPts+=(p._ptsJornada||0)+(enTOTW.has(p.pid)?4:0)+(p._mvpJornada?6:0);
+ }));
+ const esPrimera=!Object.keys(r.pos).length;
+ r.posPrev=Object.assign({},r.pos);
+ const filas=rankingAgencias074(G);
+ guardarPosicionesRanking074(G,filas,esPrimera);
+ r.jornada=jornada!=null?jornada:G.jornada;
+ return filas;
+}
+function reiniciarRankingAgencias074(G){
+ if(!G)return;
+ delete G.agRank074; // la temporada pasada no se guarda
+ asegurarRanking074(G);
+ const filas=rankingAgencias074(G);
+ guardarPosicionesRanking074(G,filas,true);
+}
+function lineaRankingAgencia074(ag){
+ const filas=rankingAgencias074(G);
+ const m=filas.find(x=>x.ag.id===ag.id);
+ if(!m)return '';
+ const flecha=m.delta>0?' ↑'+m.delta:m.delta<0?' ↓'+Math.abs(m.delta):' →';
+ return '<p class="mut">📊 '+L('Esta temporada: ','This season: ')
+  +'<b>'+m.pos+'º</b>'+flecha+' · '+m.pts+' pts · '
+  +L('mejor en ','best at ')+mejorEnAgencia074(m)
+  +' <span class="mut">('+esc(porqueAgencia074(m))+')</span></p>';
+}
+function premiosAgenciaHTML074(ag){
+ const premios=(ag.premios074||[]).slice().sort((a,b)=>b.temporada-a.temporada);
+ if(!premios.length)return '';
+ return '<p>🏆 '+premios.map(x=>'<b>'+esc(IDIOMA==='en'?(x.nombreEn||x.nombre):x.nombre)
+  +'</b> '+anoTemporada(x.temporada)).join(' · ')+'</p>';
+}
+function rankingAgenciasHTML074(){
+ const filas=rankingAgencias074(G);
+ if(!filas.length)return '';
+ let h='<h3>📊 '+L('Ranking de agencias','Agency ranking')+' · '
+  +anoTemporada(G.temporada)+'</h3>'
+  +'<p class="mut">'+L('Se mueve cada jornada y empieza de cero cada temporada: no se guarda el ranking pasado. Todo cuenta por cliente o en porcentaje, así una agencia pequeña de cracks puede ganar a una enorme de mediocres.',
+   'It moves every matchday and starts from zero each season: last season ranking is not kept. Everything counts per client or as a percentage, so a small star agency can beat a huge mediocre one.')+'</p>'
+  +'<div class="card">';
+ h+=filas.map(m=>{
+  const flecha=m.delta>0?'<span style="color:#7dd87d">↑'+m.delta+'</span>'
+   :m.delta<0?'<span style="color:#ff9a9a">↓'+Math.abs(m.delta)+'</span>'
+   :'<span class="mut">→</span>';
+  const casa=!!m.ag.casaDinastia;
+  return '<div class="lista-fila" onclick="verAgencia('+m.ag.id+')">'
+   +'<div style="flex:0 0 52px;text-align:center"><b>'+m.pos+'º</b><br>'+flecha+'</div>'
+   +'<div style="flex:1"><b'+(casa?' class="gold"':'')+'>'+esc(m.ag.nombre)+'</b>'
+   +(casa?' 🏠':'')+' <span class="pill">'+agenciaTipoNom(m.ag.tipo)+'</span>'
+   +'<div class="mut">'+m.pts+' pts · '+m.n+' '+L('clientes','clients')
+   +' · '+esc(porqueAgencia074(m))+'</div></div><b class="gold">›</b></div>';
+ }).join('');
+ return h+'</div>';
+}
+/* Absorción automática de la casa: una por temporada y casa,
+   solo élite de valores familiares. Manda la casa. */
+function agenciaAbsorbibleCasa074(G,ag){
+ if(!ag||ag.activa===false||ag.casaDinastia)return false;
+ if(!['familiar','leal','cantera'].includes(ag.tipo))return false;
+ if((ag.rep||0)<70)return false;
+ const salud=ag.salud==null?agenciaSalud060(G,ag):ag.salud;
+ if(salud<60)return false;
+ return clientesAgencia(G,ag).some(p=>p.media>=93);
+}
+function absorcionAutomaticaCasa074(G,opts){
+ opts=opts||{};asegurarAgencias(G);
+ const casas=(G.agencias||[]).filter(a=>a.activa!==false&&a.casaDinastia);
+ const hechas=[];
+ casas.forEach(casa=>{
+  if(!opts.forzar&&casa.absorcion074Temporada===G.temporada)return;
+  const candidatas=(G.agencias||[])
+   .filter(ag=>agenciaAbsorbibleCasa074(G,ag))
+   .sort((a,b)=>((b.rep||0)+(b.salud||50))-((a.rep||0)+(a.salud||50)));
+  if(!candidatas.length)return;
+  const otra=candidatas[0];
+  const nombreOtra=otra.nombre;
+  const r=fusionarAgencias060(G,casa,otra,{});
+  if(!r.ok)return;
+  casa.absorcion074Temporada=G.temporada;
+  const es='🏠 '+casa.nombre+' absorbe a '+nombreOtra
+   +': agencia élite de valores familiares que se integra bajo el mando de la casa. Sus agentes quedan marcados como absorbidos y solo entran clientes de la familia, cracks 93+ o familiares de cracks 93+.';
+  const en='🏠 '+casa.nombre+' absorbs '+nombreOtra
+   +': an elite family-values agency joining under house command. Its agents are marked as absorbed and only family, 93+ stars or relatives of 93+ stars join as clients.';
+  titularAgencia067(G,'absorcionCasa','absorcionCasa'+casa.id+'-'+otra.id+'-'+G.temporada,es,en,10);
+  registrarHitoAgencia067(G,casa,'absorcion','absorcion-'+otra.id+'-'+G.temporada,
+   'Absorbe a '+nombreOtra+' en '+anoTemporada(G.temporada)+' como agencia líder de la casa.',
+   'Absorbs '+nombreOtra+' in '+anoTemporada(G.temporada)+' as the leading house agency.');
+  noticia060(G,es,en,true);
+  hechas.push({casa:casa,absorbida:otra});
+ });
+ return hechas;
+}
+/* Premios de agencia de la Gala. Sin media gratis: prestigio,
+   atracción de clientes de su estilo y mejores relaciones. */
+function otorgarPremioAgencia074(G,ag,nombre,nombreEn,cifraEs,cifraEn,fraseEs,fraseEn,nominados){
+ if(!ag)return null;
+ if(!ag.premios074)ag.premios074=[];
+ if(!ag.premios074.some(x=>x.temporada===G.temporada&&x.nombre===nombre)){
+  ag.premios074.push({temporada:G.temporada,nombre:nombre,nombreEn:nombreEn});
+  ag.premios074=ag.premios074.slice(-12);
+  ag.rep=clamp((ag.rep||50)+3,25,97);
+  ag.prestigio074={temporada:G.temporada,nombre:nombre};
+  G.equipos.forEach(e=>ajustarRelacionAgencia(G,ag,e.id,2));
+ }
+ const es='🏆 '+ag.nombre+' gana «'+nombre+'» en la Gala '+anoTemporada(G.temporada)+'.';
+ const en='🏆 '+ag.nombre+' wins "'+nombreEn+'" at the '+anoTemporada(G.temporada)+' Gala.';
+ titularAgencia067(G,'premioAgencia','premioAg-'+ag.id+'-'+nombre+'-'+G.temporada,es,en,10);
+ registrarHitoAgencia067(G,ag,'premio','premio-'+nombre+'-'+G.temporada,
+  nombre+' en '+anoTemporada(G.temporada)+'.',
+  nombreEn+' in '+anoTemporada(G.temporada)+'.');
+ if(ag.casaDinastia)noticia060(G,es,en,true);
+ return {nombre:nombre,nombreEn:nombreEn,tipo:'agencia',
+  ganador:{agenciaId:ag.id,n:ag.nombre,equipo:null,cifra:L(cifraEs,cifraEn)},
+  nominados:(nominados||[]).map(m=>({agenciaId:m.ag.id,n:m.ag.nombre,equipo:null,
+   cifra:L(m.cifraEs||'',m.cifraEn||'')})),
+  cifra:L(cifraEs,cifraEn),cuenta:'',fraseEs:fraseEs,fraseEn:fraseEn};
+}
+function premiosAgenciasGala074(G){
+ asegurarAgencias(G);
+ const filas=rankingAgencias074(G).filter(m=>m.n>0);
+ if(!filas.length)return [];
+ const detalle=[];
+ const top=(arr,val,cifra)=>arr.slice().sort((a,b)=>val(b)-val(a)||b.pts-a.pts)
+  .slice(0,3).map(m=>Object.assign({},m,{cifraEs:cifra(m)[0],cifraEn:cifra(m)[1]}));
+ const mete=(nombre,nombreEn,arr,val,cifra,frase)=>{
+  const noms=top(arr,val,cifra);
+  if(!noms.length)return;
+  const g=noms[0];
+  const d=otorgarPremioAgencia074(G,g.ag,nombre,nombreEn,
+   g.cifraEs,g.cifraEn,frase(g)[0],frase(g)[1],noms);
+  if(d)detalle.push(d);
+ };
+ mete('Mejor agencia del año','Agency of the year',filas,m=>m.pts,
+  m=>[m.pts+' pts en el ranking de la temporada',m.pts+' pts in the season ranking'],
+  m=>['«'+m.ag.nombre+' es la mejor agencia del año: calidad por cliente, no volumen.»',
+       '"'+m.ag.nombre+' is the agency of the year: quality per client, not volume."']);
+ const boutique=filas.filter(m=>m.n<=30);
+ if(boutique.length)mete('Mejor agencia boutique','Best boutique agency',boutique,m=>m.pts,
+  m=>[m.pts+' pts con solo '+m.n+' clientes',m.pts+' pts with only '+m.n+' clients'],
+  m=>['«Pequeña y letal: '+m.ag.nombre+' gana el premio boutique con '+m.n+' clientes.»',
+       '"Small and lethal: '+m.ag.nombre+' wins the boutique award with '+m.n+' clients."']);
+ const cantera=filas.filter(m=>m.jovenes>=3);
+ if(cantera.length)mete('Mejor agencia de cantera','Best academy agency',cantera,
+  m=>m.cantera*1000+m.jovenesOk,
+  m=>[Math.round(m.cantera*100)+'% de sus jóvenes debutan, ascienden o firman precontrato ('+m.jovenesOk+'/'+m.jovenes+')',
+      Math.round(m.cantera*100)+'% of its youngsters debut, get promoted or sign a pre-contract ('+m.jovenesOk+'/'+m.jovenes+')'],
+  m=>['«'+m.ag.nombre+' cuida la cantera como nadie.»',
+       '"'+m.ag.nombre+' looks after academy players like nobody else."']);
+ const negociadoras=filas.filter(m=>m.negTot>=3);
+ if(negociadoras.length)mete('Mejor agencia negociadora','Best negotiating agency',negociadoras,
+  m=>m.negociacion*1000+m.negTot,
+  m=>[Math.round(m.negociacion*100)+'% de renovaciones y fichajes cerrados ('+m.negTot+' negociaciones)',
+      Math.round(m.negociacion*100)+'% of renewals and signings closed ('+m.negTot+' negotiations)'],
+  m=>['«'+m.ag.nombre+' cierra lo que toca: mejor negociadora del año.»',
+       '"'+m.ag.nombre+' closes what it touches: best negotiators of the year."']);
+ const revelacion=filas.filter(m=>m.subida>0);
+ if(revelacion.length)mete('Agencia revelación','Breakthrough agency',revelacion,
+  m=>m.subida*1000+m.pts,
+  m=>['subió '+m.subida+' puestos en el ranking esta temporada','climbed '+m.subida+' places in the ranking this season'],
+  m=>['«'+m.ag.nombre+' es la revelación: nadie la esperaba tan arriba.»',
+       '"'+m.ag.nombre+' is the breakthrough agency: nobody expected it this high."']);
+ mete('Mejor relación con clubes','Best club relations',filas,
+  m=>m.relMedia*10-m.odian*25,
+  m=>['relación media '+(Math.round(m.relMedia*10)/10)+' con los clubes y '+m.odian+' clubes que la odian',
+      'average club relationship '+(Math.round(m.relMedia*10)/10)+' and '+m.odian+' clubs that hate it'],
+  m=>['«Todos quieren tratar con '+m.ag.nombre+': mejor relación con clubes.»',
+       '"Everyone wants to deal with '+m.ag.nombre+': best club relations."']);
+ // Agente del año: la persona que lleva la mejor agencia,
+ // ponderada por el ranking de su agencia.
+ const agentes=filas.map(m=>{
+  const dir=(m.ag.dirigePid!=null?jugadorPorId(G,m.ag.dirigePid):null)
+   ||(m.ag.fundadorPid!=null?jugadorPorId(G,m.ag.fundadorPid):null)
+   ||((m.ag.agentes||[]).length?jugadorPorId(G,m.ag.agentes[0]):null);
+  return dir?{m:m,dir:dir,val:m.pts+(m.ag.casaDinastia?15:0)}:null;
+ }).filter(Boolean).sort((a,b)=>b.val-a.val);
+ if(agentes.length){
+  const g=agentes[0];
+  registrarPalmares(g.dir,{tipo:'premio',nombre:'Agente del año',
+   nombreEn:'Agent of the year',temporada:G.temporada,club:null,
+   cifra:g.m.ag.nombre});
+  const es='🏆 '+nombreCompleto(g.dir)+' ('+g.m.ag.nombre+') es el Agente del año de la Gala '+anoTemporada(G.temporada)+'.';
+  const en='🏆 '+nombreCompleto(g.dir)+' ('+g.m.ag.nombre+') is Agent of the year at the '+anoTemporada(G.temporada)+' Gala.';
+  titularAgencia067(G,'agenteAno','agenteAno-'+g.dir.pid+'-'+G.temporada,es,en,10);
+  if(g.m.ag.casaDinastia)noticia060(G,es,en,true);
+  detalle.push({nombre:'Agente del año',nombreEn:'Agent of the year',tipo:'agente',
+   ganador:{pid:g.dir.pid,agenciaId:g.m.ag.id,n:nombreCompleto(g.dir),equipo:null,
+    cifra:L('lleva '+g.m.ag.nombre+', '+g.m.pos+'ª del ranking','runs '+g.m.ag.nombre+', ranked '+g.m.pos)},
+   nominados:agentes.slice(0,3).map(x=>({pid:x.dir.pid,agenciaId:x.m.ag.id,
+    n:nombreCompleto(x.dir),equipo:null,
+    cifra:L('lleva '+x.m.ag.nombre+', '+x.m.pos+'ª del ranking','runs '+x.m.ag.nombre+', ranked '+x.m.pos)})),
+   cifra:L('lleva '+g.m.ag.nombre+', '+g.m.pos+'ª del ranking','runs '+g.m.ag.nombre+', ranked '+g.m.pos),
+   cuenta:'',fraseEs:'«'+nombreCompleto(g.dir)+' es el Agente del año.»',
+   fraseEn:'"'+nombreCompleto(g.dir)+' is Agent of the year."'});
+ }
+ // Fichaje de agencia del año: mejor movimiento cerrado.
+ const fichajes=filas.filter(m=>m.stats&&m.stats.fichajeMejor)
+  .sort((a,b)=>b.stats.fichajeMejor.valor-a.stats.fichajeMejor.valor);
+ if(fichajes.length){
+  const g=fichajes[0],f=g.stats.fichajeMejor;
+  const d=otorgarPremioAgencia074(G,g.ag,'Fichaje de agencia del año',
+   'Agency signing of the year',
+   f.n+' ('+f.media+' de media'+(f.precio?', '+f.precio+' M':'')+')',
+   f.n+' ('+f.media+' overall'+(f.precio?', '+f.precio+' M':'')+')',
+   '«El movimiento del año lo cerró '+g.ag.nombre+': '+f.n+'.»',
+   '"The move of the year was closed by '+g.ag.nombre+': '+f.n+'."',
+   fichajes.slice(0,3).map(m=>Object.assign({},m,{
+    cifraEs:m.stats.fichajeMejor.n+' ('+m.stats.fichajeMejor.media+')',
+    cifraEn:m.stats.fichajeMejor.n+' ('+m.stats.fichajeMejor.media+')'})));
+  if(d)detalle.push(d);
+ }
+ return detalle;
+}
+function migrar074(G){
+ if(!G||!G.equipos)return G;
+ asegurarRanking074(G);
+ if(!G.version074){
+  G.version074=true;
+  // al entrar la fantasma, si hay élite absorbible, se absorbe
+  absorcionAutomaticaCasa074(G,{});
+  const filas=rankingAgencias074(G);
+  guardarPosicionesRanking074(G,filas,true);
+ }
+ return G;
+}
+
 function crearAgencia060(G,nombre,tipo,dirige,opts){
  opts=opts||{};asegurarAgencias(G);
  if(dirige&&dirige.casaDinastia){ // code73: heredero no funda fuera
@@ -37886,6 +38283,7 @@ function guerraAgencias060(G,opts){
 }
 function cicloAgenciasVivas060(G,opts){
  opts=opts||{};asegurar060(G);
+ absorcionAutomaticaCasa074(G,opts); // code74: la casa absorbe élite familiar sola, una por temporada
  const eventos=[];
  // sucesión por muerte/retiro del que dirige: puede partirse
  G.agencias.filter(a=>a.activa!==false&&!a.casaDinastia).slice().forEach(ag=>{
@@ -39262,6 +39660,14 @@ Object.assign(AYUDA_EN,{
  renovacionCantera:['🌱 Automatic academy renewal','<p>An academy player aged <b>14 to 25</b> never leaves for free when his contract runs down: his card shows <b>Academy contract until</b> his season and, when renewal is due, <b>Will negotiate soon</b>. In January the <b>sporting director, the coach and his agency</b> agree a <b>2-year</b> extension on their own, with nothing for you to negotiate: the Home screen announces it in the press with a short <b>“Renewed for 2 years”</b>, with no important email.</p><p>The <b>youth wage</b> depends on his <b>overall and age</b>, shows on his card and is paid with the wages. <b>No signing bonus.</b> A <b>shark</b> agency gets him a higher youth wage, but it <b>never blocks</b> the renewal or forces a free exit.</p><p>Everything else stays the same: a son aged <b>14 to 17</b> still follows his <b>father for free</b> on a permanent transfer even if he has just renewed, unless he has an <b>academy pre-contract until 18</b>; on <b>loan no son moves</b>; from <b>19 to 25</b> another club can only take him by paying <b>compensation</b>, never under the Bosman ruling. On <b>promotion</b> to the first team he moves to a <b>normal contract</b>. It applies to your club and the other 19 alike.</p>']
 });
 
+
+
+/* Ayuda code74: ranking y premios de agencia, ES/EN. */
+AYUDA.push(
+ ['rankingAgencias','📊 Ranking y premios de agencia',
+  '<p>En <b>Más → Agencias</b> está el <b>Ranking de agencias</b> de la temporada. Se mueve <b>cada jornada</b>, con flechas de puestos ganados o perdidos y los puntos de la semana. Al empezar una temporada nueva empieza <b>de cero</b>: el ranking de la pasada no se guarda.</p><p>Todo cuenta <b>por cliente o en porcentaje</b>, nunca por volumen: calidad media de sus clientes, <b>% de cracks 93+</b>, rendimiento de la semana por cliente que jugó, rendimiento de la temporada, títulos y premios de sus clientes ponderados, <b>% de renovaciones y fichajes cerrados</b>, relación media con los clubes y <b>fidelidad</b> (clientes que no se le van). Una agencia pequeña de cracks puede ganar a una enorme de mediocres.</p><p>En la <b>Gala</b> se entregan los premios de agencia: <b>Mejor agencia del año, Mejor agencia boutique</b> (cartera pequeña), <b>Mejor agencia de cantera, Mejor negociadora, Agencia revelación</b> (la que más sube), <b>Mejor relación con clubes, Agente del año</b> y <b>Fichaje de agencia del año</b>. No dan media gratis: dan <b>prestigio</b>, atraen clientes de su estilo y mejoran relaciones con clubes. El premio queda en la ficha de la agencia.</p>']);
+AYUDA_EN.rankingAgencias=['📊 Agency ranking and awards',
+  '<p><b>More → Agencies</b> holds the season <b>Agency ranking</b>. It moves <b>every matchday</b>, with arrows for places gained or lost and the week points. A new season starts it <b>from zero</b>: last season ranking is not kept.</p><p>Everything counts <b>per client or as a percentage</b>, never by volume: average client quality, <b>% of 93+ stars</b>, weekly performance per client who played, season performance, weighted client titles and awards, <b>% of renewals and signings closed</b>, average club relations and <b>loyalty</b> (clients who do not leave). A small star agency can beat a huge mediocre one.</p><p>The <b>Gala</b> presents the agency awards: <b>Agency of the year, Best boutique agency</b> (small portfolio), <b>Best academy agency, Best negotiating agency, Breakthrough agency</b> (biggest climber), <b>Best club relations, Agent of the year</b> and <b>Agency signing of the year</b>. They give no free overall: they give <b>prestige</b>, attract clients of their style and improve club relations. The award stays on the agency card.</p>'];
 
 /* Ayuda code70: capitanía y liderazgo, EN. */
 AYUDA_EN.capitania=['🧢 Captaincy',`<p>Each club has <b>one captain</b> and one <b>vice-captain</b>. The “C” is a club office, not a player label: if you sign another club captain, he loses the “C” on arrival (his history remembers he captained his club) and your captain stays yours.</p>

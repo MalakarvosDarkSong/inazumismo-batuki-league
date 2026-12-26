@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.6.0 */
 const VERSION='0.6.0';
-const VERSION_CODE=68;
+const VERSION_CODE=69;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -23317,10 +23317,28 @@ function registrarPalmares(quien,entrada){
  quien.palmares.sort((a,b)=>a.temporada-b.temporada);
  return true;
 }
+function tituloJugado069(p,tipo,club,temporada){
+ // code69: para leyenda, un título solo cuenta si jugó esa
+ // competición esa temporada en ese club. Banquillo sin jugar
+ // o canterano que no debutó no suma.
+ if(!['liga','copa','supercopa'].includes(tipo))return false;
+ const h=(p.hist||[]).find(x=>x&&x.temporada===temporada);
+ if(h&&h.equipo===club&&h.comp&&h.comp[tipo]&&(h.comp[tipo].pj||0)>0)return true;
+ if(temporada===(typeof G!=='undefined'&&G?G.temporada:null)&&p.equipo===club
+  &&p.comp&&p.comp[tipo]&&(p.comp[tipo].pj||0)>0)return true;
+ // retirado archivado viejo: el detalle por temporada se resumió
+ // en compHist; si consta que jugó esa competición y estaba en
+ // ese club esa temporada, no se le quita el título jugado.
+ if(h&&h.equipo===club&&p.compHist&&p.compHist[tipo]&&(p.compHist[tipo].pj||0)>0
+  &&!(h.comp&&['liga','copa','supercopa'].some(k=>h.comp[k]&&(h.comp[k].pj||0)>0)))return true;
+ return false;
+}
 function registrarTitulo(p,tipo,club,temporada){
  if(!p.titulos)p.titulos=[];
- if(!p.titulos.some(t=>t.tipo===tipo&&t.club===club&&t.temporada===temporada))
-  p.titulos.push({tipo:tipo,club:club,temporada:temporada});
+ const jugado=tituloJugado069(p,tipo,club,temporada);
+ const ex=p.titulos.find(t=>t.tipo===tipo&&t.club===club&&t.temporada===temporada);
+ if(!ex)p.titulos.push({tipo:tipo,club:club,temporada:temporada,jugado:jugado});
+ else if(jugado)ex.jugado=true;
  registrarPalmares(p,{tipo:tipo,temporada:temporada,club:club});
 }
 function reconstruirPalmares(G){
@@ -23552,6 +23570,7 @@ function asegurarDatos(G){
  migrarRenovacionCantera065(G); // code65: último año cantera = negociará, nadie libre
  migrar067(G); // code67: periódico de agencia de la temporada
  migrar068(G); // code68: historial/movimientos/periódico solo 3 temporadas
+ migrar069(G); // code69: leyenda de club dura, recalculada
  asegurarTopeCantera(G); // 0.6.0: cantera máximo 120
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
@@ -23577,7 +23596,7 @@ function crearPartida(miEquipo){
  sincronizarCapitanes(G);
  G.copa=crearCopa(G);
  G.version026=true;G.version027=true;G.version028=true;G.version029=true;G.version030=true;G.version031=true;G.version032=true;G.version033=true;G.version035=true;G.version037=true;G.version039=true;G.version040=true;G.version041=true;G.version042=true;G.version043=true;G.version044=true;G.version045=true;G.version046=true;G.version051=true;G.version052=true;G.version053=true;G.version054=true;G.version055=true;G.version056=true;G.version057=true;G.version058=true;G.version059=true;G.version060=true;
- inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);migrar058(G);migrar059(G);migrar060(G);migrar067(G);migrar068(G);promesasDirectivaIA(G);
+ inicializarPartida026(G);asegurarSub21(G);asegurarSub25(G);migrar058(G);migrar059(G);migrar060(G);migrar067(G);migrar068(G);migrar069(G);promesasDirectivaIA(G);
  return G;
 }
 function mediaEquipo(e){return e.jugadores.reduce((s,p)=>s+p.media,0)/Math.max(1,e.jugadores.length)}
@@ -27449,6 +27468,8 @@ function archivarDifuntos(G){
   const desde=p.fallecido?(p.temporadaFallecimiento||0):(p.temporadaRetirada||0);
   if(desde>G.temporada-(p.fallecido?2:5))return;
   p.archivado=true;
+  if(!p.leyendaStats069&&(p.hist||[]).length)
+   p.leyendaStats069=snapshotLeyenda069(G,p);
   if(!p.compHist&&(p.hist||[]).length){
    p.compHist={liga:sumaStats(p.hist.map(h=>h.comp.liga)),
     copa:sumaStats(p.hist.map(h=>h.comp.copa)),
@@ -29741,7 +29762,7 @@ const AYUDA=[
  <p><b>Ley Bosman (precontrato gratis):</b> desde <b>enero</b> (jornada 20), en la ficha de un jugador <b>rival en su último año</b> aparece el botón <b>«🆓 Ley Bosman»</b> (también en <b>Mercado</b>, aunque el mercado de traspasos esté cerrado). Negocias con él y su agente igual que un contrato —años, sueldo, cláusula, prima, bonus y rol— <b>sin pagar traspaso</b> a su club. Si firma, sigue jugando allí hasta final de temporada y en <b>verano llega libre</b> a tu equipo con el contrato pactado; la prima se paga al firmar. Te llega un <b>correo importante</b> al firmar y otro al llegar. Ojo: la <b>IA hace lo mismo</b> con tus jugadores en último año —te avisa con correo importante— El precontrato firmado es <b>vinculante</b>: su club ya <b>no puede renovarle</b> para anularlo; si se hace, se hace. Un cedido no puede firmar precontrato: su contrato es de su club dueño.</p><p><b>El Oculto:</b> si un club se queda <b>corto de plantilla o de una línea</b> —menos de 18 jugadores reales, menos de 2 porteros o menos de 4 defensas, medios o delanteros— entra <b>El Oculto de esa posición</b>, un NPC de <b>media 75</b> con cara de «?», <b>uno por cada hueco</b> que falte. <b>Cada club tiene los suyos</b>: puede haber muchos El Oculto a la vez, sin límite. Se va solo en cuanto el club vuelve a tener <b>jugadores reales suficientes</b>. No se puede fichar, vender, ceder, renovar ni hacer capitán, y no gana premios ni sube de media.</p><p><b>Sin canteranos inventados:</b> los únicos jóvenes nuevos son los <b>hijos regen</b> de los jugadores (norma 34-36 del padre). Si falta gente, lo cubre El Oculto, no un canterano con nombre al azar. Los canteranos de relleno que ya existían en partidas anteriores se convierten en <b>El Oculto</b> de su posición y se van cuando haya reales suficientes. Los únicos canteranos son los <b>hijos de los jugadores</b>: cantera de los <b>14 a los 16 años</b>, y con <b>16 cumplidos</b> ya pueden subir al primer equipo; antes no juegan ni cubren huecos. En <b>cesión</b> no se mueve ningún hijo: quedan en la cantera del <b>club dueño</b>, y un hijo que nazca durante la cesión entra también allí. En <b>fichaje definitivo</b> solo siguen al padre los hijos de cantera de <b>14 a 17 años</b> en el momento efectivo; desde los <b>18</b> no se mueven, ni tampoco quien ya está en el primer equipo. Pactar una opción o un precontrato Bosman no mueve a nadie hasta ejecutar la compra o llegar en verano.</p>
  <p><b>Agentes libres:</b> quien acaba contrato sin renovar ni precontrato y no encuentra club queda <b>libre</b>. En <b>Mercado → Agentes libres</b> los ves todos y puedes <b>ficharles gratis en cualquier momento</b>, con el mercado abierto o cerrado, negociando su contrato desde su ficha. La IA también ficha agentes libres. Si un agente libre se retira sin hijos, su hijo seguro entra en la cantera de su <b>último club</b>. <b>Nadie se retira joven por estar sin equipo:</b> un agente libre sigue buscando club y solo se retira a edad de retirarse (33+).</p>
  <p>El staff también negocia igual (años, sueldo, prima y bonus), tiene <b>nivel de 1 a 5 estrellas</b> con efecto real y otros clubes pueden tentarle en su último año.</p>`],
- ['leyendas','🏛️ Leyendas y staff',`<p>Un jugador se convierte en <b>leyenda de su club</b> solo con <b>5 trofeos con ese club</b>, <b>10 años en el club</b> o <b>6 años de capitán</b>. Ganar un solo trofeo no basta. Su carta dorada vive en la página del club y en la pestaña Leyendas de tu plantilla, con sus datos y enlace a su hijo regen, que sigue la dinastía con su nombre propio y el apellido familiar.</p>
+ ['leyendas','🏛️ Leyendas y staff',`<p>Ser <b>leyenda de un club</b> cuesta de verdad: nada de leyenda por estar en la foto. Basta <b>una</b> de estas vías en ese club: <b>300 goles</b>, <b>200 asistencias</b>, <b>150 porterías a cero</b> siendo portero, <b>30 títulos jugados</b>, <b>500 partidos</b>, <b>15 temporadas jugando de verdad</b> (10 o más partidos en cada una), <b>10 años de capitán</b>, un defensa con <b>200 porterías a cero del equipo con él en el campo</b>, <b>one-club man retirado con 300 partidos</b>, o <b>5 premios de gala</b> en ese club con al menos un Balón, Guante o Bota de Oro.</p><p>Un título solo cuenta si <b>jugó esa competición esa temporada</b>: banquillo sin jugar o canterano sin debutar no suma. Y hay candado: ninguna vía vale antes de <b>8 temporadas jugando en el club o 250 partidos</b>, salvo los 300 goles y las 200 asistencias. En su ficha ves «Leyenda: motivo» o el camino resumido. Su carta dorada vive en la página del club, en Leyendas y en el museo, con enlace a su hijo regen.</p>
  <p>Al retirarse, <b>cualquier retirado</b> puede <b>quedarse en el staff en cuanto se retira</b> si se desea (2º entrenador, analista o preparador de porteros si era portero), con nivel según su media final y liderazgo: en tu club decides tú —te llega un <b>correo importante</b>— y la IA también contrata a los suyos; si no, puede quedar <b>disponible para contratar</b> en Plantilla, igual que el staff libre. Desde su ficha también puedes ofrecerle un puesto en tu staff.</p>
  <p>El staff tiene <b>edad</b> (estimada cuando no es canon, marcada en su ficha; al empezar la partida nadie baja de 18) y nivel 1-5 con efecto real: entrenador y segundo refuerzan su línea, el analista el bonus contra la línea débil y el preparador las paradas. Al retirarse les sucede un <b>discípulo</b>; los <b>eternos</b> de edad imposible no envejecen ni se retiran por edad. Puedes tentar al staff de otro club desde su ficha con el mercado abierto. Cuando alguien del staff se retira, su <b>discípulo</b> se le parece —es de su dinastía— pero lleva <b>su propio color y detalle</b>, nunca la foto tal cual con otro nombre.</p>`],
  ['puestos','🧠 Puestos nuevos y mercado de staff',`<p>Desde que llegan los <b>primeros regens</b>, cada club estrena puestos nuevos, ocupados sobre todo por <b>ex-jugadores retirados</b> (los preparadores por línea prefieren a quien jugó en esa línea):</p>
@@ -29822,7 +29843,7 @@ const AYUDA_EN={
   directiva:['🏛️ Living board',`<p>Every club has a president and board with a <b>season objective</b>, <b>confidence</b> and <b>patience</b> shown on Home and the club page. Confidence moves with results and with meeting or missing the objective.</p><p>In <b>Board meeting</b> you can ask for money, ask for time once per season, promise a title or promise an academy promotion. Promising raises confidence and may release money, but <b>breaking it hurts</b>: confidence and patience fall, the budget may be cut and expensive signings vetoed.</p><p>If confidence collapses, an <b>ultimatum with warnings</b> arrives: a veto on big signings until confidence recovers. No unfair sacking without warnings. The AI lives the same at the other 19 clubs and in observer mode.</p>`],
   cesionesMinutos:['🔁 Loans with minutes',`<p>When loaning in or out you can agree <b>minutes</b>: no agreement, 600, 1000, 1400 or 1800. The agreement shows on the player card with what he has played and whether he is on track.</p><p>If by <b>winter</b> (matchdays 20-24) he is well below the agreement, the owner club can <b>recall him</b> from his card. His agency and both boards react according to whether the agreement is kept or broken. The AI also agrees minutes in its loans.</p>`],
   contratos:['🤝 Contracts and negotiation',`<p>Everyone earns a <b>real wage from the start</b>, president included. Each player card shows age, personality, agent, contract years, wage, <b>release clause</b>, award bonus and promised role. The real <b>wage bill</b> is paid every matchday and shown in Squad and Finances.</p><p>With <b>🤝 Negotiate contract</b> you bargain in rounds: years, wage, clause, signing bonus (paid now), award bonus and promised role (star, starter, rotation or prospect). His <b>agent has character</b> (tough, greedy, loyal, patient or media-savvy): he counter-offers, has a red line, and if talks break down morale drops. Promising starts and not playing him also angers him.</p><p><b>A loaned player cannot renew with the club where he is on loan.</b> His contract belongs to his <b>owner club</b>: he can only renew with them — even while playing on loan elsewhere — or stay at the loan club if the <b>purchase option is triggered</b> at the end of the loan. On his card the negotiate button is blocked with the explanation, and the AI follows the same rule: if your loaned-out player enters his final year, the press warns you to renew him yourself as owner.</p><p>A <b>free agent</b> who spends <b>4 years without a club</b> retires. In his <b>final year</b>, from January he can sign a pre-contract and leave <b>for free</b> in summer: the Hub warns you. And if someone <b>pays his clause</b>, he does not leave for sure: you get an <b>important mail</b> and can negotiate with him in the Market to keep him (wage, a higher clause and role; he decides by morale, personality, project and money). If he stays, the paid clause is returned. If you trigger a clause yourself, the selling club can do the same and keep him.</p><p><b>Bosman ruling (free pre-contract):</b> from <b>January</b> (matchday 20), the card of a <b>rival player in his final year</b> shows the <b>“🆓 Bosman ruling”</b> button (also in the <b>Market</b>, even when the transfer market is closed). You negotiate with him and his agent just like a contract — years, wage, clause, signing bonus, award bonus and role — <b>without paying his club a fee</b>. If he signs, he keeps playing there until the end of the season and joins your team <b>for free in summer</b> on the agreed contract; the signing bonus is paid when he signs. You get an <b>important mail</b> when he signs and another when he arrives. Mind you: the <b>AI does the same</b> with your final-year players — with an important mail to warn you — A signed pre-contract is <b>binding</b>: his club can <b>no longer renew him</b> to cancel it; once signed, it happens. A loaned player cannot sign a pre-contract: his contract belongs to his owner club.</p><p><b>The Hidden One:</b> if a club is left <b>short of squad or of a line</b> —fewer than 18 real players, fewer than 2 goalkeepers or fewer than 4 defenders, midfielders or forwards— <b>The Hidden One of that position</b> comes in, a <b>75-overall</b> NPC with a “?” face, <b>one for each gap</b>. <b>Every club has its own</b>: there can be many at once, with no limit. He leaves on his own once the club has <b>enough real players</b> again. He cannot be signed, sold, loaned, renewed or made captain, and he wins no awards and never rises in overall.</p><p><b>No invented academy players:</b> the only new youngsters are players' <b>regen sons</b> (the father aged 34-36 rule). If a club is short, The Hidden One covers it, not an academy player with a random name. Filler academy players already in older saves become <b>The Hidden One</b> of their position and leave once there are enough real players. The only academy players are <b>players' sons</b>: academy from <b>14 to 16</b>, and once they turn <b>16</b> they can be promoted to the first team; before that they do not play or cover gaps. On <b>loan</b> no son moves: they stay in the <b>owner club</b> academy, and a son born during the loan joins there too. On a <b>permanent signing</b> only academy sons aged <b>14 to 17</b> at the effective moment follow their father; from <b>18</b> they do not move, and neither does anyone already in the first team. Agreeing an option or a Bosman pre-contract moves nobody until the purchase is triggered or he arrives in summer.</p><p><b>Free agents:</b> anyone whose contract ends with no renewal or pre-contract and no club becomes a <b>free agent</b>. In <b>Market → Free agents</b> you can see them all and <b>sign them for free at any time</b>, market open or closed, by negotiating their contract from their card. The AI signs free agents too. If a free agent retires with no sons, his certain son joins his <b>last club</b> academy.</p><p>Staff negotiate the same way (years, wage, bonuses), have a <b>1-5 star level</b> with real effects and other clubs may tempt them in their final year.</p>`],
-  leyendas:['🏛️ Legends and staff',`<p>A player becomes a <b>club legend</b> only with <b>5 trophies with that club</b>, <b>10 years at the club</b> or <b>6 years as captain</b>. Winning a single trophy is not enough. His golden card lives on the club page and the Legends tab of your squad, with his data and a link to his regen son, who continues the dynasty with his own given name and the family surname.</p><p>On retiring, a legend can <b>stay on your staff</b> (assistant, analyst, or goalkeeping coach if he was a keeper), with a level based on his final overall and leadership; otherwise he becomes <b>available to hire</b> in Squad, like free staff.</p><p>Staff have an <b>age</b> (estimated when not canon, marked on the card; nobody starts under 18) and a 1-5 level with real effects: head and assistant coach boost their line, the analyst the weak-line bonus and the goalkeeping coach the saves. A <b>disciple</b> succeeds them on retirement; <b>eternals</b> with impossible ages never age or retire by age. You can tempt another club staff from his card while the market is open. When a staff member retires, his <b>disciple</b> resembles him — he is from his dynasty — but carries <b>his own colour and detail</b>, never the exact photo under another name.</p>`],
+  leyendas:['🏛️ Legends and staff',`<p>Becoming a <b>club legend</b> truly costs: no legend for being in the photo. Any <b>one</b> of these roads at that club is enough: <b>300 goals</b>, <b>200 assists</b>, <b>150 clean sheets</b> as a goalkeeper, <b>30 titles played in</b>, <b>500 matches</b>, <b>15 seasons truly playing</b> (10 or more matches in each), <b>10 years as captain</b>, a defender with <b>200 team clean sheets with him on the pitch</b>, a <b>retired one-club man with 300 matches</b>, or <b>5 gala awards</b> at that club including at least one Ballon, Glove or Golden Boot.</p><p>A title only counts if he <b>played in that competition that season</b>: unused bench or an academy boy who never debuted does not add up. And there is a lock: no road counts before <b>8 seasons playing for the club or 250 matches</b>, except 300 goals and 200 assists. His card shows “Legend: reason” or the short road. His golden card lives on the club page, in Legends and in the museum, with a link to his regen son.</p><p>On retiring, a legend can <b>stay on your staff</b> (assistant, analyst, or goalkeeping coach if he was a keeper), with a level based on his final overall and leadership; otherwise he becomes <b>available to hire</b> in Squad, like free staff.</p><p>Staff have an <b>age</b> (estimated when not canon, marked on the card; nobody starts under 18) and a 1-5 level with real effects: head and assistant coach boost their line, the analyst the weak-line bonus and the goalkeeping coach the saves. A <b>disciple</b> succeeds them on retirement; <b>eternals</b> with impossible ages never age or retire by age. You can tempt another club staff from his card while the market is open. When a staff member retires, his <b>disciple</b> resembles him — he is from his dynasty — but carries <b>his own colour and detail</b>, never the exact photo under another name.</p>`],
   puestos:['🧠 New posts and staff market',`<p>From the <b>first regens</b>, every club gets new posts, filled mostly by <b>retired former players</b> (line coaches prefer someone who played in that line):</p>
  <p>💼 <b>Sporting director:</b> negotiates signings; clubs ask <b>2% less per star</b> of his level.<br>
  🎓 <b>Third coach:</b> trains the line the head and assistant coaches do not, with a smaller bonus.<br>
@@ -33328,42 +33349,191 @@ function migrar027(G){
  G.version027=true;G.version=VERSION;
  return G;
 }
+/* ===== code69: leyenda de club dura =====
+   Orden de Manuel 2026-12-26: nada de leyenda por estar en la
+   foto. Basta UNA vía en ese club: 300 goles, 200 asistencias,
+   150 porterías a cero (portero), 30 títulos jugados, 500
+   partidos, 15 temporadas jugando, 10 años de capitán,
+   defensa con 200 porterías a cero del equipo con él en el
+   campo, one-club man retirado con 300+ partidos, o 5 premios
+   de gala en ese club con al menos Balón/Guante/Bota.
+   Candado: ninguna vía antes de 8 temporadas jugando en el
+   club o 250 partidos, salvo 300 goles / 200 asistencias.
+   Título solo cuenta si jugó esa competición esa temporada.
+   El Oculto nunca es leyenda. */
+const VIAS_LEYENDA069=[
+ {clave:'goles',meta:300,es:'goles',en:'goals'},
+ {clave:'asistencias',meta:200,es:'asistencias',en:'assists'},
+ {clave:'porteriasCero',meta:150,es:'porterías a cero',en:'clean sheets',solo:'POR'},
+ {clave:'titulos',meta:30,es:'títulos jugados',en:'titles played in'},
+ {clave:'partidos',meta:500,es:'partidos',en:'matches'},
+ {clave:'temporadas',meta:15,es:'temporadas jugando',en:'seasons playing'},
+ {clave:'anosCapitan',meta:10,es:'años de capitán',en:'years as captain'},
+ {clave:'porteriasDefensa',meta:200,es:'porterías a cero del equipo con él',en:'team clean sheets with him on',solo:'DEF'},
+ {clave:'oneClub',meta:300,es:'partidos one-club man retirado',en:'matches as a retired one-club man'},
+ {clave:'premios',meta:5,es:'premios de gala',en:'gala awards'}];
+function snapshotLeyenda069(G,p){
+ // totales por club antes de archivar el detalle por temporada
+ const mapa={};
+ (p.hist||[]).forEach(h=>{
+  if(!h||h.equipo==null)return;
+  const st=sumaStats([h.comp&&h.comp.liga,h.comp&&h.comp.copa,h.comp&&h.comp.supercopa]);
+  if(!mapa[h.equipo])mapa[h.equipo]=[0,0,0,0,0];
+  const m=mapa[h.equipo];
+  m[0]+=st.pj;m[1]+=st.gol;m[2]+=st.asi;m[3]+=st.pv;
+  if(st.pj>=10)m[4]++; // temporada jugando de verdad: 10+ partidos
+ });
+ return mapa;
+}
+function statsClubLeyenda069(G,p,clubId){
+ const out={partidos:0,goles:0,asistencias:0,porterias:0,temporadas:0,temporadasClub:0};
+ const hist=(p.hist||[]).filter(h=>h&&h.equipo===clubId);
+ const anosClub=new Set(hist.map(h=>h.temporada));
+ if(p.equipo===clubId&&!p.retirado&&!p.fallecido)anosClub.add(G.temporada);
+ out.temporadasClub=anosClub.size;
+ const histPj=hist.reduce((n,h)=>n+pjCompeticion(h.comp),0);
+ if(histPj===0&&p.leyendaStats069&&p.leyendaStats069[clubId]){
+  const m=p.leyendaStats069[clubId];
+  out.partidos=m[0]||0;out.goles=m[1]||0;out.asistencias=m[2]||0;
+  out.porterias=m[3]||0;out.temporadas=m[4]||0;
+ }else if(histPj===0&&p.compHist&&hist.length
+   &&new Set((p.hist||[]).map(h=>h&&h.equipo)).size===1){
+  // archivado viejo de un solo club: compHist es de ese club
+  const st=sumaStats([p.compHist.liga,p.compHist.copa,p.compHist.supercopa]);
+  out.partidos=st.pj;out.goles=st.gol;out.asistencias=st.asi;out.porterias=st.pv;
+  out.temporadas=st.pj>0?Math.min(hist.length,Math.max(1,Math.round(st.pj/38))):0;
+  // temporadas jugando no consta exacta tras archivar: se usa
+  // el historial de clubes como techo honesto si jugó partidos
+  if(st.pj>=250)out.temporadas=hist.length;
+ }else{
+  const anosJugando=new Set();
+  hist.forEach(h=>{
+   const st=sumaStats([h.comp&&h.comp.liga,h.comp&&h.comp.copa,h.comp&&h.comp.supercopa]);
+   out.partidos+=st.pj;out.goles+=st.gol;out.asistencias+=st.asi;out.porterias+=st.pv;
+   if(st.pj>=10)anosJugando.add(h.temporada); // jugando de verdad: 10+ pj
+  });
+  // temporada en curso, si aún no está archivada en hist
+  const archivada=(p.hist||[]).some(h=>h&&h.temporada===G.temporada);
+  if(!archivada&&p.equipo===clubId&&!p.retirado&&!p.fallecido&&!p.agenteLibre&&p.comp){
+   const st=sumaStats([p.comp.liga,p.comp.copa,p.comp.supercopa]);
+   out.partidos+=st.pj;out.goles+=st.gol;out.asistencias+=st.asi;out.porterias+=st.pv;
+   if(st.pj>=10)anosJugando.add(G.temporada);
+  }
+  out.temporadas=anosJugando.size;
+ }
+ return out;
+}
 function esLeyendaDe(G,p,clubId){
- // 0.3.0 (orden de Manuel): leyenda de club SOLO con 5 trofeos con ese
- // club, o 10 años en el club, o 6 años de capitán. Un trofeo no basta.
- const anos=new Set((p.hist||[]).filter(h=>h.equipo===clubId).map(h=>h.temporada));
- if(p.equipo===clubId&&!p.retirado)anos.add(G.temporada);
- const temporadas=anos.size;
- const trofeos=(p.titulos||[]).filter(t=>t.club===clubId&&t.tipo!=='ligaSub21'&&t.tipo!=='ligaSub25').length;
+ const base={leyenda:false,temporadas:0,trofeos:0,anosCapitan:0,
+  titulo:false,premio:false,capLarga:false,partidos:0,goles:0,
+  asistencias:0,porterias:0,premios:0,motivo:null,motivoEn:null,
+  vias:[],candado:false};
+ if(!G||!p||clubId==null||p.esOculto)return base;
+ const st=statsClubLeyenda069(G,p,clubId);
+ const titulos=(p.titulos||[]).filter(t=>t.club===clubId
+  &&['liga','copa','supercopa'].includes(t.tipo)
+  &&(t.jugado===true||(t.jugado==null&&tituloJugado069(p,t.tipo,clubId,t.temporada)))).length;
  let anosCapitan=0;
+ const anosCap=new Set();
  (p.capitanias||[]).filter(r=>r.rol==='capitan'&&r.club===clubId).forEach(r=>{
-  anosCapitan+=Math.max(0,(r.hasta==null?G.temporada:r.hasta)-r.desde+1)});
- return {leyenda:trofeos>=5||temporadas>=10||anosCapitan>=6,
-  temporadas:temporadas,trofeos:trofeos,anosCapitan:anosCapitan,
-  titulo:trofeos>0,premio:(p.premiosInd||0)>0,capLarga:anosCapitan>=6};
+  const hasta=r.hasta==null?G.temporada:r.hasta;
+  for(let t=r.desde;t<=hasta;t++)anosCap.add(t);
+ });
+ anosCapitan=anosCap.size;
+ const premiosLista=(p.palmares||[]).filter(x=>x.tipo==='premio'&&x.club===clubId
+  &&x.nombre&&x.nombre!=='XI anual'&&x.nombre!=='Entrenador del año'
+  &&!String(x.nombre).includes('Sub21')&&!String(x.nombre).includes('Sub25')
+  &&x.nombre!=='Golden Boy');
+ const premios=premiosLista.length;
+ const premioMayor=premiosLista.some(x=>['Balón de Oro','Guante de Oro','Bota de Oro'].includes(x.nombre));
+ let oneClubPartidos=0;
+ if((p.retirado||p.fallecido)&&typeof infoOneClub==='function'){
+  const oc=infoOneClub(G,p);
+  if(oc&&oc.club===clubId&&oc.definitivo)oneClubPartidos=Math.max(oc.partidos||0,st.partidos);
+ }
+ const valores={goles:st.goles,asistencias:st.asistencias,
+  porteriasCero:p.l==='POR'?st.porterias:0,titulos:titulos,
+  partidos:st.partidos,temporadas:st.temporadas,anosCapitan:anosCapitan,
+  porteriasDefensa:p.l==='DEF'?st.porterias:0,oneClub:oneClubPartidos,
+  premios:premios};
+ const candado=!(st.temporadas>=8||st.partidos>=250);
+ const vias=VIAS_LEYENDA069.map(v=>{
+  const valor=valores[v.clave]||0;
+  let cumple=valor>=v.meta;
+  if(v.clave==='premios'&&!premioMayor)cumple=false;
+  if(candado&&v.clave!=='goles'&&v.clave!=='asistencias')cumple=false;
+  return {clave:v.clave,valor:valor,meta:v.meta,es:v.es,en:v.en,cumple:cumple,
+   aplicable:!v.solo||p.l===v.solo};
+ });
+ const ganadora=vias.find(v=>v.cumple);
+ return {leyenda:!!ganadora,temporadas:st.temporadas,
+  temporadasClub:st.temporadasClub,trofeos:titulos,
+  anosCapitan:anosCapitan,titulo:titulos>0,premio:premios>0,
+  capLarga:anosCapitan>=10,partidos:st.partidos,goles:st.goles,
+  asistencias:st.asistencias,porterias:st.porterias,premios:premios,
+  premioMayor:premioMayor,candado:candado,vias:vias,
+  motivo:ganadora?ganadora.valor+' '+ganadora.es:null,
+  motivoEn:ganadora?ganadora.valor+' '+ganadora.en:null};
+}
+function caminoLeyendaHTML069(G,p,clubId){
+ if(!G||!p||p.esOculto||clubId==null||!G.equipos[clubId])return '';
+ const info=esLeyendaDe(G,p,clubId);
+ const club=G.equipos[clubId];
+ if(info.leyenda)
+  return '<p><span class="pill">🏛️ '+L('Leyenda del','Legend of')+' '+esc(club.short)
+   +': '+esc(L(info.motivo,info.motivoEn))+'</span> '+btnAyuda('leyendas')+'</p>';
+ // sin muro: las 3 vías más cercanas aplicables con algo hecho
+ const cercanas=info.vias.filter(v=>v.aplicable&&v.valor>0)
+  .sort((a,b)=>(b.valor/b.meta)-(a.valor/a.meta)).slice(0,3);
+ if(!cercanas.length||(info.partidos<20&&info.temporadas<1))return '';
+ return '<p class="mut">🏛️ '+L('Camino a leyenda del','Road to legend of')+' '+esc(club.short)+': '
+  +cercanas.map(v=>v.valor+'/'+v.meta+' '+L(v.es,v.en)).join(' · ')
+  +(info.candado?' · '+L('candado: 8 temporadas jugando o 250 partidos','lock: 8 seasons playing or 250 matches'):'')
+  +' '+btnAyuda('leyendas')+'</p>';
 }
 function recalcularLeyendas030(G){
- // migración: las leyendas existentes se recalculan con el criterio
- // nuevo sin borrar historial ni palmarés de nadie
+ // code69: recalcula con el criterio duro; quita a quien ya no
+ // cumple y añade a quien sí, sin borrar historial ni palmarés
+ const todos=[],enTodos=new Set();
+ const mete=p=>{if(p&&!enTodos.has(p)){enTodos.add(p);todos.push(p)}};
+ G.equipos.forEach(e=>{e.jugadores.forEach(mete);(e.cantera||[]).forEach(mete)});
+ (G.agentesLibres||[]).forEach(mete);
+ (G.retirados||[]).forEach(mete);
+ todos.forEach(p=>{
+  (p.titulos||[]).forEach(t=>{
+   if(t.jugado==null)t.jugado=tituloJugado069(p,t.tipo,t.club,t.temporada);
+  });
+  if(p.esOculto){p.esLeyenda=false;delete p.leyendaClub;return}
+  const clubes=new Set();
+  (p.hist||[]).forEach(h=>{if(h&&h.equipo!=null)clubes.add(h.equipo)});
+  (p.titulos||[]).forEach(t=>{if(t.club!=null)clubes.add(t.club)});
+  if(p.leyendaClub!=null)clubes.add(p.leyendaClub);
+  if(p.equipo!=null)clubes.add(p.equipo);
+  if(p.ultimoClub!=null)clubes.add(p.ultimoClub);
+  let mejor=null;
+  clubes.forEach(c=>{
+   if(c==null||!G.equipos[c])return;
+   const info=esLeyendaDe(G,p,c);
+   if(info.leyenda&&(!mejor||info.partidos>mejor.info.partidos))
+    mejor={club:c,info:info};
+  });
+  if(mejor){p.esLeyenda=true;p.leyendaClub=mejor.club;
+   p.leyendaMotivo=mejor.info.motivo;p.leyendaMotivoEn=mejor.info.motivoEn}
+  else{p.esLeyenda=false;delete p.leyendaClub;
+   delete p.leyendaMotivo;delete p.leyendaMotivoEn}
+ });
  G.equipos.forEach(e=>{
   e.leyendas=(e.leyendas||[]).filter(l=>{
    const p=jugadorPorId(G,l.pid);
-   return p&&esLeyendaDe(G,p,e.id).leyenda;
+   if(!p||p.esOculto)return false;
+   const info=esLeyendaDe(G,p,e.id);
+   if(!info.leyenda)return false;
+   l.motivo=info.motivo;l.motivoEn=info.motivoEn;
+   l.temporadas=info.temporadas;l.partidos=info.partidos;
+   l.goles=info.goles;l.asistencias=info.asistencias;
+   l.titulos=info.trofeos;l.premios=info.premios;
+   return true;
   });
- });
- const todos=[],enTodos=new Set();
- const mete=p=>{if(!enTodos.has(p)){enTodos.add(p);todos.push(p)}};
- G.equipos.forEach(e=>{e.jugadores.forEach(mete);(e.cantera||[]).forEach(mete)});
- (G.retirados||[]).forEach(mete);
- todos.forEach(p=>{
-  const clubes=new Set();
-  (p.hist||[]).forEach(h=>clubes.add(h.equipo));
-  if(p.leyendaClub!=null)clubes.add(p.leyendaClub);
-  if(p.equipo!=null)clubes.add(p.equipo);
-  let clubLeyenda=null;
-  clubes.forEach(c=>{if(clubLeyenda==null&&esLeyendaDe(G,p,c).leyenda)clubLeyenda=c});
-  if(clubLeyenda!=null){p.esLeyenda=true;p.leyendaClub=clubLeyenda}
-  else{p.esLeyenda=false;delete p.leyendaClub}
  });
  // retirados que sí cumplen y no tenían registro: se les crea
  (G.retirados||[]).forEach(p=>{
@@ -33380,22 +33550,39 @@ function recalcularLeyendas030(G){
   }
  });
 }
+function migrar069(G){
+ if(!G||!G.equipos)return G;
+ recalcularLeyendas030(G);
+ G.version069=true;
+ return G;
+}
 function registrarLeyenda(G,p,club){
+ if(!club)return null;
  const info=esLeyendaDe(G,p,club.id);
  if(!info.leyenda)return null;
  if(!club.leyendas)club.leyendas=[];
- if(club.leyendas.some(l=>l.pid===p.pid))return club.leyendas.find(l=>l.pid===p.pid);
- const st=sumaStats((p.hist||[]).map(h=>sumaStats([h.comp.liga,h.comp.copa,h.comp.supercopa])).concat([p.st]));
+ const existente=club.leyendas.find(l=>l.pid===p.pid);
+ if(existente){
+  existente.motivo=info.motivo;existente.motivoEn=info.motivoEn;
+  existente.temporadas=info.temporadas;existente.partidos=info.partidos;
+  existente.goles=info.goles;existente.asistencias=info.asistencias;
+  existente.titulos=info.trofeos;existente.premios=info.premios;
+  p.esLeyenda=true;p.leyendaClub=club.id;
+  p.leyendaMotivo=info.motivo;p.leyendaMotivoEn=info.motivoEn;
+  return existente;
+ }
  const rec={pid:p.pid,n:p.n,full:p.full||nombreCompleto(p),face:p.face,
   caraFiltro:p.esRegen?null:(p.caraFiltro||null),caraDetalle:p.esRegen?null:(p.caraDetalle||null),
   apellido:p.apellido||null,nombrePropio:p.nombrePropio||null,cadena:p.cadena||[],
   l:p.l,d:p.dHab||p.d,mediaFinal:p.media,base:p.base,temporadas:info.temporadas,
-  partidos:st.pj,goles:st.gol,asistencias:st.asi,premios:p.premiosInd||0,
-  titulos:(p.titulos||[]).filter(t=>t.club===club.id).length,
+  partidos:info.partidos,goles:info.goles,asistencias:info.asistencias,
+  premios:info.premios,titulos:info.trofeos,
+  motivo:info.motivo,motivoEn:info.motivoEn,
   capitan:(p.capitanias||[]).some(r=>r.rol==='capitan'&&r.club===club.id),
   retirada:G.temporada,hijoPid:p.hijoPid||null,dinastia:p.dinastia||1};
  club.leyendas.unshift(rec);
  p.esLeyenda=true;p.leyendaClub=club.id;
+ p.leyendaMotivo=info.motivo;p.leyendaMotivoEn=info.motivoEn;
  return rec;
 }
 function nivelLeyendaStaff(p){
@@ -36038,7 +36225,7 @@ function dinastiaHTML(p){
   const clubHijos=hijos.length&&G.equipos[hijos[0].equipo]?G.equipos[hijos[0].equipo]:null;
   if(clubHijos&&hijos.some(x=>x.edad>=14&&x.edad<=17))h+=vinculoPadreHTML(G,p,clubHijos,hijos[0]);
  }
- if(p.esLeyenda)h+='<p><span class="pill">🏛️ '+L('Leyenda del','Legend of')+' '+esc(G.equipos[p.leyendaClub].short)+'</span></p>';
+ h+=caminoLeyendaHTML069(G,p,p.esLeyenda&&p.leyendaClub!=null?p.leyendaClub:(p.retirado||p.fallecido?(p.ultimoClub!=null?p.ultimoClub:p.equipo):p.equipo));
  if(p.retirado)h+='<p class="mut">'+L('Retirado en','Retired in')+' '+anoTemporada(p.temporadaRetirada||G.temporada)+' '+L('a los','aged')+' '+p.edad+' '+L('años','years old')+'.</p>';
  return hCanon+h;
 }
@@ -36140,7 +36327,7 @@ function leyendasClubHTML(e){
  const leyendas=e.leyendas||[];
  const enActivo=e.jugadores.filter(p=>esLeyendaDe(G,p,e.id).leyenda);
  let h='<h3>🏛️ '+L('Leyendas del','Legends of')+' '+esc(e.short)+' '+btnAyuda('leyendas')+'</h3>';
- if(!leyendas.length&&!enActivo.length)h+='<div class="card"><p class="mut">'+L('Aún no hay leyendas: se gana con 5 trofeos con el club, 10 años en el club o 6 años de capitán.','No legends yet: it takes 5 trophies with the club, 10 years at the club or 6 years as captain.')+'</p></div>';
+ if(!leyendas.length&&!enActivo.length)h+='<div class="card"><p class="mut">'+L('Aún no hay leyendas: cuesta de verdad. 300 goles, 200 asistencias, 150 porterías a cero de portero, 30 títulos jugados, 500 partidos, 15 temporadas jugando, 10 años de capitán, defensa con 200 porterías a cero del equipo con él, one-club man retirado con 300 partidos o 5 premios de gala con Balón, Guante o Bota.','No legends yet: it truly costs. 300 goals, 200 assists, 150 goalkeeper clean sheets, 30 titles played in, 500 matches, 15 seasons playing, 10 years as captain, a defender with 200 team clean sheets with him on, a retired one-club man with 300 matches, or 5 gala awards including Ballon, Glove or Boot.')+'</p></div>';
  if(leyendas.length)h+='<div class="grid">'+leyendas.map(l=>{
    const hijo=l.hijoPid!=null?jugadorPorId(G,l.hijoPid):null;
    return '<div class="ficha especial leyenda" onclick="verJugador('+l.pid+')">'
@@ -36148,9 +36335,10 @@ function leyendasClubHTML(e){
     +'<div class="inf"><div class="tag">🏛️ '+L('Leyenda','Legend')+'</div><div class="nom">'+esc(l.full||l.n)+'</div>'
     +'<div class="det"><b class="gold">'+l.mediaFinal+'</b> · '+l.l+' '+l.d+' · '+l.temporadas+' '+L('temp.','seas.')+' · '+l.partidos+' PJ · '+l.goles+' '+L('goles','goals')
     +'<br>🏆×'+l.titulos+' · ⭐×'+l.premios+(l.capitan?' · 🧢':'')
+    +(l.motivo?'<br>🏛️ '+esc(L(l.motivo,l.motivoEn||l.motivo)):'')
     +(hijo?'<br>👑 '+L('Hijo','Son')+': <span class="club-link" onclick="event.stopPropagation();verJugador('+hijo.pid+')">'+esc(hijo.full||hijo.n)+'</span>':'')
     +'</div></div></div>'}).join('')+'</div>';
- if(enActivo.length)h+='<p class="mut">'+L('Leyenda(s) en activo','Active legend(s)')+': '+enActivo.map(p=>'<span class="club-link" onclick="verJugador('+p.pid+')">'+esc(nombreLista(p))+'</span>').join(' · ')+'</p>';
+ if(enActivo.length)h+='<p class="mut">'+L('Leyenda(s) en activo','Active legend(s)')+': '+enActivo.map(p=>{const inf=esLeyendaDe(G,p,e.id);return '<span class="club-link" onclick="verJugador('+p.pid+')">'+esc(nombreLista(p))+'</span> ('+esc(L(inf.motivo,inf.motivoEn))+')'}).join(' · ')+'</p>';
  h+=oneClubMenClubHTML(e);
  return h;
 }
@@ -37953,6 +38141,7 @@ function museoHTML060(e){
  const copaJ=G.copaJuvenil&&G.copaJuvenil.palmares?G.copaJuvenil.palmares.filter(x=>x.campeon===e.id).length:0;
  const dinastias=dinastiasClub060(G,e);
  const idolos=(e.leyendas||[]).slice(0,5);
+ const idolosActivos=e.jugadores.filter(p=>esLeyendaDe(G,p,e.id).leyenda&&!idolos.some(l=>l.pid===p.pid));
  let h='<h3>🏛️ '+L('Museo del','Museum of')+' '+esc(e.short)+' '+btnAyuda('museoAficion')+'</h3><div class="card">';
  h+='<p>🏆 '+L('Liga','League')+' ×'+liga+' · '+L('Copa','Cup')+' ×'+copa+' · Supercopa ×'+sup
   +' · Sub21 ×'+sub21+' · Sub25 ×'+sub25+' · '+L('Copa Juvenil','Youth Cup')+' ×'+copaJ+'</p>';
@@ -37960,8 +38149,10 @@ function museoHTML060(e){
  if(dinastias.length)h+='<p><b>👑 '+L('Dinastías del club','Club dynasties')+':</b> '
   +dinastias.map(d=>esc(d.apellido)+' <span class="mut">('+d.miembros+' '+L('miembros','members')
    +', '+d.titulos+' '+L('títulos aquí','titles here')+', '+L('mejor media','best overall')+' '+d.mejorMedia+')</span>').join(' · ')+'</p>';
- if(idolos.length)h+='<p><b>👕 '+L('Camisetas e ídolos','Shirts and idols')+':</b> '
-  +idolos.map(l=>'<span class="club-link" onclick="verJugador('+l.pid+')">'+esc(l.full||l.n)+'</span>').join(' · ')+'</p>';
+ if(idolos.length||idolosActivos.length)h+='<p><b>👕 '+L('Camisetas e ídolos','Shirts and idols')+':</b> '
+  +idolos.map(l=>'<span class="club-link" onclick="verJugador('+l.pid+')">'+esc(l.full||l.n)+'</span>'+(l.motivo?' <span class="mut">('+esc(L(l.motivo,l.motivoEn||l.motivo))+')</span>':''))
+   .concat(idolosActivos.map(p=>{const inf=esLeyendaDe(G,p,e.id);return '<span class="club-link" onclick="verJugador('+p.pid+')">'+esc(nombreLista(p))+'</span> <span class="mut">('+esc(L(inf.motivo,inf.motivoEn))+', '+L('en activo','still playing')+')</span>'}))
+   .join(' · ')+'</p>';
  const partidos=e.eco060.museo.partidos||[];
  if(partidos.length)h+='<p><b>📜 '+L('Partidos históricos','Historic matches')+':</b><br>'
   +partidos.slice(0,6).map(m=>anoTemporada(m.temporada)+' · '+esc(G.equipos[m.h].short)

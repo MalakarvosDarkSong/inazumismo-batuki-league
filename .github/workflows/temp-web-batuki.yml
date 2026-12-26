@@ -1,0 +1,46 @@
+name: temp-web-batuki
+on:
+  push:
+    paths:
+      - 'web-batuki.zip'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir web en docs
+        run: |
+          set -eux
+          unzip -l web-batuki.zip | head -n 100
+          rm -rf /tmp/web /tmp/keep
+          mkdir -p /tmp/web /tmp/keep
+          unzip -q -o web-batuki.zip -d /tmp/web
+          rm -rf /tmp/web/__MACOSX
+          SRC=/tmp/web
+          if [ -f /tmp/web/docs/index.html ]; then
+            SRC=/tmp/web/docs
+          elif [ ! -f /tmp/web/index.html ]; then
+            count=$(find /tmp/web -mindepth 1 -maxdepth 1 -type d | wc -l)
+            if [ "$count" = "1" ]; then
+              d=$(find /tmp/web -mindepth 1 -maxdepth 1 -type d)
+              if [ -f "$d/index.html" ]; then SRC="$d"; fi
+            fi
+          fi
+          test -f "$SRC/index.html"
+          for f in CNAME .nojekyll; do
+            if [ -f "docs/$f" ] && [ ! -f "$SRC/$f" ]; then cp "docs/$f" /tmp/keep/; fi
+          done
+          rm -rf docs
+          mkdir -p docs
+          cp -a "$SRC"/. docs/
+          cp -a /tmp/keep/. docs/ 2>/dev/null || true
+          rm -f web-batuki.zip .github/workflows/temp-web-batuki.yml
+          grep -r -q '0\.6\.0' docs --include='*.html' --include='*.js'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Web 0.6.0' || echo 'Sin cambios'
+          git push

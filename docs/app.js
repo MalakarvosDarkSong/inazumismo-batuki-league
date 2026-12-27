@@ -22514,7 +22514,7 @@ const TECNICAS={
 'use strict';
 /* Inazumismo, Batuki League 0.7.3 */
 const VERSION='0.7.3';
-const VERSION_CODE=78;
+const VERSION_CODE=79;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -30942,8 +30942,10 @@ function mostrarAvisoActualizacion(info){
   +'style="position:absolute;top:0;right:0;width:38px;height:38px;border-radius:50%;'
   +'border:1px solid var(--gold);background:var(--panel);color:var(--txt);font-size:19px;font-weight:900;cursor:pointer">✕</button>'
   +'<h2 style="margin-top:0;padding-right:44px">🆕 '+L('¡Hay una actualización nueva!','A new update is available!')+'</h2>'
-  +'<p>'+L('Versión','Version')+' <b class="gold">'+esc(info.version)+'</b> '
-  +L('(tienes la','(you have')+' '+VERSION+'). '
+  +'<p>'+L('Versión','Version')+' <b class="gold">'+esc(info.version)+'</b>'
+  +(info.version===VERSION
+    ? ' '+L('corregida (tienes la','fixed (you have the previous')+' '+VERSION+L(' anterior','')+'). '
+    : ' '+L('(tienes la','(you have')+' '+VERSION+'). ')
   +L('Instálala encima, sin desinstalar, y tu partida se conserva.','Install it over the old one, without uninstalling, and your save is kept.')+'</p>'
   +(notas?'<div class="card"><b>'+L('Novedades','What is new')+'</b><div>'+esc(notas)+'</div></div>':'')
   +(info.url?'<button class="btn" style="display:block;width:100%" onclick="descargarActualizacion()">⬇️ '+L('Descargar la actualización','Download the update')+'</button>':'')

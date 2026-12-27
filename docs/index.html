@@ -196,39 +196,89 @@ body.sin-scroll-arrastre{overflow:hidden;touch-action:none}
 .confeti span{position:absolute;top:-6px;width:8px;height:13px;border-radius:2px;opacity:0;animation:galaConfeti 2.6s ease-in both}
 @keyframes galaConfeti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(340px) rotate(560deg);opacity:0}}
 @keyframes galaEntra{0%{transform:scale(.82);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
-#introWG{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#introWG video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+/* Intro WencisGames: el vídeo nace invisible sobre su propio
+   póster oscuro y solo aparece cuando ya está sonando, para que
+   ningún botón de play ni control nativo se vea jamás (en el
+   WebView de Android el póster por defecto es un play gigante
+   estirado a pantalla completa). */
+#introWG{position:fixed;inset:0;z-index:200;background:#000 url(intro-poster.jpg) center/cover no-repeat;overflow:hidden;transition:opacity .25s ease}
+#introWG.saliendo{opacity:0}
+#introWG video{width:100%;height:100%;object-fit:cover;display:block;background:#000;opacity:0;transition:opacity .18s ease;pointer-events:none;-webkit-appearance:none;appearance:none}
+#introWG.sonando video{opacity:1}
+#introWG video::-webkit-media-controls,
+#introWG video::-webkit-media-controls-enclosure,
+#introWG video::-webkit-media-controls-panel,
+#introWG video::-webkit-media-controls-overlay-play-button,
+#introWG video::-webkit-media-controls-start-playback-button,
+#introWG video::-webkit-media-controls-play-button,
+#introWG video::-webkit-media-controls-timeline,
+#introWG video::-webkit-media-controls-current-time-display,
+#introWG video::-webkit-media-controls-time-remaining-display,
+#introWG video::-webkit-media-controls-mute-button,
+#introWG video::-webkit-media-controls-volume-slider,
+#introWG video::-webkit-media-controls-fullscreen-button{display:none!important;-webkit-appearance:none}
 </style></head>
 <body>
-<div id="introWG" aria-hidden="true"><video id="introWGVideo" src="intro-wencisgames.mp4" autoplay playsinline preload="auto" disablepictureinpicture></video></div>
+<div id="introWG" aria-hidden="true"><video id="introWGVideo" src="intro-wencisgames.mp4" poster="intro-poster.jpg" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
 <script>
-/* Intro WencisGames 0.7.3: se reproduce entera al abrir (no se
-   salta tocando) y luego deja paso a la pantalla del juego.
-   Reserva: si el vídeo o el autoplay fallan, un temporizador
-   retira la intro y el juego arranca igual. */
+/* Intro WencisGames 0.7.3 (fantasma code79): arranca sola con
+   sonido, no se salta tocando y corta congelando el logo
+   «WencisGames» en su último fotograma limpio (4,62 s, antes
+   del fundido a negro; el clip no contiene nada más).
+   El vídeo permanece invisible sobre el póster oscuro hasta
+   que suena de verdad: así ningún botón de play ni control
+   nativo aparece en ningún momento, ni en Android ni en iPhone.
+   Reserva: si el autoplay con sonido se bloquea, reintento en
+   silencio; si ni así arranca, la intro se retira limpia y el
+   juego empieza igual. */
 (function(){
  var ov=document.getElementById('introWG'),v=document.getElementById('introWGVideo');
  if(!ov||!v)return;
- var hecho=false,t0=Date.now();
+ var hecho=false,congelado=false,t0=Date.now();
  window.__introWG={estado:'esperando',inicio:t0,fin:null,motivo:null};
  function terminar(motivo){
   if(hecho)return;hecho=true;
   window.__introWG.estado='terminada';window.__introWG.fin=Date.now();window.__introWG.motivo=motivo;
   try{v.pause()}catch(e){}
-  if(ov.parentNode)ov.parentNode.removeChild(ov);
+  ov.classList.add('saliendo');
+  setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov)},300);
  }
- ['click','touchstart','touchend','pointerdown','keydown'].forEach(function(ev){
+ ['click','touchstart','touchend','pointerdown','keydown','contextmenu'].forEach(function(ev){
   ov.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation()},true);
  });
- v.addEventListener('playing',function(){window.__introWG.estado=v.muted?'sonando-en-silencio':'sonando'});
+ v.addEventListener('playing',function(){
+  window.__introWG.estado=v.muted?'sonando-en-silencio':'sonando';
+  ov.classList.add('sonando');
+ });
  v.addEventListener('ended',function(){terminar('fin-del-video')});
- v.addEventListener('timeupdate',function(){if(v.currentTime>=4.9)terminar('corte-4.9')});
+ function congelar(){
+  if(congelado||hecho)return;
+  congelado=true;window.__introWG.estado='logo-congelado';
+  try{v.pause()}catch(e){}
+  setTimeout(function(){terminar('logo-congelado')},500);
+ }
+ /* Congelar en el último fotograma limpio del logo (4,62 s):
+    fotograma a fotograma si el navegador lo permite, porque
+    timeupdate llega a saltos y pausaría ya en el fundido. */
+ if(v.requestVideoFrameCallback){
+  var vigila=function(ahora,meta){
+   if(congelado||hecho)return;
+   if((meta&&meta.mediaTime>=4.62)||v.currentTime>=4.62)congelar();
+   else v.requestVideoFrameCallback(vigila);
+  };
+  v.requestVideoFrameCallback(vigila);
+ }
+ v.addEventListener('timeupdate',function(){
+  if(v.currentTime>=4.62)congelar();
+ });
  v.addEventListener('error',function(){setTimeout(function(){terminar('error-video')},250)},true);
  function intentar(enSilencio){
+  if(hecho||congelado)return;
   try{
    v.muted=!!enSilencio;
    var pr=v.play();
    if(pr&&pr.catch)pr.catch(function(){
+    if(hecho||congelado)return;
     if(!enSilencio)intentar(true);
     else setTimeout(function(){terminar('autoplay-bloqueado')},900);
    });
@@ -238,12 +288,17 @@ body.sin-scroll-arrastre{overflow:hidden;touch-action:none}
   }
  }
  intentar(false);
- /* Vigilancia: si a los 2,5 s no ha avanzado nada, reintento
-    en silencio; tope duro a los 7 s pase lo que pase. */
+ /* Vigilancia: si a los 2 s no ha avanzado nada, reintento en
+    silencio; si a los 3,5 s sigue sin arrancar, retirada limpia
+    (nunca un overlay nativo ni una pantalla muerta); tope duro
+    a los 9 s pase lo que pase. */
  setTimeout(function(){
-  if(!hecho&&v.currentTime<0.05&&!v.ended)intentar(true);
- },2500);
- setTimeout(function(){terminar('temporizador')},7000);
+  if(!hecho&&!congelado&&v.currentTime<0.05&&!v.ended)intentar(true);
+ },2000);
+ setTimeout(function(){
+  if(!hecho&&!congelado&&v.currentTime<0.05&&!v.ended)terminar('sin-arranque');
+ },3500);
+ setTimeout(function(){terminar('temporizador')},9000);
 })();
 </script>
 <div id="carga" onclick="cerrarCarga()">

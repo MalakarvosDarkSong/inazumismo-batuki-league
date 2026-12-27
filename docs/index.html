@@ -196,8 +196,56 @@ body.sin-scroll-arrastre{overflow:hidden;touch-action:none}
 .confeti span{position:absolute;top:-6px;width:8px;height:13px;border-radius:2px;opacity:0;animation:galaConfeti 2.6s ease-in both}
 @keyframes galaConfeti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(340px) rotate(560deg);opacity:0}}
 @keyframes galaEntra{0%{transform:scale(.82);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+#introWG{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#introWG video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 </style></head>
 <body>
+<div id="introWG" aria-hidden="true"><video id="introWGVideo" src="intro-wencisgames.mp4" autoplay playsinline preload="auto" disablepictureinpicture></video></div>
+<script>
+/* Intro WencisGames 0.7.3: se reproduce entera al abrir (no se
+   salta tocando) y luego deja paso a la pantalla del juego.
+   Reserva: si el vídeo o el autoplay fallan, un temporizador
+   retira la intro y el juego arranca igual. */
+(function(){
+ var ov=document.getElementById('introWG'),v=document.getElementById('introWGVideo');
+ if(!ov||!v)return;
+ var hecho=false,t0=Date.now();
+ window.__introWG={estado:'esperando',inicio:t0,fin:null,motivo:null};
+ function terminar(motivo){
+  if(hecho)return;hecho=true;
+  window.__introWG.estado='terminada';window.__introWG.fin=Date.now();window.__introWG.motivo=motivo;
+  try{v.pause()}catch(e){}
+  if(ov.parentNode)ov.parentNode.removeChild(ov);
+ }
+ ['click','touchstart','touchend','pointerdown','keydown'].forEach(function(ev){
+  ov.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation()},true);
+ });
+ v.addEventListener('playing',function(){window.__introWG.estado=v.muted?'sonando-en-silencio':'sonando'});
+ v.addEventListener('ended',function(){terminar('fin-del-video')});
+ v.addEventListener('timeupdate',function(){if(v.currentTime>=4.9)terminar('corte-4.9')});
+ v.addEventListener('error',function(){setTimeout(function(){terminar('error-video')},250)},true);
+ function intentar(enSilencio){
+  try{
+   v.muted=!!enSilencio;
+   var pr=v.play();
+   if(pr&&pr.catch)pr.catch(function(){
+    if(!enSilencio)intentar(true);
+    else setTimeout(function(){terminar('autoplay-bloqueado')},900);
+   });
+  }catch(e){
+   if(!enSilencio)intentar(true);
+   else setTimeout(function(){terminar('autoplay-bloqueado')},900);
+  }
+ }
+ intentar(false);
+ /* Vigilancia: si a los 2,5 s no ha avanzado nada, reintento
+    en silencio; tope duro a los 7 s pase lo que pase. */
+ setTimeout(function(){
+  if(!hecho&&v.currentTime<0.05&&!v.ended)intentar(true);
+ },2500);
+ setTimeout(function(){terminar('temporizador')},7000);
+})();
+</script>
 <div id="carga" onclick="cerrarCarga()">
  <img src="logo-btk.png" alt="Escudo oficial de la liga">
  <h1>INAZUMISMO</h1><div class="liga">BATUKI LEAGUE</div>

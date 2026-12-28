@@ -22512,9 +22512,9 @@ const TECNICAS={
  "nota": "Revisión equipo a equipo 2026-12-22 + barrida en videojuegos: repertorio real de cada jugador (anime/videojuegos), mínimo 4, principal recomendada. fuente asignada = asignada marcada (Destin). Compañero de combinada solo interno, no visible en ficha."
 };
 'use strict';
-/* Inazumismo, Batuki League 0.7.3 */
-const VERSION='0.7.3';
-const VERSION_CODE=79;
+/* Inazumismo, Batuki League 0.7.4 */
+const VERSION='0.7.4';
+const VERSION_CODE=80;
 /* ===== Idioma ES/EN 0.2.5 ===== */
 let IDIOMA='es';try{IDIOMA=__store.getItem('batuki_idioma')||'es'}catch(e){}
 function L(es,en){return IDIOMA==='en'?en:es}
@@ -22584,6 +22584,7 @@ const ROLES_STAFF_ORDEN=['presidente','director','entrenador','segundo','tercero
 const ROL_LINEA_PREP={prepDef:'DEF',prepMed:'MED',prepDel:'DEL'};
 const ROL_ICO={entrenador:'🧠',presidente:'👔',segundo:'🤝',analista:'🔎',preparador:'🧤',director:'💼',tercero:'🎓',prepDef:'🛡️',prepMed:'🎩',prepDel:'⚽',medico:'🩺',abogado:'⚖️',entSub21:'🌱',entSub25:'🌿',jefeCantera:'🌳',prepFisico:'🏃',psicologo:'🧩',agente:'🕴️'};
 const DIARIO=[
+ ['0.7.4','Gala arreglada y premios oscuros. El XI ideal internacional ya sale como el TOTW: los 11 con sus imágenes en su posición, no una lista de nombres. Mejor seleccionador del año y Mejor selección del año enseñan nominados y ganador como el resto, y ningún paso de la Gala queda vacío. El texto de las tarjetas especiales se lee bien sobre el oro. Y entran diez premios nuevos con sus nominados, su dato exacto y su sitio en el palmarés: Carnicero (más tarjetas), Encarcelado (más partidos perdidos por sanción), El Matón (más faltas cometidas), El Cazado (más faltas recibidas), Muro de cristal (portero con 25+ partidos que más goles encajó), El Desaparecido (delantero con 13+ partidos y más partidos sin marcar), El Gafe (20+ partidos y mayor porcentaje de derrotas jugando), Rey del banquillo (más partidos convocado sin jugar), El Mercenario (cada 4 temporadas, más cambios de equipo en ese ciclo) y El Eterno suplente de selección (más convocatorias sin jugar esta temporada). Las faltas, los partidos perdidos por sanción, el banquillo sin jugar y las derrotas jugando se cuentan desde esta versión, sin inventar el pasado. Tu partida se conserva instalando encima, sin desinstalar.'],
  ['0.7.3','Nueva intro WencisGames al abrir el juego: unos segundos de presentación y a jugar, sin tocar nada. Todo lo demás sigue igual y tu partida se conserva instalando encima, sin desinstalar.'],
  ['0.7.2','Selecciones completo, sin cosas raras. Nueva pestaña Competiciones en Selecciones: la liga de naciones y el torneo grande de cada categoría con sus tablas de grupo enteras —puntos, partidos, victorias, empates, derrotas, goles a favor y en contra y diferencia—, el cuadro de cuartos, semis y final con resultados, y el historial de campeones con su pichichi y su máximo asistente. Cada competición tiene su tabla de goleadores, de asistencias y de porterías a cero de porteros, en curso y al acabar. Nueva pestaña Rankings de selecciones, como el resto del juego: históricos por país y de todos los países, por categoría y en total, de goles, asistencias, partidos y porterías a cero, más los de la temporada internacional de goles, asistencias y MVP, todo etiquetado sin mezclar categorías. La liga de naciones ya es una competición de verdad, con grupos a ida y vuelta, semifinales y final, en las temporadas sin torneo grande y en las cuatro categorías. Y arreglada la gorra rara de la ficha: ahora dice claro convocatorias, partidos y veces capitán por separado, con los números cuadrando entre sí; las porterías a cero cuentan solo para porteros. Tu partida se conserva y migra sola.'],
  ['0.7.1','Récords de selección por categoría, limpios y justos. En cada selección, la pestaña Récords tiene botones Global, Absoluta, Sub21, Sub19 y Sub17: cada vista enseña solo sus récords, con su categoría escrita, sin mezclar un debut Sub17 con el de la Absoluta. Por categoría: partidos, goles, asistencias, debut más joven y más viejo en esa categoría, años convocado, torneos, títulos, capitanías, porterías a cero, penaltis parados, hat-tricks, goles en un partido, racha marcando, MVP y tarjetas. Solo en Absoluta: llegar antes a 50 partidos y a 25 goles, marcar en el debut y en los partidos 50 y 100, goles y partidos contra un mismo rival, el gol más rápido y temporadas seguidas marcando. En Global, la suma de todas las categorías sin récords de edad que mezclen: partidos y goles internacionales totales, jugar en las 4 categorías, años entre el primer y el último partido, convocatorias sin debutar, dinastía con más internacionales, hermanos a la vez, familia con más goles con su país e internacionales de un mismo club en una convocatoria. La ficha separa también las stats por categoría. Los datos que ya tenías se reutilizan; lo que no se contaba por categoría empieza a contarse desde ahora, sin inventar nada. Tu partida se conserva y migra sola.'],
@@ -23246,7 +23247,7 @@ function nuevoJugador(t,idx,src){
   base:src.m,media:src.m,mediaInicio:src.m,cap:!!src.cap,capOrig:!!src.cap,forma:0,moral:60,cansancio:0,lesion:0,sancion:0,amarillas:0,
   apodo:null,edad:18,contrato:3+(((t*1000+idx)*40503)%3),cedidoDe:null,cesion:null,dHab:src.d,eventos:[],capitanias:[],vice:false,st:statsVacias(),mes:statsVacias(),subidas:[],comp:compVacias(),hist:[]};
 }
-function statsVacias(){return {pj:0,min:0,gol:0,asi:0,pv:0,pts:0,mvp:0,totw:0,par:0,enc:0,ama:0,roj:0,hat:0,supl:0,penPar:0}}
+function statsVacias(){return {pj:0,min:0,gol:0,asi:0,pv:0,pts:0,mvp:0,totw:0,par:0,enc:0,ama:0,roj:0,hat:0,supl:0,penPar:0,falC:0,falR:0,sancP:0,banq:0,sinGol:0,der:0}}
 function compVacias(){return {liga:statsVacias(),copa:statsVacias(),supercopa:statsVacias()}}
 function sumaStats(lista){const t=statsVacias();for(const st of lista)for(const k in t)t[k]+=(st&&st[k])||0;return t}
 const RENOMBRES_ES={"Sakanoue Noboru": "Billy Miller", "Mizukamiya Seiryuu": "Acker Reese", "Kakehashi Tsugu": "Fantaghirò Petrucci", "Tanizaki Yoshiya": "Willow Proude", "Akutsu Kiyoshi": "Ashton Malone", "Nosaka Yuuma": "Heath Moore", "Haizaki Ryouhei": "Elliot Ember", "Okano Kousuke": "Wolfe Redwood", "Kujirai Takanori": "Gail Baker", "Hattori Hanta": "Nino Nango", "Izana Giyuu": "Riza Nagivar", "Jimon Daiki": "Daniel Hatch", "Arute Saneki": "Artie Mishman", "Shindou Takuto": "Riccardo Di Rigo", "Afuro Terumi": "Byron Love", "Hadeno Tetsu": "Hadrian Diesel", "Makari Ginjirou": "Iggie Loo", "Udou Mirika": "Amelia Rainwalker", "Aresu Ran": "Lane War", "Rococo Ulpa": "Hector Helio", "Umihara Norika": "Sandra Fischer", "Kozoumaru Sasuke": "Basile Hardy", "Mukata Tomo": "Thomas Murdock", "Atsuishi Shigeto": "Ethan Whitering", "Matsukaze Tenma": "Arion Sherwind", "Hiura Kirina": "Valentín Eisner", "Makiya Hiroshi": "Mark Hillvalley", "Ryuuzaki Ouji": "Dracon Yale", "Sakuraba Haruki": "Piers Thomton", "Nishikage Seiya": "Duske Grayling", "Ooiwa Kurando": "Grant Cook", "Minamisawa Atsushi": "Doug McArthur", "Goujin Tetsunosuke": "Adriano Donati", "Inamori Asuto": "Sonny Wright", "Ichinose Kazuya": "Erik Eagle", "Suruga Yagyuu": "Thierry Reyes", "Shishido Sakichi": "Sam Kincaid", "Amagi Daichi": "Wanli Changcheng", "Minaho Kazuto": "Keenan Sharpe", "Kurumada Gouichi": "Subaru Honda", "Mansaku Yuuichirou": "Trevor Cook", "Ibuki Munemasa": "Terry Archibald", "Kirigakure Saiji": "Sail Bluesea", "Tsurugi Kyousuke": "Victor Blade", "Namikawa Rensuke": "Davy Jones", "Tatsumi Michinari": "Maxime Dassier", "Kusaka Ryuuji": "Buddy Fury", "Amase Reia": "Rae Godmother", "Ejima Kazuya": "Dwight Whittaker", "Tobitaka Seiya": "Archer Hawkins", "Ide Norikazu": "Octavus Kraken", "Genda Koujirou": "Joseph King", "Ichihoshi Hikaru": "Lucas Star", "Orio Fuyuki": "Eddy O'Ryan", "Kurakake Clara": "Claire Lesnow", "Hera Tadashi": "Henry House", "Aporo Hikaru": "Apollo Light", "Sanba Odoru": "Ria Carnival", "Hepai En": "Jeff Iron", "Gouzu": "Dva", "Heruse Arisu": "Percy Hurst", "Deio Geki": "Danny Wood", "Oruka": "Noviembre", "Garo": "Garreau", "Alonso Fibiano": "Salvador Castell", "Beruzebu": "Beel Zebub", "Sein": "Sael", "Kai": "Yang", "Choi Chang-soo": "Changsu Choi", "Violette Ametista": "Violetto Ametista", "Asta": "Aster", "Shiosawa": "Rayley Seabrook", "Igajima": "Sammy Igajima", "Okita": "Soji Okita", "Tokichiro": "Tokichiro Kinoshita", "Sakamoto": "Ryoma Sakamoto", "Nobunaga": "Nobunaga Oda", "Zhang": "Zhang Fei", "Choi": "Changsu Choi"};
@@ -23340,7 +23341,13 @@ const PREMIO_NOMBRE_EN={'Balón de Oro':"Ballon d'Or",'Bota de Oro':'Golden Boot
  'Mejor portero Sub21':'Best U21 goalkeeper','Mejor goleador Sub21':'Best U21 goalscorer',
  'Mejor asistidor Sub21':'Best U21 assist provider','Mejor defensa Sub21':'Best U21 defender',
  'Mejor jugador Sub25':'Best U25 player','Mejor portero Sub25':'Best U25 goalkeeper','Mejor goleador Sub25':'Best U25 goalscorer',
- 'Mejor asistidor Sub25':'Best U25 assist provider','Mejor defensa Sub25':'Best U25 defender'};
+ 'Mejor asistidor Sub25':'Best U25 assist provider','Mejor defensa Sub25':'Best U25 defender',
+ 'Carnicero':'The Butcher','Encarcelado':'The Jailbird','El Matón':'The Bully','El Cazado':'The Hunted',
+ 'Muro de cristal':'Glass Wall','El Desaparecido':'The Vanished','El Gafe':'The Jinx',
+ 'Rey del banquillo':'Bench King','El Mercenario':'The Mercenary',
+ 'El Eterno suplente de selección':'The Eternal National-Team Substitute',
+ 'XI ideal internacional':'International Team of the Year','Mejor selección del año':'National team of the year',
+ 'Mejor seleccionador del año':'National coach of the year'};
 /* Todos los premios de la gala, en su orden de presentación (0.3.2):
    en Rankings se ve qué premios hay y quién ha ganado cuántos. */
 const PREMIOS_GALA=[
@@ -23359,7 +23366,12 @@ const PREMIOS_GALA=[
  ['Golden Boy','jugador'],
  ['Mejor defensa Sub25','jugador'],['Mejor asistidor Sub25','jugador'],
  ['Mejor goleador Sub25','jugador'],['Mejor portero Sub25','jugador'],
- ['Mejor jugador Sub25','jugador'],['Entrenador del año','entrenador'],
+ ['Mejor jugador Sub25','jugador'],
+ ['Carnicero','jugador'],['Encarcelado','jugador'],['El Matón','jugador'],
+ ['El Cazado','jugador'],['Muro de cristal','jugador'],['El Desaparecido','jugador'],
+ ['El Gafe','jugador'],['Rey del banquillo','jugador'],['El Mercenario','jugador'],
+ ['El Eterno suplente de selección','jugador'],
+ ['Entrenador del año','entrenador'],
  ['Balón de Oro','jugador']];
 function nombrePremioGala(nombre){return IDIOMA==='en'?(PREMIO_NOMBRE_EN[nombre]||nombre):nombre}
 function registrarPalmares(quien,entrada){
@@ -23627,6 +23639,7 @@ function asegurarDatos(G){
  migrar071(G); // code71: núcleo Sub25 protegido y recuperado
  migrar073(G); // code73: trabajadores agencia casa solo familia o absorbidos
  migrar074(G); // code74: ranking vivo, absorción automática y premios de agencia
+ migrar074premios(G); // 0.7.4: contadores premios oscuros a cero, sin inventar pasado
  asegurarTopeCantera(G); // 0.6.0: cantera máximo 120
  asegurarSupercopa037(G); // 0.3.7: Supercopa también con doblete (desde historial, sin inventar ganadores)
  podarGuardado(G); // 0.3.8: detalle viejo resumido
@@ -23797,7 +23810,9 @@ function crearPartido(G,hid,aid,opts){
   if(!(opts.enDirecto&&e.id===G.miEquipo))autoOnce(G,e);
   const once=e.once.map(pid=>jugadorPorId(G,pid)).filter(Boolean);
   const cp=capitanPartido(G,e,once);
-  return {e:e,esLocal:esLocal,enCampo:once.slice(),salieron:[],cambios:0,goles:0,
+  const banquillo074=disponibles(e).filter(x=>!once.includes(x))
+   .sort((a,b)=>b.media-a.media).slice(0,9);
+  return {e:e,esLocal:esLocal,enCampo:once.slice(),banquillo074:banquillo074,salieron:[],cambios:0,goles:0,
    capPartido:cp?cp.p.pid:null,capTipo:cp?cp.tipo:null,
    entreno:(opts.enDirecto&&e.id===G.miEquipo)?entrenoUsuario(G,e):entrenoIA(G,e),
    mentalidad:e.mentalidad||0,tactica:Object.assign({},e.tactica||tacticaDefecto(e)),
@@ -23814,7 +23829,7 @@ function crearPartido(G,hid,aid,opts){
  return P;
 }
 function regInit(P,L,p,min,titular){
- if(!L.reg[p.pid])L.reg[p.pid]={p:p,desde:min,hasta:null,titular:!!titular,gol:0,asi:0,ama:0,roj:0,par:0,penPar:0,penFall:0,penProv:0,penCom:0,propia:0,encMientras:0,golDesc:0,defAcc:0,pt:100,tec:0};
+ if(!L.reg[p.pid])L.reg[p.pid]={p:p,desde:min,hasta:null,titular:!!titular,gol:0,asi:0,ama:0,roj:0,par:0,penPar:0,penFall:0,penProv:0,penCom:0,propia:0,encMientras:0,golDesc:0,defAcc:0,pt:100,tec:0,falC:0,falR:0};
 }
 function fuerza(P,L,linea){
  let v=fuerzaLinea(P.G,L.e,L.enCampo,linea,{entreno:L.entreno});
@@ -23892,6 +23907,15 @@ function pasoMinuto(P){
   if(rnd()<clamp(prob,.018,.11))ocasion(P,L,R,min);
  }
  eventoVivo(P,min); // 0.4.2: más jugadas y ambiente, sin tocar goles ni puntos
+ // 0.7.4 faltas de verdad para El Matón / El Cazado (sin narración:
+ // la crónica ya cuenta las que importan; esto solo cuenta)
+ if(rnd()<.24){
+  const Lf=rnd()<.5?P.H:P.A,Rf=Lf===P.H?P.A:P.H;
+  const comete=elegirPonderado(Lf.enCampo.filter(x=>x.l!=='POR'),x=>x.l==='DEF'?4:x.l==='MED'?3:1.2);
+  const recibe=elegirPonderado(Rf.enCampo.filter(x=>x.l!=='POR'),x=>x.l==='DEL'?4:x.l==='MED'?3:1.2);
+  if(comete&&Lf.reg[comete.pid])Lf.reg[comete.pid].falC=(Lf.reg[comete.pid].falC||0)+1;
+  if(recibe&&Rf.reg[recibe.pid])Rf.reg[recibe.pid].falR=(Rf.reg[recibe.pid].falR||0)+1;
+ }
  // tarjetas
  let pTar=.016*(P.derbi?1.5:1)*(P.arbitro==='estricto'?1.5:P.arbitro==='permisivo'?.6:1)*(P.clima==='Lluvia'?1.25:1);
  pTar*=1+((P.H.tactica.presion+P.A.tactica.presion)/2)*.22+((P.H.tactica.ritmo+P.A.tactica.ritmo)/2)*.12;
@@ -24083,7 +24107,7 @@ function ocasion(P,L,R,min){
  const esPenalti=r<.045;
  if(esPenalti){
   const provocador=tirador;const culpable=elegirPonderado(R.enCampo,p=>p.l==='DEF'?5:p.l==='MED'?2:.4);
-  L.reg[provocador.pid].penProv++;R.reg[culpable.pid].penCom++;
+  L.reg[provocador.pid].penProv++;R.reg[culpable.pid].penCom++;R.reg[culpable.pid].falC=(R.reg[culpable.pid].falC||0)+1;L.reg[provocador.pid].falR=(L.reg[provocador.pid].falR||0)+1;
   P.eventos.push({min:min,tipo:'penalti',txt:'🟨 ¡Penalti para '+L.e.short+'! '+culpable.n+' derriba a '+provocador.n+'.'});
   const espPen=especialistaEnCampo(L,'penaltis');
   const lanzador=(espPen&&espPen.l!=='POR')?espPen:elegirPonderado(L.enCampo.filter(p=>p.l!=='POR'),p=>p.media);
@@ -24214,6 +24238,10 @@ function textoSancion(p){
 function tarjeta(P,L,min){
  const p=elegirPonderado(L.enCampo.filter(x=>x.l!=='POR'),x=>x.l==='DEF'?4:x.l==='MED'?3:1.2);
  const reg=L.reg[p.pid];
+ reg.falC=(reg.falC||0)+1; // 0.7.4: la tarjeta nace de una falta
+ const rivalTar=L===P.H?P.A:P.H;
+ const victimaTar=elegirPonderado(rivalTar.enCampo.filter(x=>x.l!=='POR'),x=>x.l==='DEL'?4:x.l==='MED'?3:1.2);
+ if(victimaTar&&rivalTar.reg[victimaTar.pid])rivalTar.reg[victimaTar.pid].falR=(rivalTar.reg[victimaTar.pid].falR||0)+1;
  if(rnd()<.07||reg.ama>=1){
   const doble=reg.ama>=1;
   let clave,partidos,detalle='';
@@ -24510,6 +24538,9 @@ function aplicarPartido(G,P,factor){
    if(!p.comp)p.comp=compVacias();
    for(const st of [p.st,p.mes,p.comp[P.competicion||'liga']]){
     st.pj++;st.min+=reg.minutos||0;st.gol+=reg.gol;st.asi+=reg.asi;st.par+=reg.par;st.ama+=reg.ama;st.roj+=reg.roj;st.penPar=(st.penPar||0)+(reg.penPar||0);
+    st.falC=(st.falC||0)+(reg.falC||0);st.falR=(st.falR||0)+(reg.falR||0); // 0.7.4
+    if(p.l==='DEL'&&!reg.gol)st.sinGol=(st.sinGol||0)+1; // El Desaparecido
+    if(L.goles<R.goles)st.der=(st.der||0)+1; // El Gafe
     if(reg.gol>=3)st.hat++;
     if(R.goles===0&&(reg.minutos||0)>0)st.pv++;
     if(p.l==='POR')st.enc+=reg.encMientras;
@@ -24525,6 +24556,12 @@ function aplicarPartido(G,P,factor){
    const nivelFis=nivelRol(L.e,'prepFisico');const nivelGim=nivelInstalacion(L.e,'gimnasio');p.cansancio=clamp(p.cansancio+(reg.minutos||0)*.55*(1-(nivelGim-1)*.08)*(1-(nivelFis?(nivelFis-3)*.07:0))*(1+(L.tactica.presion||0)*.16+(L.tactica.ritmo||0)*.13+(L.tactica.lineaDef||0)*.05)-38-(nivelFis?(nivelFis-3)*2:0),0,100);
   }
   // los que no jugaron descansan y pierden un poco de moral
+  // 0.7.4 Rey del banquillo: convocado (entre los 9 del banquillo) y sin jugar
+  (L.banquillo074||[]).forEach(p=>{if(!L.reg[p.pid]&&!p.esOculto){
+   if(!p.st)p.st=statsVacias();p.st.banq=(p.st.banq||0)+1;
+   if(p.mes)p.mes.banq=(p.mes.banq||0)+1;
+   if(!p.comp)p.comp=compVacias();
+   const stc=p.comp[P.competicion||'liga'];if(stc)stc.banq=(stc.banq||0)+1;}});
   for(const p of L.e.jugadores)if(!L.reg[p.pid]){const cant=nivelInstalacion(L.e,'cantera');const gim=nivelInstalacion(L.e,'gimnasio');const nf=nivelRol(L.e,'prepFisico');const np=nivelRol(L.e,'psicologo');p.cansancio=clamp(p.cansancio-(42+(cant-1)*7+(gim-1)*6+(nf?(nf-3)*3:0)),0,100);p.moral=clamp(p.moral-Math.max(.2,(1.2-(cant-1)*.35-(np?(np-3)*.25:0))),5,100);p.forma*=.8}
   // química: líneas que repiten
   for(const linea of ['DEF','MED','DEL']){
@@ -24634,7 +24671,8 @@ function procesarJornada(G,partidos){
  // lesiones/sanciones bajan tras la jornada
  G.equipos.forEach(e=>e.jugadores.forEach(p=>{
   if(p.lesion>0&&!p._jugoJornada)p.lesion--;
-  if(p.sancion>0&&!p._jugoJornada){p.sancion--;if(p.sancion<=0){p.sancionMotivo=null;p.sancionTotal=0}}
+  if(p.sancion>0&&!p._jugoJornada){if(!p.esOculto){if(!p.st)p.st=statsVacias();p.st.sancP=(p.st.sancP||0)+1} // 0.7.4 Encarcelado
+   p.sancion--;if(p.sancion<=0){p.sancionMotivo=null;p.sancionTotal=0}}
   p._jugoJornada=false;p._ptsJornada=0;p._mvpJornada=false;p._golJornada=0;p._asiJornada=0;
  }));
  G.equipos.forEach(e=>{const pr=asegurarEco(e).precio;if(pr==='barata')e.aficion=clamp(e.aficion+.4,0,100);if(pr==='cara')e.aficion=clamp(e.aficion-.5,0,100)});
@@ -27246,6 +27284,22 @@ function botonSupercopaHTML(){
    L(' contra ',' against ')+esc(G.equipos[s.a].short);
  return `<button class="btn" onclick="jugarSupercopa()">${txt}</button>`;
 }
+/* 0.7.4 premios oscuros: faltas, sanción cumplida, banquillo sin
+   jugar, partidos sin marcar y derrotas jugando se cuentan desde
+   esta versión. En partida vieja nacen a cero: nada de pasado
+   inventado. */
+function migrar074premios(G){
+ const vacio=statsVacias();
+ const arregla=st=>{if(!st||typeof st!=='object')return st;
+  Object.keys(vacio).forEach(k=>{if(st[k]==null)st[k]=0});return st};
+ const personas=[];G.equipos.forEach(e=>{(e.jugadores||[]).forEach(x=>personas.push(x));
+  (e.cantera||[]).forEach(x=>personas.push(x))});
+ (G.agentesLibres||[]).forEach(x=>personas.push(x));
+ (G.retirados||[]).forEach(x=>personas.push(x));
+ personas.forEach(x=>{arregla(x.st);arregla(x.mes);arregla(x.sub21St);arregla(x.sub25St);
+  if(x.comp){arregla(x.comp.liga);arregla(x.comp.copa);arregla(x.comp.supercopa)}});
+ G.version074premios=true;return G;
+}
 /* ===== Fin de temporada ===== */
 function finTemporada(G){
  resolverCopaJuvenil060(G);registrarPartidosMuseo060(G);
@@ -27316,6 +27370,17 @@ function finTemporada(G){
  const esperadoRev=p=>(p.base-75)*18;
  const sobreRev=p=>p.st.pts-esperadoRev(p);
  const _mc060=mejorCantera060(G);if(!G.mejorCanteraHist.some(x=>x.temporada===G.temporada))G.mejorCanteraHist.push({temporada:G.temporada,equipo:_mc060.equipo.id,puntos:_mc060.puntos});
+ // 0.7.4 premios oscuros: datos y desempates declarados en ayuda
+ const st074=p=>Object.assign(statsVacias(),p.st||{});
+ const cambiosMercenario074=p=>{
+  const tipos=['venta','cesion','opcion','trueque','libre','rupturaPrecontrato'];
+  const evs=(p.eventos||[]).filter(e=>tipos.includes(e.tipo)&&e.de!=null&&e.a!=null&&e.de!==e.a
+   &&e.temporada>=G.temporada-3&&e.temporada<=G.temporada);
+  return {n:evs.length,clubes:new Set(evs.map(e=>e.a)).size};
+ };
+ const eternoSel074=p=>{const t=p.selTemp||{};return Math.max(0,(t.conv||0)-(t.pj||0))};
+ const candEterno074=personas070(G).filter(p=>!p.esOculto&&!p.retirado&&!p.fallecido
+  &&p.equipo!=null&&G.equipos[p.equipo]&&eternoSel074(p)>0);
  const defs=[
   {nombre:'🌱 Mejor cantera del año',nombreEn:'🌱 Best academy of the year',tipo:'equipo',dinero:4,
    arr:[_mc060.equipo],val:e=>_mc060.puntos,cifra:e=>L(_mc060.puntos+' pts: '+_mc060.minutos+' min Sub21/Sub25, '+_mc060.ascensos+' ascensos, '+_mc060.precontratos+' precontratos y '+_mc060.cracks+' cracks jóvenes',_mc060.puntos+' pts: '+_mc060.minutos+' U21/U25 mins, '+_mc060.ascensos+' promotions, '+_mc060.precontratos+' pre-contracts and '+_mc060.cracks+' young stars'),
@@ -27452,6 +27517,76 @@ function finTemporada(G){
    cuenta:p=>L('sin porteros y con 10+ partidos Sub25: ellos tienen su premio','no goalkeepers and 10+ U25 matches: they have their own award'),
    frase:p=>'«¡'+p.n+' es el mejor jugador Sub25 de la Batuki League!»',
    fraseEn:p=>'"'+p.n+' is the Batuki League best U25 player!"'},
+  {nombre:'Carnicero',nombreEn:'The Butcher',tipo:'jugador',dinero:0,
+   arr:reales,val:p=>(st074(p).ama+st074(p).roj)*100+st074(p).roj,
+   cifra:p=>L((st074(p).ama+st074(p).roj)+' tarjetas: '+st074(p).ama+' amarillas y '+st074(p).roj+' rojas',
+    (st074(p).ama+st074(p).roj)+' cards: '+st074(p).ama+' yellow and '+st074(p).roj+' red'),
+   cuenta:p=>L('desempate: más rojas','tie-break: more red cards'),
+   frase:p=>'«'+p.n+', el Carnicero: el árbitro ya le conoce de memoria.»',
+   fraseEn:p=>'\"'+p.n+', the Butcher: the referee knows him by heart.\"'},
+  {nombre:'Encarcelado',nombreEn:'The Jailbird',tipo:'jugador',dinero:0,
+   arr:reales,val:p=>st074(p).sancP*100+st074(p).roj,
+   cifra:p=>L(st074(p).sancP+' partidos perdidos por sanción',st074(p).sancP+' matches missed through suspension'),
+   cuenta:p=>L('desempate: más rojas · se cuenta desde la 0.7.4','tie-break: more red cards · counted from 0.7.4'),
+   frase:p=>'«'+p.n+' ha visto más partidos desde la grada que desde el campo. Encarcelado.»',
+   fraseEn:p=>'\"'+p.n+' watched more matches from the stands than the pitch. The Jailbird.\"'},
+  {nombre:'El Matón',nombreEn:'The Bully',tipo:'jugador',dinero:0,
+   arr:reales,val:p=>st074(p).falC*100+st074(p).ama+st074(p).roj,
+   cifra:p=>L(st074(p).falC+' faltas cometidas',st074(p).falC+' fouls committed'),
+   cuenta:p=>L('desempate: más tarjetas · se cuenta desde la 0.7.4','tie-break: more cards · counted from 0.7.4'),
+   frase:p=>'«El Matón del barrio tiene nombre: '+p.n+'.»',
+   fraseEn:p=>'\"The neighbourhood bully has a name: '+p.n+'.\"'},
+  {nombre:'El Cazado',nombreEn:'The Hunted',tipo:'jugador',dinero:0,
+   arr:reales,val:p=>st074(p).falR*1000+(100-Math.min(99,st074(p).pj)),
+   cifra:p=>L(st074(p).falR+' faltas recibidas',st074(p).falR+' fouls suffered'),
+   cuenta:p=>L('desempate: menos partidos · se cuenta desde la 0.7.4','tie-break: fewer matches · counted from 0.7.4'),
+   frase:p=>'«A '+p.n+' le han cazado todo el año. El Cazado vive en el suelo.»',
+   fraseEn:p=>'\"'+p.n+' was hunted all year. The Hunted lives on the floor.\"'},
+  {nombre:'Muro de cristal',nombreEn:'Glass Wall',tipo:'jugador',dinero:0,
+   arr:reales.filter(p=>p.l==='POR'&&st074(p).pj>=25),
+   val:p=>st074(p).enc*100+Math.round(st074(p).enc/Math.max(1,st074(p).pj)*10),
+   cifra:p=>L(st074(p).enc+' goles encajados en '+st074(p).pj+' partidos',st074(p).enc+' goals conceded in '+st074(p).pj+' matches'),
+   cuenta:p=>L('porteros con 25+ partidos · desempate: más encajados por partido','goalkeepers with 25+ matches · tie-break: more conceded per match'),
+   frase:p=>'«'+p.n+', Muro de cristal: jugó casi todo y le entraron casi todas.»',
+   fraseEn:p=>'\"'+p.n+', the Glass Wall: played almost everything and conceded almost everything.\"'},
+  {nombre:'El Desaparecido',nombreEn:'The Vanished',tipo:'jugador',dinero:0,
+   arr:reales.filter(p=>p.l==='DEL'&&st074(p).pj>=13),
+   val:p=>st074(p).sinGol*10000-st074(p).gol*100+st074(p).pj,
+   cifra:p=>L(st074(p).sinGol+' partidos sin marcar de '+st074(p).pj+' jugados ('+st074(p).gol+' goles)',
+    st074(p).sinGol+' matches without scoring out of '+st074(p).pj+' played ('+st074(p).gol+' goals)'),
+   cuenta:p=>L('delanteros con 13+ partidos · total de la temporada, no racha · desempate: menos goles','forwards with 13+ matches · season total, not a streak · tie-break: fewer goals'),
+   frase:p=>'«El Desaparecido: '+p.n+' estuvo, pero el gol no le encontró.»',
+   fraseEn:p=>'\"The Vanished: '+p.n+' was there, but the goal never found him.\"'},
+  {nombre:'El Gafe',nombreEn:'The Jinx',tipo:'jugador',dinero:0,
+   arr:reales.filter(p=>st074(p).pj>=20),
+   val:p=>Math.round(st074(p).der/Math.max(1,st074(p).pj)*10000)+st074(p).der,
+   cifra:p=>L(st074(p).der+' derrotas en '+st074(p).pj+' partidos jugados ('+Math.round(st074(p).der/Math.max(1,st074(p).pj)*100)+'%)',
+    st074(p).der+' defeats in '+st074(p).pj+' matches played ('+Math.round(st074(p).der/Math.max(1,st074(p).pj)*100)+'%)'),
+   cuenta:p=>L('20+ partidos · mayor porcentaje de derrotas jugando · desempate: más derrotas','20+ matches · highest defeat rate while playing · tie-break: more defeats'),
+   frase:p=>'«El Gafe: cuando juega '+p.n+', su equipo tiembla.»',
+   fraseEn:p=>'\"The Jinx: when '+p.n+' plays, his team trembles.\"'},
+  {nombre:'Rey del banquillo',nombreEn:'Bench King',tipo:'jugador',dinero:0,
+   arr:reales,val:p=>st074(p).banq*10000-st074(p).min,
+   cifra:p=>L(st074(p).banq+' partidos convocado sin jugar un minuto',st074(p).banq+' matches called up without playing a minute'),
+   cuenta:p=>L('desempate: menos minutos · se cuenta desde la 0.7.4','tie-break: fewer minutes · counted from 0.7.4'),
+   frase:p=>'«Rey del banquillo: '+p.n+' calienta mejor que nadie.»',
+   fraseEn:p=>'\"Bench King: '+p.n+' warms up better than anyone.\"'},
+  {nombre:'El Mercenario',nombreEn:'The Mercenary',tipo:'jugador',dinero:0,
+   arr:G.temporada%4===0?reales:[],
+   val:p=>{const c=cambiosMercenario074(p);return c.n*100+c.clubes},
+   cifra:p=>{const c=cambiosMercenario074(p);return L(c.n+' cambios de equipo en 4 temporadas ('+c.clubes+' clubes)',
+    c.n+' club changes in 4 seasons ('+c.clubes+' clubs)')},
+   cuenta:p=>L('solo cada 4 temporadas · ventas, cesiones, opciones, trueques y llegadas libre · desempate: más clubes','only every 4 seasons · sales, loans, options, swaps and free arrivals · tie-break: more clubs'),
+   frase:p=>'«El Mercenario: '+p.n+' no conoce la palabra casa.»',
+   fraseEn:p=>'\"The Mercenary: '+p.n+' does not know the word home.\"'},
+  {nombre:'El Eterno suplente de selección',nombreEn:'The Eternal National-Team Substitute',tipo:'jugador',dinero:0,
+   arr:candEterno074,
+   val:p=>eternoSel074(p)*1000+((p.selTemp&&p.selTemp.conv)||0),
+   cifra:p=>L(eternoSel074(p)+' convocatorias sin jugar esta temporada ('+((p.selTemp&&p.selTemp.conv)||0)+' convocatorias, '+((p.selTemp&&p.selTemp.pj)||0)+' partidos)',
+    eternoSel074(p)+' call-ups without playing this season ('+((p.selTemp&&p.selTemp.conv)||0)+' call-ups, '+((p.selTemp&&p.selTemp.pj)||0)+' matches)'),
+   cuenta:p=>L('desempate: más convocatorias','tie-break: more call-ups'),
+   frase:p=>'«El Eterno suplente de selección: '+p.n+' viaja, entrena y mira.»',
+   fraseEn:p=>'\"The Eternal National-Team Substitute: '+p.n+' travels, trains and watches.\"'},
   {nombre:'Entrenador del año',nombreEn:'Coach of the year',tipo:'entrenador',dinero:0,
    arr:entrenadores,val:x=>x.pts,cifra:x=>L(x.pts+' pts de entrenador',''+x.pts+' coach points'),cuenta:x=>L('resultados de la temporada + campeón, objetivo y jugadores en el XI anual','season results + champions, target and players in the Team of the Season'),
    frase:x=>'«'+x.ent.n+' ha dirigido al '+x.equipo.short+' como nadie.»',
@@ -27467,7 +27602,7 @@ function finTemporada(G){
   if(!nominadosRaw.length)return;
   const ganadorRaw=nominadosRaw[0];
   // sin datos reales no hay premio (0 penaltis, 0 goles de defensa, sin derbis…)
-  if(['ParaPenaltis','Defensa goleador','Mejor suplente','Rey del derbi','Jugador más regular'].includes(d.nombre)&&d.val(ganadorRaw)<=0)return;
+  if(['ParaPenaltis','Defensa goleador','Mejor suplente','Rey del derbi','Jugador más regular','Carnicero','Encarcelado','El Matón','El Cazado','Muro de cristal','El Desaparecido','El Gafe','Rey del banquillo','El Mercenario','El Eterno suplente de selección'].includes(d.nombre)&&d.val(ganadorRaw)<=0)return;
   if((PREMIOS_SUB21.includes(d.nombre)||PREMIOS_SUB25.includes(d.nombre))&&d.val(ganadorRaw)<=0)return;
   const ref=x=>d.tipo==='jugador'?{pid:x.pid,n:x.n,equipo:x.equipo,cifra:d.cifra(x),cuenta:d.cuenta?d.cuenta(x):''}
    :d.tipo==='equipo'?{equipo:(d.equipoDe?d.equipoDe(x):x).id,n:(d.equipoDe?d.equipoDe(x):x).short,cifra:d.cifra(x),cuenta:d.cuenta?d.cuenta(x):''}
@@ -27897,7 +28032,7 @@ function podarGuardado(G,nivel){
 }
 /* Lo que se guarda es una copia limpia: fuera campos transitorios
    de la jornada en curso, que no hacen falta al cargar. */
-const STATS_CLAVES=['pj','min','gol','asi','pv','pts','mvp','totw','par','enc','ama','roj','hat','supl','penPar'];
+const STATS_CLAVES=['pj','min','gol','asi','pv','pts','mvp','totw','par','enc','ama','roj','hat','supl','penPar','falC','falR','sancP','banq','sinGol','der'];
 function statsALista(st){
  if(!st||Array.isArray(st))return st;
  if(Object.keys(st).some(k=>!STATS_CLAVES.includes(k)))return st;
@@ -28477,6 +28612,14 @@ function fichaStaffHTML(s,e,tag,opts){
   <div class="inf"><div class="nom">${esc(s.n)}</div><div class="det">${ROL_ICO[s.r]} ${rolNom(s.r)} · ${clubLink(e.id)}<br>${estrellasNivel(s.nivel||3)} · ${esc(edadStaffTexto(s))}${s.edadEstimada?' (estimada)':''}</div>
   ${tag?`<div class="tag">${esc(tag)}</div>`:''}</div></div>`;
 }
+function fichaSeleccionadorHTML(s,tag,opts){
+ opts=opts||{};
+ const pais=s.pais?bandera070(s.pais)+' '+nomPais070(s.pais):'';
+ return `<div class="ficha especial staff"${opts.sinClick||s.pid==null?'':` onclick="verJugador(${s.pid})"`}>
+  ${caraImgHTML({face:s.face||''})}
+  <div class="inf"><div class="nom">${esc(s.full||s.n)}</div><div class="det">🧢 ${L('Seleccionador absoluto','Senior national coach')} · ${esc(pais)}<br>${estrellasNivel(s.nivel||3)}</div>
+  ${tag?`<div class="tag">${esc(tag)}</div>`:''}</div></div>`;
+}
 function aviso(txt){modal(`<h2>⚠️ Atención</h2><p>${esc(txt)}</p>`)}
 function btnAyuda(tema){return `<button class="btn small sec" style="float:right" onclick="irAyuda('${tema}')" title="Ayuda">❓</button>`}
 function navHTML(){
@@ -29052,6 +29195,16 @@ function cifraRecordPremio(nombre,cifra){
   case 'Mejor asistidor Sub25':return L(v+' asistencias Sub25',v+' U25 assists');
   case 'Mejor jugador Sub25':case 'Mejor portero Sub25':case 'Mejor defensa Sub25':
    return L(v+' pts Sub25',v+' U25 pts');
+  case 'Carnicero':return L(v+' tarjetas',v+' cards');
+  case 'Encarcelado':return L(v+' partidos perdidos por sanción',v+' matches missed through suspension');
+  case 'El Matón':return L(v+' faltas cometidas',v+' fouls committed');
+  case 'El Cazado':return L(v+' faltas recibidas',v+' fouls suffered');
+  case 'Muro de cristal':return L(v+' goles encajados',v+' goals conceded');
+  case 'El Desaparecido':return L(v+' partidos sin marcar',v+' matches without scoring');
+  case 'El Gafe':return L(v+' derrotas jugando',v+' defeats while playing');
+  case 'Rey del banquillo':return L(v+' partidos convocado sin jugar',v+' matches called up without playing');
+  case 'El Mercenario':return L(v+' cambios de equipo en 4 temporadas',v+' club changes in 4 seasons');
+  case 'El Eterno suplente de selección':return L(v+' convocatorias sin jugar',v+' call-ups without playing');
   default:return v+' pts';
  }
 }
@@ -29666,9 +29819,15 @@ function confetiHTML(n){
 function nombrePremio(d){return IDIOMA==='en'?(d.nombreEn||d.nombre):d.nombre}
 function tarjetaGanadorGala(d){
  const g=d.ganador;
+ if(d.tipo==='xi'&&d.xi)return onceHTML(d.xi,true);
+ if(d.tipo==='pais')
+  return '<div class="gala-equipo" style="border-top:8px solid #e8c15a"><div class="gala-equipo-nom">'+esc(g.n)+'</div>'
+   +(g.cifra?'<div class="gala-cifra">'+esc(g.cifra)+'</div>':'')+'</div>';
+ if(d.tipo==='seleccionador')
+  return '<div class="gala-grande">'+fichaSeleccionadorHTML(g,nombrePremio(d))+'</div>';
  if(d.tipo==='jugador'){const p=jugadorPorId(G,g.pid);
   return p?'<div class="gala-grande">'+fichaHTML(p,{especial:true,tag:nombrePremio(d)})+'</div>':''}
- if(d.tipo==='entrenador')
+ if(d.tipo==='entrenador'&&G.equipos[g.equipo])
   return '<div class="gala-grande">'+fichaStaffHTML({n:g.n,r:'entrenador',face:g.face},G.equipos[g.equipo],nombrePremio(d))+'</div>';
  if(d.tipo==='agencia'||d.tipo==='agente'){
   const ag=g.agenciaId!=null?G.agencias.find(a=>a.id===g.agenciaId):null;
@@ -29676,6 +29835,7 @@ function tarjetaGanadorGala(d){
   return '<div class="gala-equipo" style="border-top:8px solid #e8c15a"><div class="gala-equipo-nom">'+ico+' '+esc(g.n)+'</div>'
    +(d.tipo==='agente'&&ag?'<div class="mut" style="text-align:center">'+esc(ag.nombre)+'</div>':'')+'</div>';}
  const e=G.equipos[g.equipo];
+ if(!e)return '<div class="gala-equipo" style="border-top:8px solid #e8c15a"><div class="gala-equipo-nom">🏆 '+esc(g.n||'—')+'</div></div>';
  return '<div class="gala-equipo" style="border-top:8px solid '+(e.c1||'#e8c15a')+'"><div class="gala-equipo-nom">🏆 '+esc(e.name)+'</div></div>';
 }
 function nominadosMezcladosGala(d,temporada){
@@ -29706,25 +29866,30 @@ function vistaGala(){
  }else if(paso.tipo==='premio'){
   const d=paso.premio;
   cuerpo=`<h2 style="text-align:center">${paso.granCierre?'🌟 ':''}${esc(nombrePremio(d))}</h2>`;
-  if(!galaRevelado){
+  if(!galaRevelado&&d.tipo==='xi'){
+   cuerpo+=`<p class="mut" style="text-align:center">${L('Los 11 elegidos son…','The chosen 11 are…')}</p>
+   <button class="btn gala-revelar" onclick="revelarGala()">🥁 ${L('Y el XI es…','And the XI is…')}</button>`;
+  }else if(!galaRevelado){
    // misterio de verdad (0.3.0): sin la cifra que decide el premio,
    // nominados en orden mezclado y sin cotillear fichas hasta revelar
    cuerpo+=`<p class="mut" style="text-align:center">${L('Los nominados son…','The nominees are…')}</p>
    <div class="gala-nominados">${nominadosMezcladosGala(d,g.temporada).map(n=>{
-     if(d.tipo==='jugador'){const p=jugadorPorId(G,n.pid);return p?'<div class="gala-nom">'+fichaHTML(p,{especial:true,sinClick:true,ocultarApodo:true})+'</div>':''}
-     if(d.tipo==='entrenador')return '<div class="gala-nom">'+fichaStaffHTML({n:n.n,r:'entrenador',face:n.face},G.equipos[n.equipo],'',{sinClick:true})+'</div>';
+     if(d.tipo==='jugador'||d.tipo==='xi'){const p=jugadorPorId(G,n.pid);return p?'<div class="gala-nom">'+fichaHTML(p,{especial:true,sinClick:true,ocultarApodo:true})+'</div>':''}
+     if(d.tipo==='seleccionador')return '<div class="gala-nom">'+fichaSeleccionadorHTML(n,'',{sinClick:true})+'</div>';
+     if(d.tipo==='pais')return '<div class="gala-nom"><div class="gala-equipo" style="border-top:6px solid #e8c15a"><div class="gala-equipo-nom">'+esc(n.n)+'</div></div></div>';
+     if(d.tipo==='entrenador'&&G.equipos[n.equipo])return '<div class="gala-nom">'+fichaStaffHTML({n:n.n,r:'entrenador',face:n.face},G.equipos[n.equipo],'',{sinClick:true})+'</div>';
      if(d.tipo==='agencia'||d.tipo==='agente'){const ag=n.agenciaId!=null?G.agencias.find(a=>a.id===n.agenciaId):null;
       return '<div class="gala-nom"><div class="gala-equipo" style="border-top:6px solid #e8c15a"><div class="gala-equipo-nom">'+(ag&&AGENCIA_TIPOS[ag.tipo]?AGENCIA_TIPOS[ag.tipo].ico:'🕴️')+' '+esc(n.n)+'</div></div></div>';}
-     const e=G.equipos[n.equipo];return '<div class="gala-nom"><div class="gala-equipo" style="border-top:6px solid '+(e.c1||'#e8c15a')+'"><div class="gala-equipo-nom">'+esc(e.short)+'</div></div></div>';
+     const e=G.equipos[n.equipo];return '<div class="gala-nom"><div class="gala-equipo" style="border-top:6px solid '+((e&&e.c1)||'#e8c15a')+'"><div class="gala-equipo-nom">'+esc(e?e.short:(n.n||'—'))+'</div></div></div>';
    }).join('')}</div>
    <button class="btn gala-revelar" onclick="revelarGala()">🥁 ${L('Y el ganador es…','And the winner is…')}</button>`;
   }else{
    cuerpo+=confetiHTML(paso.granCierre?44:26)+tarjetaGanadorGala(d)+
-   `<div class="gala-ganador-nom">${esc(d.ganador.n)}${d.ganador.equipo!=null&&d.tipo!=='equipo'?' <span class="mut">· '+esc(G.equipos[d.ganador.equipo].short)+'</span>':''}</div>
+   `<div class="gala-ganador-nom">${d.tipo==='xi'?esc(L('Los 11 elegidos','The chosen 11')):esc(d.ganador.n)}${d.tipo!=='xi'&&d.ganador.equipo!=null&&d.tipo!=='equipo'&&G.equipos[d.ganador.equipo]?' <span class="mut">· '+esc(G.equipos[d.ganador.equipo].short)+'</span>':''}</div>
     ${d.cifra?'<div class="gala-cifra-grande">'+esc(d.cifra)+'</div>':''}
     ${d.cuenta?'<p class="mut" style="text-align:center;margin-top:2px">'+esc(d.cuenta)+'</p>':''}
     ${(IDIOMA==='en'?d.fraseEn:d.fraseEs)?'<p class="gala-frase">'+esc(IDIOMA==='en'?d.fraseEn:d.fraseEs)+'</p>':''}
-    ${d.nominados.length>1?'<div class="card">'+d.nominados.map(n=>'<div style="padding:4px 0;border-bottom:1px solid #26262f">'+((d.tipo==='jugador'&&n.pid===d.ganador.pid)||(d.tipo!=='jugador'&&n.n===d.ganador.n&&n.equipo===d.ganador.equipo)?'🏆 ':'')+'<b>'+esc(n.n)+'</b>'+(n.equipo!=null&&d.tipo!=='equipo'?' <span class="mut">('+esc(G.equipos[n.equipo].short)+')</span>':'')+(n.cifra?' · <b class="gold">'+esc(n.cifra)+'</b>':'')+(n.cuenta?'<div class="mut" style="font-size:13px">'+esc(n.cuenta)+'</div>':'')+'</div>').join('')+'</div>':''}`;
+    ${d.nominados.length>1?'<div class="card">'+d.nominados.map(n=>'<div style="padding:4px 0;border-bottom:1px solid #26262f">'+((d.tipo==='jugador'&&n.pid===d.ganador.pid)||(d.tipo!=='jugador'&&n.n===d.ganador.n&&n.equipo===d.ganador.equipo)?'🏆 ':'')+'<b>'+esc(n.n)+'</b>'+(n.equipo!=null&&d.tipo!=='equipo'&&G.equipos[n.equipo]?' <span class="mut">('+esc(G.equipos[n.equipo].short)+')</span>':'')+(n.cifra?' · <b class="gold">'+esc(n.cifra)+'</b>':'')+(n.cuenta?'<div class="mut" style="font-size:13px">'+esc(n.cuenta)+'</div>':'')+'</div>').join('')+'</div>':''}`;
   }
  }else if(paso.tipo==='tots'){
   cuerpo=confetiHTML(22)+`<h2 style="text-align:center">⭐ ${L('Once ideal de la temporada','Team of the season')} (+1 ${L('de media','overall')})</h2>${onceHTML(g.tots,true)}`;
@@ -29744,7 +29909,7 @@ function vistaGala(){
   <div class="card">
    <div style="padding:5px 0;border-bottom:1px solid #26262f">🏆 <b>${L('Campeón de Liga','League champions')}</b>: ${clubLink(g.campeon)}${g.puntosCampeon?' · '+g.puntosCampeon+' pts':''}</div>
    ${g.copa!=null?'<div style="padding:5px 0;border-bottom:1px solid #26262f">🏆 <b>'+L('Campeón de Copa','Cup champions')+'</b>: '+clubLink(g.copa)+'</div>':''}
-   ${detalle.map(d=>`<div style="padding:5px 0;border-bottom:1px solid #26262f" ${d.ganador.pid!=null?'onclick="verJugador('+d.ganador.pid+')"':''}>⭐ <b>${esc(nombrePremio(d))}</b>: ${esc(d.ganador.n)}${d.ganador.equipo!=null&&d.tipo!=='equipo'?' <span class="mut">('+esc(G.equipos[d.ganador.equipo].short)+')</span>':''}${d.cifra?' · <b class="gold">'+esc(d.cifra)+'</b>':''}</div>`).join('')}
+   ${detalle.map(d=>`<div style="padding:5px 0;border-bottom:1px solid #26262f" ${d.ganador.pid!=null?'onclick="verJugador('+d.ganador.pid+')"':''}>⭐ <b>${esc(nombrePremio(d))}</b>: ${esc(d.ganador.n)}${d.ganador.equipo!=null&&d.tipo!=='equipo'&&G.equipos[d.ganador.equipo]?' <span class="mut">('+esc(G.equipos[d.ganador.equipo].short)+')</span>':''}${d.cifra?' · <b class="gold">'+esc(d.cifra)+'</b>':''}</div>`).join('')}
   </div>
   <h3>${L('Once ideal de la temporada','Team of the season')} (+1)</h3>${onceHTML(g.tots,true)}
   <button class="btn" onclick="empezarNuevaTemporada()">▶ ${L('Empezar la temporada','Start season')} ${anoTemporada(G.temporada+1)}</button>
@@ -29839,6 +30004,17 @@ const AYUDA=[
 <tr><td><b>Equipo más limpio</b></td><td>El de menos <b>puntos de tarjetas</b> en liga: amarilla = 1, roja = 2.</td></tr>
 <tr><td><b>Equipo revelación</b></td><td>El que <b>más puestos acaba por encima de su objetivo</b>. Ejemplo: objetivo 12º y acaba 5º → +7 puestos sobre lo esperado.</td></tr>
 <tr><td><b>Mejor afición</b></td><td>La afición más contenta: <b>afición /100</b> más alta al cerrar la temporada.</td></tr>
+<tr><td><b>Carnicero</b></td><td>El de <b>más tarjetas</b> de la temporada (amarillas + rojas). Desempate: más rojas.</td></tr>
+<tr><td><b>Encarcelado</b></td><td>El que <b>más partidos de liga se perdió por sanción</b>. Desempate: más rojas. Se cuenta desde la 0.7.4.</td></tr>
+<tr><td><b>El Matón / El Cazado</b></td><td>El que <b>más faltas cometió</b> y el que <b>más faltas recibió</b>. Desempates: más tarjetas y menos partidos. Se cuentan desde la 0.7.4.</td></tr>
+<tr><td><b>Muro de cristal</b></td><td>El <b>portero con 25+ partidos que más goles encajó</b>. Desempate: más encajados por partido.</td></tr>
+<tr><td><b>El Desaparecido</b></td><td>El <b>delantero con 13+ partidos y más partidos sin marcar</b> en total en la temporada (no es racha). Desempate: menos goles.</td></tr>
+<tr><td><b>El Gafe</b></td><td>Con <b>20+ partidos</b>, el de <b>mayor porcentaje de derrotas cuando juega</b>. Desempate: más derrotas.</td></tr>
+<tr><td><b>Rey del banquillo</b></td><td>El que <b>más partidos estuvo convocado entre los 9 del banquillo sin jugar un minuto</b>. Desempate: menos minutos. Se cuenta desde la 0.7.4.</td></tr>
+<tr><td><b>El Mercenario</b></td><td>Solo <b>cada 4 temporadas</b>: el de <b>más cambios de equipo en ese ciclo</b> (ventas, cesiones, opciones, trueques y llegadas libre). Desempate: más clubes.</td></tr>
+<tr><td><b>El Eterno suplente de selección</b></td><td>El de <b>más convocatorias con su selección sin jugar</b> esta temporada. Desempate: más convocatorias.</td></tr>
+<tr><td><b>XI ideal internacional</b></td><td>Los <b>11 mejores internacionales</b> de la temporada en <b>1-4-3-3</b>, con sus imágenes en su posición, como el TOTW.</td></tr>
+<tr><td><b>Mejor selección / seleccionador del año</b></td><td>La selección con <b>más puntos de ranking</b> al cerrar la temporada y su <b>seleccionador absoluto</b>, con los de las 3 mejores selecciones como nominados.</td></tr>
 </table>
 <p><b>Ejemplo de Revelación, con números:</b> Norika tiene base 84 y suma 185 pts. Lo esperado para su base es (84 − 75) × 18 = <b>162</b>, así que rindió <b>+23 sobre lo esperado</b>. Hiroto, base 93, suma 407 pts, pero su esperado es (93 − 75) × 18 = 324 y además con base 90+ no puede ganar este premio: es la sorpresa, no la estrella de siempre. Gana quien más se pasa de lo que se esperaba de él, no quien más puntos brutos tiene.</p>
 <p>Todos los premios dan dinero al club y quedan en <b>Rankings e Historial</b>, donde también ves quién ha ganado cuántos de cada uno. Si un premio no tiene datos reales ese año (nadie paró un penalti, no hubo derbis…), no se entrega.</p>`],
@@ -30023,6 +30199,17 @@ const AYUDA_EN={
 <tr><td><b>Cleanest team</b></td><td>Fewest <b>card points</b> in the league: yellow = 1, red = 2.</td></tr>
 <tr><td><b>Surprise team</b></td><td>Whoever <b>finishes furthest above their target</b>. Example: target 12th, finishes 5th → +7 places above expectations.</td></tr>
 <tr><td><b>Best fans</b></td><td>The happiest fans: highest <b>fans /100</b> at the end of the season.</td></tr>
+<tr><td><b>The Butcher</b></td><td><b>Most cards</b> of the season (yellow + red). Tie-break: more reds.</td></tr>
+<tr><td><b>The Jailbird</b></td><td><b>Most league matches missed through suspension</b>. Tie-break: more reds. Counted from 0.7.4.</td></tr>
+<tr><td><b>The Bully / The Hunted</b></td><td><b>Most fouls committed</b> and <b>most fouls suffered</b>. Tie-breaks: more cards and fewer matches. Counted from 0.7.4.</td></tr>
+<tr><td><b>Glass Wall</b></td><td>The <b>goalkeeper with 25+ matches who conceded most</b>. Tie-break: more conceded per match.</td></tr>
+<tr><td><b>The Vanished</b></td><td>The <b>forward with 13+ matches and most matches without scoring</b> in total this season (not a streak). Tie-break: fewer goals.</td></tr>
+<tr><td><b>The Jinx</b></td><td>With <b>20+ matches</b>, the <b>highest defeat rate while playing</b>. Tie-break: more defeats.</td></tr>
+<tr><td><b>Bench King</b></td><td><b>Most matches among the 9 on the bench without playing a minute</b>. Tie-break: fewer minutes. Counted from 0.7.4.</td></tr>
+<tr><td><b>The Mercenary</b></td><td>Only <b>every 4 seasons</b>: <b>most club changes in that cycle</b> (sales, loans, options, swaps and free arrivals). Tie-break: more clubs.</td></tr>
+<tr><td><b>The Eternal National-Team Substitute</b></td><td><b>Most national-team call-ups without playing</b> this season. Tie-break: more call-ups.</td></tr>
+<tr><td><b>International Team of the Year</b></td><td>The <b>11 best internationals</b> of the season in a <b>1-4-3-3</b>, with their images in position, like the TOTW.</td></tr>
+<tr><td><b>National team / coach of the year</b></td><td>The national team with <b>most ranking points</b> at the end of the season and its <b>senior coach</b>, with the top 3 teams coaches as nominees.</td></tr>
 </table>
 <p><b>Breakthrough example, with numbers:</b> Norika has base 84 and earns 185 pts. Expected for his base is (84 − 75) × 18 = <b>162</b>, so he performed <b>+23 above expectations</b>. Hiroto, base 93, earns 407 pts, but his expected is (93 − 75) × 18 = 324 and with base 90+ he cannot win this award anyway: it is the surprise, not the usual star. The winner is whoever goes furthest past what was expected of him, not whoever has the most raw points.</p>
 <p>Every award pays the club and is kept in <b>Rankings and History</b>, where you can also see who has won how many of each. If an award has no real data that year (nobody saved a penalty, no derbies…), it is not presented.</p>`],
@@ -30839,6 +31026,7 @@ function rechazarOfertaStaff(i){
  modal('<h2>🧠 Se queda</h2><p>'+esc(o.nombre)+' se queda: le mejoras el sueldo un 15% y su contrato queda en al menos 2 temporadas.</p>');
 }
 const DIARIO_EN={
+'0.7.4':'Gala fixed and dark awards arrive. The International Team of the Year now shows like the TOTW: all 11 with their images in position, not a list of names. National coach of the year and National team of the year show nominees and winner like the rest, and no Gala step is left empty. Special-card text reads clearly over the gold. Ten new awards join with nominees, exact figures and their place in the honours: The Butcher (most cards), The Jailbird (most matches missed through suspension), The Bully (most fouls committed), The Hunted (most fouls suffered), Glass Wall (goalkeeper with 25+ matches who conceded most), The Vanished (forward with 13+ matches and most matches without scoring), The Jinx (20+ matches and highest defeat rate while playing), Bench King (most matches called up without playing), The Mercenary (every 4 seasons, most club changes in that cycle) and The Eternal National-Team Substitute (most call-ups without playing this season). Fouls, matches missed through suspension, unused bench matches and defeats while playing count from this version, with no invented past. Your save is kept by installing over the top, without uninstalling.',
 '0.7.3':'New WencisGames intro when you open the game: a few seconds of presentation and then you play, no tapping needed. Everything else stays the same and your save is kept by installing over the top, without uninstalling.',
 '0.7.2':'National teams, complete, with no weird bits. New Competitions tab in National teams: the nations league and the major tournament of every category with full group tables — points, played, won, drawn, lost, goals for and against and difference — the quarter-final, semi-final and final bracket with results, and the champions history with its top scorer and top assist provider. Every competition has its goalscorers, assists and goalkeeper clean-sheets tables, live and finished. New National team Rankings tab, like the rest of the game: all-time by country and across all countries, by category and in total, for goals, assists, caps and clean sheets, plus this international season goals, assists and MVP rankings, all labelled with no category mixing. The nations league is now a real competition, with home-and-away groups, semi-finals and a final, in seasons without a major tournament and in all four categories. And the weird cap icon on player cards is fixed: it now clearly says call-ups, matches and times captain separately, with numbers that add up; clean sheets count for goalkeepers only. Your save is kept and migrates on its own.',
 '0.7.1':'National team records by category, clean and fair. On every national team, the Records tab now has Global, Senior, U21, U19 and U17 buttons: each view shows only its own records, labelled with their category, never mixing a U17 debut with a Senior one. Per category: caps, goals, assists, youngest and oldest debut in that category, years called up, tournaments, titles, captaincies, clean sheets, penalties saved, hat-tricks, goals in one match, scoring streak, MVP awards and cards. Senior only: reaching 50 caps and 25 goals youngest, scoring on debut and on caps 50 and 100, goals and matches against the same opponent, fastest goal and seasons scoring in a row. Global sums every category with no age records that mix them: total international caps and goals, playing in all 4 categories, years between first and last match, call-ups without a debut, dynasty with most internationals, brothers at once, family with most country goals and internationals from one club in a squad. Player cards also split stats by category. Your existing data is reused; whatever was not counted per category starts counting now, with nothing invented. Your save is kept and migrates on its own.',
@@ -40332,33 +40520,54 @@ function premiosSeleccionGala070(G){
  mete('Goleador internacional del año','International top scorer of the year',candidatos,
   p=>p.selTemp.gol*100+p.selTemp.asi,p=>p.selTemp.gol+' '+L('goles','goals'),
   'El que más marcó con su país.','Top scorer for his country.');
- // XI ideal internacional
- const cupo={POR:1,DEF:4,MED:3,DEL:3},xi=[];
+ // XI ideal internacional (0.7.4: los 11 con imágenes, como el TOTW)
+ const cupo={POR:1,DEF:4,MED:3,DEL:3},xiPorLinea={POR:[],DEF:[],MED:[],DEL:[]},xi=[];
  Object.keys(cupo).forEach(linea=>{
-  candidatos.filter(p=>p.l===linea).sort((a,b)=>ptsSel(b)-ptsSel(a)).slice(0,cupo[linea]).forEach(p=>xi.push(p));
+  candidatos.filter(p=>p.l===linea).sort((a,b)=>ptsSel(b)-ptsSel(a)||b.media-a.media)
+   .slice(0,cupo[linea]).forEach(p=>{xiPorLinea[linea].push(p);xi.push(p)});
  });
  if(xi.length===11){
   xi.forEach(p=>{asegurarSelJugador070(p);p.sel.xiIdeal++;
    registrarPalmares(p,{tipo:'seleccion',temporada:G.temporada,club:p.equipo,
     nombre:'XI ideal internacional',nombreEn:'International Team of the Year'})});
   const cap=xi.slice().sort((a,b)=>ptsSel(b)-ptsSel(a))[0];
-  detalle.push({nombre:'XI ideal internacional',nombreEn:'International Team of the Year',tipo:'jugador',
-   ganador:{pid:cap.pid,n:xi.map(p=>p.n).join(', '),equipo:cap.equipo,cifra:'11'},
-   nominados:[],cifra:'11',cuenta:'',
+  detalle.push({nombre:'XI ideal internacional',nombreEn:'International Team of the Year',tipo:'xi',
+   xi:Object.fromEntries(Object.entries(xiPorLinea).map(([l,ps])=>[l,ps.map(p=>p.pid)])),
+   ganador:{pid:cap.pid,n:cap.n,equipo:cap.equipo,
+    cifra:L('capitán del XI · '+xi.map(p=>p.n).join(', '),'XI captain · '+xi.map(p=>p.n).join(', '))},
+   nominados:xi.map(p=>({pid:p.pid,n:p.n,equipo:p.equipo,
+    cifra:p.l+' · '+p.selTemp.pj+' '+L('partidos','matches')+' · '+p.selTemp.gol+' '+L('goles','goals')})),
+   cifra:L('Los 11 mejores internacionales de la temporada, en 1-4-3-3','The 11 best internationals of the season, in a 1-4-3-3'),
+   cuenta:L('1 portero, 4 defensas, 3 medios y 3 delanteros por rendimiento con su selección','1 goalkeeper, 4 defenders, 3 midfielders and 3 forwards by national-team performance'),
    fraseEs:'El once ideal de selecciones de la temporada.',fraseEn:'The international eleven of the season.'});
  }
- // mejor selección y mejor seleccionador
+ // mejor selección y mejor seleccionador (0.7.4: nominados y ganador de verdad)
  const orden=PAISES070.map(p=>p.id).sort((a,b)=>G.sel070.paises[b].pts-G.sel070.paises[a].pts);
  const mejor=orden[0],P=G.sel070.paises[mejor];
- const sel=P.staff.find(s=>s.rol==='selAbs');
- detalle.push({nombre:'Mejor selección del año',nombreEn:'National team of the year',tipo:'equipo',
-  ganador:{pid:null,n:bandera070(mejor)+' '+nomPais070(mejor),equipo:null,cifra:P.pts+' pts'},
-  nominados:orden.slice(0,3).map(id=>({pid:null,n:bandera070(id)+' '+nomPais070(id),equipo:null,cifra:G.sel070.paises[id].pts+' pts'})),
-  cifra:P.pts+' pts',cuenta:'',fraseEs:'La selección más fuerte del año.',fraseEn:'The strongest national team of the year.'});
- if(sel)detalle.push({nombre:'Mejor seleccionador del año',nombreEn:'National coach of the year',tipo:'entrenador',
-  ganador:{pid:sel.exJugadorPid,n:sel.n,equipo:null,cifra:bandera070(mejor)+' '+nomPais070(mejor)},
-  nominados:[],cifra:bandera070(mejor),cuenta:'',
-  fraseEs:'El seleccionador de la mejor selección.',fraseEn:'Coach of the best national team.'});
+ detalle.push({nombre:'Mejor selección del año',nombreEn:'National team of the year',tipo:'pais',
+  ganador:{pid:null,n:bandera070(mejor)+' '+nomPais070(mejor),equipo:null,pais:mejor,cifra:P.pts+' pts'},
+  nominados:orden.slice(0,3).map(id=>({pid:null,n:bandera070(id)+' '+nomPais070(id),equipo:null,pais:id,cifra:G.sel070.paises[id].pts+' pts'})),
+  cifra:P.pts+' pts',cuenta:L('la selección con más puntos de ranking al cerrar la temporada','the national team with most ranking points at the end of the season'),
+  fraseEs:'La selección más fuerte del año.',fraseEn:'The strongest national team of the year.'});
+ // El Oculto nunca gana: solo seleccionadores reales; si las 3 mejores
+ // selecciones aún no tienen uno real, se baja por el ranking hasta
+ // juntar 3. Sin ningún seleccionador real, el premio no se entrega.
+ const nominadosSel=[];
+ for(const id of orden){
+  if(nominadosSel.length>=3)break;
+  const staff=staffSeleccion070(G,id);
+  const sel=staff.find(x=>x.rol==='selAbs');
+  if(sel&&!sel.oculto&&sel.exJugadorPid!=null)
+   nominadosSel.push({pid:sel.exJugadorPid,n:sel.n,full:sel.full||sel.n,face:sel.face,nivel:sel.nivel||3,
+    equipo:null,pais:id,cifra:bandera070(id)+' '+nomPais070(id)+' · '+G.sel070.paises[id].pts+' pts'});
+ }
+ if(nominadosSel.length){
+  const g=nominadosSel[0];
+  detalle.push({nombre:'Mejor seleccionador del año',nombreEn:'National coach of the year',tipo:'seleccionador',
+   ganador:Object.assign({},g),nominados:nominadosSel,
+   cifra:g.cifra,cuenta:L('el seleccionador absoluto real de la selección mejor clasificada que ya tiene uno; nominados: los 3 primeros del ranking','the real senior coach of the highest-ranked national team that already has one; nominees: the first 3 in the ranking'),
+   fraseEs:'El seleccionador de la mejor selección.',fraseEn:'Coach of the best national team.'});
+ }
  return detalle;
 }
 function totalesSel070(p){
